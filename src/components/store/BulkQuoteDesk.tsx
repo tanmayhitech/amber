@@ -46,7 +46,7 @@ export function BulkQuoteDesk() {
   return (
     <section id="bulk-trade" className="relative overflow-hidden bg-[#131117] py-[76px] text-white">
       <StoreImage
-        src="/preview/bulk-bg.webp"
+        src="/preview/bulk-bg-hq.webp"
         alt="Brushed silver steel transitioning into mirror PVD gold"
         fill
         sizes="100vw"

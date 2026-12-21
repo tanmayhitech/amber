@@ -2,6 +2,17 @@
 
 All notable changes to the **Gatimaan Industries** e-commerce platform are documented here.
 
+## [0.2.5] — 2026-12-22 (High-Resolution `-hq.webp` Homepage Photo Upgrade)
+
+### Changed
+
+- Re-encoded all 19 homepage photos from original untouched master JPEGs into cache-busted `-hq.webp` assets (`public/` = `968.8 KB / 1024.0 KB`): native `1344×756` hero images with subtle metal micro-sharpening, `>2×` retina `760px` finish posters, `1080px` architectural gallery/plant photos, and `720px` studio product shots.
+- Enabled `images.qualities: [75, 90, 95]` in `next.config.ts`, set `quality={95}` on `HeroSwatchSelector`, and defaulted `StoreImage` to `quality={90}` so Next.js stops re-crushing metallic gradients down to `q=75`.
+
+### Verified
+
+- `npm run verify` exited `0` (`lint` 0 warnings, `typecheck`, `test:unit` 5 files / 26 tests, `build`, `bundle-budget` PASS, `scan-secrets` PASS).
+
 ## [0.2.4] — 2026-12-22 (Full Desktop, Mobile & Multi-Route QA Fix Pass)
 
 ### Added

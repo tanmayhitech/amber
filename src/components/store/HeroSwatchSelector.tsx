@@ -77,6 +77,7 @@ export function HeroSwatchSelector() {
               src={swatch.imageSrc}
               alt={swatch.imageAlt}
               fill
+              quality={95}
               {...(swatch.id === 'gold'
                 ? { priority: true, fetchPriority: 'high' as const }
                 : { loading: 'eager' as const, fetchPriority: 'low' as const })}

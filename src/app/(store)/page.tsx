@@ -123,7 +123,7 @@ export default function HomePage() {
           <div className="overflow-hidden rounded-[3px] bg-[#101A24]">
             <div className="relative h-[340px] lg:h-[500px]">
               <StoreImage
-                src="/preview/why-plant.webp"
+                src="/preview/why-plant-hq.webp"
                 alt="Architectural fluted metal panel and gold staircase handrail finished on site"
                 fill
                 sizes="(max-width: 1024px) 100vw, 45vw"

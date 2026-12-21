@@ -18,7 +18,7 @@ export function SpacesGallerySection() {
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.25fr_0.75fr]">
           <div className="relative min-h-[380px] overflow-hidden bg-[#231D1A] lg:min-h-[490px]">
             <StoreImage
-              src="/preview/space-lobby.webp"
+              src="/preview/space-lobby-hq.webp"
               alt="Hotel lobby PVD Rose Gold and Sunlight Gold metalwork"
               fill
               sizes="(max-width: 1024px) 100vw, 60vw"
@@ -47,7 +47,7 @@ export function SpacesGallerySection() {
           <div className="grid grid-rows-2 gap-6">
             <div className="relative min-h-[233px] overflow-hidden bg-[#1A191D]">
               <StoreImage
-                src="/preview/space-hardware.webp"
+                src="/preview/space-hardware-hq.webp"
                 alt="Brushed and mirror PVD gold stainless steel handles and bars"
                 fill
                 sizes="(max-width: 1024px) 100vw, 40vw"
@@ -74,7 +74,7 @@ export function SpacesGallerySection() {
 
             <div className="relative min-h-[233px] overflow-hidden bg-[#1A191D]">
               <StoreImage
-                src="/preview/space-auto.webp"
+                src="/preview/space-auto-hq.webp"
                 alt="High gloss automotive clear finish and surface care"
                 fill
                 sizes="(max-width: 1024px) 100vw, 40vw"
