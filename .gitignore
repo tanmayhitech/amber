@@ -1,0 +1,29 @@
+# Dependencies & build output
+/node_modules
+/.next
+/out
+/dist
+/coverage
+/playwright-report
+/test-results
+
+# Env & secrets (NEVER commit)
+.env
+.env.*
+!.env.example
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+*.tsbuildinfo
+next-env.d.ts
+
+# Supabase local temp
+supabase/.branches
+supabase/.temp
+
+# Scratch
+/tmp
+/.vercel

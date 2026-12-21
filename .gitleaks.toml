@@ -1,0 +1,19 @@
+title = "Gatimaan Industries Gitleaks Config"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "razorpay-live-or-test-key"
+description = "Razorpay API Key ID or secret leaked"
+regex = '''rzp_(live|test)_[A-Za-z0-9]{10,}'''
+tags = ["key", "razorpay"]
+
+[[rules]]
+id = "supabase-service-role-jwt"
+description = "Possible JWT / Supabase service key"
+regex = '''eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9\.[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}'''
+tags = ["key", "supabase"]
+
+[allowlist]
+paths = ['''\.env\.example$''', '''scripts/scan-secrets\.mjs$''']

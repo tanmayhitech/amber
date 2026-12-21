@@ -1,0 +1,69 @@
+name: DB Migration Check
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'supabase/**'
+      - 'tests/integration/**'
+      - '.github/workflows/db-migrate-check.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  migrate-and-test:
+    name: Apply migrations from empty Postgres & verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check if Supabase migrations exist yet
+        id: check-migrations
+        run: |
+          if ls supabase/migrations/*.sql >/dev/null 2>&1; then
+            echo "has_migrations=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_migrations=false" >> "$GITHUB_OUTPUT"
+            echo "No SQL migrations present yet (Phase 2 pending)."
+          fi
+
+      - name: Setup Supabase CLI
+        if: steps.check-migrations.outputs.has_migrations == 'true'
+        uses: supabase/setup-cli@v1
+        with:
+          version: latest
+
+      - name: Setup Node.js 22
+        if: steps.check-migrations.outputs.has_migrations == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Start local Supabase Postgres & apply migrations cleanly
+        if: steps.check-migrations.outputs.has_migrations == 'true'
+        run: |
+          supabase start
+          supabase db reset --local
+
+      - name: Verify generated types are up to date
+        if: steps.check-migrations.outputs.has_migrations == 'true'
+        run: |
+          supabase gen types typescript --local > /tmp/database.types.ts
+          diff -u src/lib/db/database.types.ts /tmp/database.types.ts
+
+      - name: Run integration tests against local Supabase
+        if: steps.check-migrations.outputs.has_migrations == 'true'
+        run: |
+          npm ci
+          npm run test:integration
+        env:
+          TEST_LOCAL_SUPABASE: 'true'
+
+      - name: Stop local Supabase
+        if: always() && steps.check-migrations.outputs.has_migrations == 'true'
+        run: supabase stop --no-backup
