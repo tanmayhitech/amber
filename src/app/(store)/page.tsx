@@ -63,32 +63,35 @@ export default function HomePage() {
               <Link
                 key={card.slug}
                 href={`/collections/${card.slug}`}
-                className="group relative block h-[360px] overflow-hidden rounded-[3px] bg-[#12161C] lg:h-[425px]"
+                className="group relative block h-[360px] overflow-hidden rounded-[3px] bg-[#161D24] ring-1 ring-black/8 transition-shadow duration-300 hover:shadow-[0_14px_30px_rgba(16,35,54,0.16)] lg:h-[425px]"
               >
                 <StoreImage
                   src={card.imageSrc}
                   alt={card.imageAlt}
                   fill
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                  objectPosition="50% 0%"
-                  className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                  objectPosition={card.slug === 'pvd-matte' ? '50% 25%' : '50% 10%'}
+                  className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.045]"
                 />
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0"
                   style={{
                     background:
-                      'linear-gradient(180deg, rgba(8,12,18,0) 46%, rgba(8,14,21,0.58) 68%, rgba(7,13,20,0.92) 100%)',
+                      'linear-gradient(180deg, rgba(10,16,24,0) 0%, rgba(10,16,24,0) 58%, rgba(10,16,24,0.34) 76%, rgba(10,16,24,0.70) 100%)',
                   }}
                 />
-                <div className="absolute inset-x-5.5 bottom-5.5 z-[2] text-white">
+                <div
+                  className="absolute inset-x-5.5 bottom-5.5 z-[2] text-white"
+                  style={{ textShadow: '0 1px 10px rgba(0,0,0,0.45)' }}
+                >
                   <h3 className="font-display text-[25px] leading-[1.15] font-bold tracking-[-0.02em]">
                     {card.title}
                   </h3>
-                  <p className="mt-1.5 mb-4 text-[13.5px] text-white/90 tabular-nums">
+                  <p className="mt-1.5 mb-4 text-[13.5px] text-white/95 tabular-nums">
                     {card.shadeSummary} · From <DisplayPrice paise={card.startingPricePaise} />
                   </p>
-                  <span className="inline-block rounded-[2px] bg-white px-4.5 py-2.5 text-[11.5px] font-bold tracking-[0.06em] text-[#101A24] uppercase transition-colors group-hover:bg-copper group-hover:text-white">
+                  <span className="inline-block rounded-[2px] bg-white px-4.5 py-2.5 text-[11.5px] font-bold tracking-[0.06em] text-[#101A24] uppercase shadow-sm transition-colors group-hover:bg-copper group-hover:text-white">
                     View Shades →
                   </span>
                 </div>

@@ -2,6 +2,20 @@
 
 All notable changes to the **Gatimaan Industries** e-commerce platform are documented here.
 
+## [0.2.2] — 2026-12-22 (Hero Coating Animation, Lighter Poster Scrims & Vector BrandLogo)
+
+### Changed
+
+- Replaced raster `gi-monogram.webp` / `gi-logo-white.webp` (`-13.7 KB` from `public/`) with crisp vector SVG `BrandLogo` (`src/components/brand/BrandLogo.tsx`) featuring a split-bar `GI` monogram, hairline copper datum accent, and stacked `GATIMAAN` / `INDUSTRIES` lockup across both header and footer.
+- Upgraded `HeroSwatchSelector` and `src/app/globals.css` with GPU-composited left-to-right PVD reveal wipe (`clip-path` + scale settle), metallic sweep beam, eager preloading of all 4 hero swatches, and shade-matched luminous accent tinting on the animated `Into ...` phrase (respecting `prefers-reduced-motion`).
+- Softened the bottom gradient scrim on `#finishes` 4 poster cards (`58% → 70% max`) with subtle text shadow, refined `PVD Matte` focal framing (`50% 25%`), and added subtle border/hover elevation.
+
+### Verified
+
+- `npm run lint` (`0` warnings), `npm run typecheck`, and `npm run build` all exited `0`.
+- Budgets: `public/` `590.2 KB / 1024.0 KB`, CSS `8.7 KB gzip / 7.5 KB br`, Root JS `110.9 KB br / 130.1 KB gzip`, `scan-secrets` `PASS (130 files scanned)`.
+- Visually confirmed header/footer vector `BrandLogo` and Hero `PVD Copper` live update at `http://localhost:3000/` (`0` failed requests, `0` hydration errors).
+
 ## [0.2.1] — 2026-12-22 (Storefront Pixel-Match to Locked Reference v3)
 
 ### Changed

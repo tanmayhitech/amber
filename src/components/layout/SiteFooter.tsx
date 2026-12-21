@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { StoreImage } from '@/components/media/StoreImage';
+import { BrandLogo } from '@/components/brand/BrandLogo';
 import { BRAND_CONFIG } from '@/config/brand';
 
 export function SiteFooter() {
@@ -106,14 +106,9 @@ export function SiteFooter() {
           </div>
 
           <div className="sm:text-right">
-            <StoreImage
-              src="/preview/gi-logo-white.webp"
-              alt={BRAND_CONFIG.name}
-              width={110}
-              height={46}
-              sizes="110px"
-              className="mb-3.5 h-[46px] w-auto object-contain sm:ml-auto"
-            />
+            <div className="mb-3.5 sm:flex sm:justify-end">
+              <BrandLogo variant="light" />
+            </div>
             <div className="text-[11.5px] leading-relaxed text-[#B5C3CF]">
               {BRAND_CONFIG.supportEmail}
               <br />
