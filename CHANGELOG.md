@@ -2,6 +2,19 @@
 
 All notable changes to the **Gatimaan Industries** e-commerce platform are documented here.
 
+## [0.2.1] — 2026-12-22 (Storefront Pixel-Match to Locked Reference v3)
+
+### Changed
+
+- Compressed all 21 locked design-reference photos (`gi-monogram`, `gi-logo-white`, 4 `hero-s2g-*`, 4 `poster-finish-*`, `why-plant`, 6 studio bottle cards, 3 Spaces gallery photos, `bulk-bg`) into retina WebP under `public/preview/` (`603.4 KB` total; `public/` = `603.8 KB`, strictly `< 1024 KB`).
+- Extended `src/components/media/StoreImage.tsx` to resolve local `/preview/*` paths cleanly alongside Supabase Storage URLs.
+- Rebuilt `SiteHeader`, `SiteFooter`, `HeroSwatchSelector`, `StoreLayout`, and `src/app/(store)/page.tsx` with `DisplayCurrencyProvider`, `BagCountLink`, `FlagshipProductsSection` (filter tabs + pack-size toggles + live Bag add), and `BulkQuoteDesk` (live WhatsApp pre-filled GST quote builder) to match `gatimaan-flagship-navy-copper.html` / `gatimaan-full-v3.jpg` section-for-section.
+
+### Verified
+
+- `npm run lint` (`0` warnings), `npm run typecheck`, `npm run test:unit` (`5` files, `26` tests), and `npm run build` all exited `0`.
+- Budgets: `public/` `603.8 KB / 1024.0 KB`, CSS `8.3 KB gzip / 7.1 KB br`, Root JS `110.9 KB br / 130.1 KB gzip`, `scan-secrets` `PASS (129 files scanned)`.
+
 ## [0.2.0] — 2026-12-22 (Phases 2–6 — Full Platform Scaffold & Core Implementation)
 
 ### Added

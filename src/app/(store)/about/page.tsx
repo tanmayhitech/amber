@@ -16,9 +16,9 @@ export default function AboutPage() {
         stainless steel fabricators, elevator firms, architects, and retail maintenance buyers.
       </p>
       <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-        {WHY_CHOOSE_ITEMS.map((item) => (
-          <div key={item.num} className="border-t-2 border-navy pt-5">
-            <p className="text-xs font-bold text-copper tabular-nums">{item.num}</p>
+        {WHY_CHOOSE_ITEMS.map((item, idx) => (
+          <div key={item.title} className="border-t-2 border-navy pt-5">
+            <p className="text-xs font-bold text-copper tabular-nums">0{idx + 1}</p>
             <h2 className="mt-2 font-display text-lg font-bold text-ink">{item.title}</h2>
             <p className="mt-2 text-sm leading-relaxed text-muted">{item.body}</p>
           </div>

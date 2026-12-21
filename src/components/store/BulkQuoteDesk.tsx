@@ -1,0 +1,160 @@
+'use client';
+
+import { useState } from 'react';
+import { StoreImage } from '@/components/media/StoreImage';
+import { useDisplayCurrency } from '@/components/store/DisplayCurrencyContext';
+import { BRAND_CONFIG } from '@/config/brand';
+import { BULK_SHADES, BULK_VOLUMES } from '@/features/catalog/showcase';
+
+export function BulkQuoteDesk() {
+  const { formatPaise } = useDisplayCurrency();
+  const [shade, setShade] = useState<string>(BULK_SHADES[0]);
+  const [volumeValue, setVolumeValue] = useState<string>(BULK_VOLUMES[0].value);
+
+  const selectedVol = BULK_VOLUMES.find((v) => v.value === volumeValue) ?? BULK_VOLUMES[0];
+  const displayPrice = formatPaise(selectedVol.pricePaise);
+  const waMessage = `Hi ${BRAND_CONFIG.name}, please share a GST quote for ${shade} - ${selectedVol.value} (${displayPrice}) with Clear Lock (GI05).`;
+  const waHref = `https://wa.me/${BRAND_CONFIG.whatsappDigits}?text=${encodeURIComponent(waMessage)}`;
+
+  return (
+    <section id="bulk-trade" className="relative overflow-hidden bg-[#131117] py-[76px] text-white">
+      <StoreImage
+        src="/preview/bulk-bg.webp"
+        alt="Brushed silver steel transitioning into mirror PVD gold"
+        fill
+        sizes="100vw"
+        className="object-cover opacity-72"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            'linear-gradient(95deg, rgba(16,14,20,0.92) 0%, rgba(16,14,20,0.52) 52%, rgba(16,14,20,0.20) 100%)',
+        }}
+      />
+
+      <div className="relative z-[2] mx-auto grid max-w-[1260px] grid-cols-1 items-center gap-11 px-5 sm:px-8 lg:grid-cols-[1.05fr_0.95fr]">
+        <div>
+          <p className="mb-2.5 text-[12px] font-medium text-copper-soft">5 Ltr Bulk Orders</p>
+          <h2 className="font-display text-[34px] leading-[1.15] font-light sm:text-[38px]">
+            Transform Bare Steel
+            <br />
+            in <strong className="font-bold text-white">15 Minutes on Site.</strong>
+          </h2>
+          <p className="mt-3.5 max-w-[48ch] text-[14.5px] leading-relaxed text-[#D6DFE6]">
+            Need commercial{' '}
+            <strong className="font-semibold text-white">
+              5 Ltr Packs ({formatPaise(1199900)})
+            </strong>{' '}
+            or recurring workshop supply? Select your shade and pack volume to send a pre-filled GST
+            quote request straight to our Kanpur plant.
+          </p>
+          <p className="mt-5 text-[13px] text-[#D2DCE5]">
+            Looking for a regional dealership?{' '}
+            <a
+              href={`tel:${BRAND_CONFIG.phoneE164}`}
+              className="border-b border-copper-soft/55 pb-0.5 font-medium text-copper-soft hover:text-white"
+            >
+              Call {BRAND_CONFIG.phoneDisplay}
+            </a>
+          </p>
+        </div>
+
+        <div className="border-t-[3px] border-[#C86438] bg-white p-7 text-ink shadow-[0_24px_52px_rgba(0,0,0,0.45)]">
+          <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-3">
+            <strong className="font-display text-[16px] font-bold">
+              5 Ltr Bulk &amp; GST Quote Desk
+            </strong>
+            <span className="text-[10.5px] font-medium text-navy tabular-nums">
+              Trade Direct · {BRAND_CONFIG.phoneDisplay}
+            </span>
+          </div>
+
+          <div className="mb-3.5 grid gap-3 sm:grid-cols-2">
+            <div>
+              <label
+                htmlFor="bulk-shade"
+                className="mb-1 block text-[9.5px] font-semibold tracking-[0.08em] text-muted uppercase"
+              >
+                Selected Shade (SKU)
+              </label>
+              <select
+                id="bulk-shade"
+                value={shade}
+                onChange={(e) => setShade(e.target.value)}
+                className="w-full border border-[#CFD8E2] bg-[#F9FBFD] px-2.5 py-2 text-[12px] font-medium text-ink"
+              >
+                {BULK_SHADES.map((s) => (
+                  <option key={s} value={s}>
+                    {s}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label
+                htmlFor="bulk-vol"
+                className="mb-1 block text-[9.5px] font-semibold tracking-[0.08em] text-muted uppercase"
+              >
+                Pack Volume
+              </label>
+              <select
+                id="bulk-vol"
+                value={volumeValue}
+                onChange={(e) => setVolumeValue(e.target.value)}
+                className="w-full border border-[#CFD8E2] bg-[#F9FBFD] px-2.5 py-2 text-[12px] font-medium text-ink"
+              >
+                {BULK_VOLUMES.map((v) => (
+                  <option key={v.value} value={v.value}>
+                    {v.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          <div className="mb-3.5 grid gap-3 sm:grid-cols-2">
+            <div>
+              <span className="mb-1 block text-[9.5px] font-semibold tracking-[0.08em] text-muted uppercase">
+                Topcoat Companion
+              </span>
+              <div className="border border-[#CFD8E2] bg-[#F9FBFD] px-2.5 py-2 text-[12px] font-medium text-ink">
+                + Anti-Scratch Clear Lock (GI05)
+              </div>
+            </div>
+            <div>
+              <span className="mb-1 block text-[9.5px] font-semibold tracking-[0.08em] text-muted uppercase">
+                Invoice Type
+              </span>
+              <div className="border border-[#CFD8E2] bg-[#F9FBFD] px-2.5 py-2 text-[12px] font-medium text-ink">
+                B2B GST Tax Invoice
+              </div>
+            </div>
+          </div>
+
+          <div className="mb-3.5 flex items-center justify-between border border-line bg-[#F3F6F9] px-3.5 py-3">
+            <div>
+              <span className="block text-[11px] text-muted">
+                Factory Direct Rate · Kanpur 48-Hr Dispatch
+              </span>
+              <span className="text-[11px] font-semibold text-[#A14823]">
+                {selectedVol.weightNote}
+              </span>
+            </div>
+            <strong className="text-[16px] font-bold text-ink tabular-nums">{displayPrice}</strong>
+          </div>
+
+          <a
+            href={waHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="block w-full bg-navy py-3 text-center text-[12px] font-semibold tracking-[0.06em] text-white uppercase transition-colors hover:bg-copper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+          >
+            Send Pre-Filled Quote on WhatsApp →
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}

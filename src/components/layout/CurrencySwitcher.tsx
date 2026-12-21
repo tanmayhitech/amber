@@ -1,27 +1,31 @@
 'use client';
 
-import { useState } from 'react';
-import { DISPLAY_CURRENCIES, type DisplayCurrency } from '@/config/commerce';
+import { useDisplayCurrency } from '@/components/store/DisplayCurrencyContext';
+import type { DisplayCurrency } from '@/config/commerce';
 
-/**
- * Tiny client leaf for display-only currency preference in the B4 top bar.
- * Checkout and GST invoicing always settle strictly in INR.
- */
+const OPTIONS: readonly { readonly code: DisplayCurrency; readonly label: string }[] = [
+  { code: 'INR', label: 'INR ₹' },
+  { code: 'USD', label: 'USD $' },
+  { code: 'AED', label: 'AED د.إ' },
+  { code: 'EUR', label: 'EUR €' },
+  { code: 'GBP', label: 'GBP £' },
+];
+
 export function CurrencySwitcher() {
-  const [currency, setCurrency] = useState<DisplayCurrency>('INR');
+  const { currency, setCurrency } = useDisplayCurrency();
 
   return (
-    <label className="inline-flex items-center gap-1.5 text-[11px] font-medium tracking-[0.06em] text-white/80">
+    <label className="inline-flex items-center">
       <span className="sr-only">Display currency (checkout settles in INR)</span>
       <select
         value={currency}
         onChange={(e) => setCurrency(e.target.value as DisplayCurrency)}
-        className="cursor-pointer rounded-[2px] border border-white/25 bg-transparent px-1.5 py-0.5 text-[11px] font-semibold text-white outline-none focus-visible:ring-2 focus-visible:ring-copper-soft"
-        aria-label="Display currency"
+        className="cursor-pointer rounded-[2px] border border-white/25 bg-white/10 px-2 py-0.5 text-[10px] font-medium tracking-[0.06em] text-white outline-none hover:border-white/50 focus-visible:ring-2 focus-visible:ring-copper-soft tabular-nums"
+        aria-label="Select display currency"
       >
-        {DISPLAY_CURRENCIES.map((code) => (
-          <option key={code} value={code} className="bg-navy-deep text-white">
-            {code}
+        {OPTIONS.map((opt) => (
+          <option key={opt.code} value={opt.code} className="bg-navy-deep text-white">
+            {opt.label}
           </option>
         ))}
       </select>

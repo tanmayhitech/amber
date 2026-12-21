@@ -1,62 +1,128 @@
 import Link from 'next/link';
+import { StoreImage } from '@/components/media/StoreImage';
 import { BRAND_CONFIG } from '@/config/brand';
-import { FOOTER_COLUMNS } from '@/config/navigation';
-import { NewsletterForm } from '@/components/layout/NewsletterForm';
 
 export function SiteFooter() {
-  const year = new Date().getFullYear();
-
   return (
-    <footer className="bg-navy-deep text-white">
-      <div className="mx-auto max-w-[1260px] px-5 py-14 sm:px-8">
-        <div className="grid gap-10 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
-          <div>
-            <p className="font-display text-xl font-bold tracking-[0.06em]">
-              GATIMAAN <span className="font-light text-white/75">INDUSTRIES</span>
-            </p>
-            <p className="mt-3 max-w-sm text-sm leading-relaxed text-white/75">
-              Steel Coat™ PVD architectural coatings &amp; Glossic™ surface care — manufactured and
-              dispatched direct from Kanpur Nagar.
-            </p>
-            <p className="mt-4 text-xs leading-relaxed text-white/65">
-              {BRAND_CONFIG.address.line1}, {BRAND_CONFIG.address.line2},{' '}
-              {BRAND_CONFIG.address.city}, {BRAND_CONFIG.address.state} —{' '}
-              {BRAND_CONFIG.address.pincode}
-            </p>
-            <p className="mt-2 text-xs text-copper-soft tabular-nums">
-              {BRAND_CONFIG.supportEmail} · {BRAND_CONFIG.phoneDisplay}
-            </p>
-            <NewsletterForm />
-          </div>
-
-          {FOOTER_COLUMNS.map((col) => (
-            <div key={col.heading}>
-              <h2 className="text-xs font-semibold tracking-[0.12em] text-copper-soft uppercase">
-                {col.heading}
-              </h2>
-              <ul className="mt-4 space-y-2.5">
-                {col.links.map((link) => (
-                  <li key={link.href}>
-                    <Link
-                      href={link.href}
-                      className="text-sm text-white/80 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper-soft"
-                    >
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-white/15 pt-6 text-xs text-white/60 sm:flex-row sm:items-center">
-          <p>
-            © {year} {BRAND_CONFIG.name}. All rights reserved.
-          </p>
-          <p>GST-invoiced pan-India dispatch · Checkout settles in INR</p>
+    <>
+      {/* Popular Shades Ribbon */}
+      <div className="border-t-2 border-[#C86438] bg-navy-mid py-3.5 text-[12px] text-[#EEF2F5]">
+        <div className="mx-auto flex max-w-[1260px] flex-wrap items-center justify-between gap-3 px-5 sm:px-8">
+          <strong className="font-display text-[11.5px] font-bold tracking-[0.06em] uppercase">
+            Popular Shades
+          </strong>
+          <span className="text-white/90">
+            PVD Rose Gold (GI02) &nbsp;|&nbsp; PVD Sunlight Gold (GI01) &nbsp;|&nbsp; PVD Copper
+            (GI04) &nbsp;|&nbsp; SS Matte Black (GI17) &nbsp;|&nbsp; Clear Lock (GI05) &nbsp;|&nbsp;
+            Glossic (PC-02)
+          </span>
         </div>
       </div>
-    </footer>
+
+      {/* Main Prussian Navy Footer */}
+      <footer className="bg-navy py-13 text-[#E9EEF2]">
+        <div className="mx-auto grid max-w-[1260px] grid-cols-1 gap-9 px-5 sm:grid-cols-2 sm:px-8 lg:grid-cols-[1fr_1fr_1.2fr_1.1fr]">
+          <div>
+            <h2 className="mb-3.5 font-display text-[12.5px] font-semibold tracking-[0.05em] text-copper-soft uppercase">
+              Products
+            </h2>
+            <ul className="space-y-2 text-[12.5px] text-[#CFD9E2]">
+              <li>
+                <Link href="/collections/pvd-glossy" className="hover:text-white">
+                  PVD Mirror &amp; Matte (7 Shades)
+                </Link>
+              </li>
+              <li>
+                <Link href="/collections/metallic-twin" className="hover:text-white">
+                  Metallic 1 Ltr Twin Packs
+                </Link>
+              </li>
+              <li>
+                <Link href="/collections/antique-finishes" className="hover:text-white">
+                  Brushed Antique Gold Kit
+                </Link>
+              </li>
+              <li>
+                <Link href="/collections/clear-coat-and-kits" className="hover:text-white">
+                  Anti-Scratch Clear Lock
+                </Link>
+              </li>
+              <li>
+                <Link href="/collections/glossic-care" className="hover:text-white">
+                  Glossic™ Surface Polish
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h2 className="mb-3.5 font-display text-[12.5px] font-semibold tracking-[0.05em] text-copper-soft uppercase">
+              Policies &amp; Trade
+            </h2>
+            <ul className="space-y-2 text-[12.5px] text-[#CFD9E2]">
+              <li>
+                <Link href="/help#shipping" className="hover:text-white">
+                  48-Hr Kanpur Dispatch
+                </Link>
+              </li>
+              <li>
+                <Link href="/help#returns" className="hover:text-white">
+                  Replacement Terms
+                </Link>
+              </li>
+              <li>
+                <Link href="/contact#bulk" className="hover:text-white">
+                  GST Tax Invoices (B2B)
+                </Link>
+              </li>
+              <li>
+                <Link href="/contact#bulk" className="hover:text-white">
+                  Dealer &amp; Bulk Enquiries
+                </Link>
+              </li>
+              <li>
+                <Link href="/help#how-it-works" className="hover:text-white">
+                  Spray Application Guide
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h2 className="mb-3.5 font-display text-[12.5px] font-semibold tracking-[0.05em] text-copper-soft uppercase">
+              Kanpur Plant
+            </h2>
+            <ul className="space-y-2 text-[12.5px] text-[#CFD9E2]">
+              <li>Gatimaan Industries (Steel Coat™)</li>
+              <li>{BRAND_CONFIG.address.line1}</li>
+              <li>
+                {BRAND_CONFIG.address.line2}, {BRAND_CONFIG.address.city}
+              </li>
+              <li>
+                {BRAND_CONFIG.address.state} — {BRAND_CONFIG.address.pincode}
+              </li>
+              <li className="tabular-nums">Trade Desk: {BRAND_CONFIG.phoneDisplay}</li>
+            </ul>
+          </div>
+
+          <div className="sm:text-right">
+            <StoreImage
+              src="/preview/gi-logo-white.webp"
+              alt={BRAND_CONFIG.name}
+              width={110}
+              height={46}
+              sizes="110px"
+              className="mb-3.5 h-[46px] w-auto object-contain sm:ml-auto"
+            />
+            <div className="text-[11.5px] leading-relaxed text-[#B5C3CF]">
+              {BRAND_CONFIG.supportEmail}
+              <br />
+              www.{BRAND_CONFIG.domain}
+              <br />© {BRAND_CONFIG.name} · Kanpur, India
+            </div>
+          </div>
+        </div>
+      </footer>
+    </>
   );
 }

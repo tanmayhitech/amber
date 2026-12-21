@@ -2,9 +2,8 @@ import Image from 'next/image';
 
 /**
  * SINGLE image wrapper for the entire application (around next/image).
- * - Enforces explicit dimensions or locked aspect ratio (zero CLS).
+ * - Supports local `/preview/*.webp` paths AND Supabase Storage paths.
  * - Sets priority + fetchPriority="high" ONLY on the single above-the-fold LCP image.
- * - Resolves Supabase Storage paths via NEXT_PUBLIC_SUPABASE_URL when configured.
  */
 export interface StoreImageProps {
   readonly src: string;
@@ -19,7 +18,7 @@ export interface StoreImageProps {
 }
 
 export function resolveStorageUrl(storagePath: string): string | null {
-  if (storagePath.startsWith('https://')) return storagePath;
+  if (storagePath.startsWith('https://') || storagePath.startsWith('/')) return storagePath;
   const baseUrl = process.env['NEXT_PUBLIC_SUPABASE_URL'];
   if (!baseUrl) return null;
   const trimmed = baseUrl.replace(/\/+$/, '');
