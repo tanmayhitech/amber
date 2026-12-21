@@ -1,3 +1,5 @@
+import { NextResponse } from 'next/server';
+
 export type AppErrorCode =
   | 'VALIDATION_ERROR'
   | 'UNAUTHENTICATED'
@@ -25,13 +27,15 @@ export class AppError extends Error {
   constructor(
     code: AppErrorCode,
     message: string,
-    options?: { expose?: boolean; cause?: unknown },
+    statusOrOptions?: number | { expose?: boolean; status?: number; cause?: unknown },
   ) {
-    super(message, options?.cause !== undefined ? { cause: options.cause } : undefined);
+    const opts =
+      typeof statusOrOptions === 'number' ? { status: statusOrOptions } : statusOrOptions;
+    super(message, opts?.cause !== undefined ? { cause: opts.cause } : undefined);
     this.name = 'AppError';
     this.code = code;
-    this.status = STATUS_BY_CODE[code];
-    this.expose = options?.expose ?? code !== 'INTERNAL_ERROR';
+    this.status = opts?.status ?? STATUS_BY_CODE[code];
+    this.expose = opts?.expose ?? code !== 'INTERNAL_ERROR';
   }
 }
 
@@ -59,4 +63,9 @@ export function toPublicErrorPayload(err: unknown): {
       },
     },
   };
+}
+
+export function errorResponse(err: unknown): NextResponse {
+  const payload = toPublicErrorPayload(err);
+  return NextResponse.json(payload.body, { status: payload.status });
 }

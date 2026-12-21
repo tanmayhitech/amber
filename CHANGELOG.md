@@ -2,6 +2,34 @@
 
 All notable changes to the **Gatimaan Industries** e-commerce platform are documented here.
 
+## [0.2.0] — 2026-12-22 (Phases 2–6 — Full Platform Scaffold & Core Implementation)
+
+### Added
+
+- **Phase 2 (Database & Auth):**
+  - `supabase/config.toml`, idempotent dev-only `supabase/seed.sql` (HSN codes left `NULL` pending client confirmation), and append-only migrations `0001_extensions_and_helpers.sql` through `0009_atomic_rpcs.sql` enforcing integer paise, RLS on 100% of tables, safe public views (`v_public_*`), deterministic `FOR UPDATE` locking, coupon validation inside `create_order_atomic`, webhook-first `capture_payment_atomic`, `cancel_order_atomic`, `expire_pending_orders_atomic` + `pg_cron` 15-min schedule, `process_return_atomic` + sequential GST credit notes, and `adjust_inventory_atomic`.
+  - Supabase helpers (`src/lib/db/{database.types,browser,server,admin}.ts`), server-side RBAC/MFA guard (`src/lib/auth/require-admin.ts`), and Docker-gated integration test suite (`tests/integration/atomic-commerce.test.ts`).
+- **Phase 3 (Security, Features & API Routes):**
+  - Fail-closed Upstash REST rate limiter (`src/lib/security/rate-limit.ts`), Turnstile verifier (`src/lib/security/turnstile.ts`), constant-time Razorpay HMAC/order helper (`src/lib/payments/razorpay.ts`), order state machine (`src/features/orders/state-machine.ts`), ID-only Zustand cart & wishlist stores, paise shipping calculator, and shared Zod schemas.
+  - 12 thin Zod-validated `/api/*` Route Handlers (each `43–102` lines, strictly `≤ 120`): `/api/health`, `/api/cron/expire-orders`, `/api/orders`, `/api/orders/track`, `/api/coupons/validate`, `/api/payments/razorpay/{order,verify,webhook}`, `/api/newsletter`, `/api/inquiries`, `/api/admin/uploads/presign`, `/api/admin/ledger/export`.
+- **Phase 4 (RSC Storefront):**
+  - Locked Prussian Navy & Copper storefront: `SiteHeader` (`B4` top bar + `CurrencySwitcher` + clean `GI | GATIMAAN / INDUSTRIES`), `SiteFooter` (`NewsletterForm`), `HeroSwatchSelector` (`C1` + `S1` white pill swatches), proof strip, 4 dark-base `3:4` finish poster cards, Why Choose Us, `StoreImage.tsx`, and routes `/`, `/collections/[slug]`, `/products/[slug]`, `/cart`, `/checkout`, `/track-order`, `/about`, `/help`, `/contact`.
+- **Phase 5 (Protected Admin Portal):**
+  - Empty `/admin/login` form (zero hardcoded passwords or demo autofill buttons) and `requireAdminOrRedirect()`-guarded `/admin/{overview,orders,products,coupons,media,inquiries,analytics,ledger,health}`.
+- **Phase 6 (SEO & Tests):**
+  - Dynamic `src/app/sitemap.ts` plus unit tests `tests/unit/state-machine.test.ts` and `tests/unit/razorpay-hmac.test.ts`.
+
+### Changed
+
+- Extended `src/lib/security/errors.ts` (`AppError` optional HTTP status override + `errorResponse()` helper) and aligned API routes to the existing `logger` singleton (`src/lib/observability/logger.ts`).
+- Removed placeholder `src/app/page.tsx` in favor of `src/app/(store)/page.tsx`.
+
+### Verified
+
+- `npm run format:check`, `npm run lint` (`--max-warnings=0`), `npm run typecheck` (`tsc --noEmit`), `npm run test:unit` (5 files, 26 tests passed), and `npm run build` (`verify-env`, `next build`, `check-bundle-budget`, `scan-secrets`) all exited `0`.
+- Budgets: `public/` `0.4 KB / 1024.0 KB`, CSS `7.3 KB gzip / 6.3 KB br (limit 25.0 KB)`, Root JS `110.9 KB br (limit 120.0 KB) · 130.1 KB gzip (limit 150.0 KB)`, secret scan `PASS (125 files scanned)`.
+- Note: Remaining live integrations awaiting external credentials / client inputs (`docs/CLIENT_INPUTS.md`) are real Supabase project + Docker migration check, Razorpay live checkout.js modal, Turnstile widget token binding on client forms, Resend React Email JSX delivery, `@react-pdf/renderer` GST invoice/packing slip streaming, and Playwright E2E + Lighthouse CI.
+
 ## [0.1.0] — 2026-12-22 (Phase 1 — Tooling, Security Shell & CI)
 
 ### Added

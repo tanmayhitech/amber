@@ -1,0 +1,120 @@
+import Link from 'next/link';
+import { StoreImage } from '@/components/media/StoreImage';
+import { fetchPublicProductsByCategory } from '@/features/catalog/queries';
+import { COMPANION_CATEGORIES, FINISH_FAMILY_CARDS } from '@/features/catalog/showcase';
+import { formatInrFromPaise } from '@/lib/format/money';
+
+export const revalidate = 300;
+
+export default async function CollectionPage({
+  params,
+}: {
+  readonly params: Promise<{ readonly slug: string }>;
+}) {
+  const { slug } = await params;
+  const products = await fetchPublicProductsByCategory(slug);
+  const allFamilies = [...FINISH_FAMILY_CARDS, ...COMPANION_CATEGORIES];
+  const matchedFamily = allFamilies.find((f) => f.slug === slug);
+  const heading = slug === 'all' ? 'All Coatings & Surface Care' : (matchedFamily?.title ?? slug);
+
+  return (
+    <div className="mx-auto max-w-[1260px] px-5 py-12 sm:px-8 lg:py-16">
+      <nav aria-label="Breadcrumb" className="text-xs text-muted">
+        <Link href="/" className="hover:text-navy">
+          Home
+        </Link>{' '}
+        / <span className="text-ink">{heading}</span>
+      </nav>
+
+      <div className="mt-4 flex flex-col justify-between gap-4 border-b border-line pb-6 md:flex-row md:items-end">
+        <div>
+          <h1 className="font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+            {heading}
+          </h1>
+          <p className="mt-2 text-sm text-muted">
+            Factory-direct Steel Coat™ finishes and Glossic™ care. Live pricing and stock sync from
+            Supabase.
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <Link
+            href="/collections/all"
+            className={`border px-3 py-1.5 text-xs font-semibold uppercase ${
+              slug === 'all' ? 'border-navy bg-navy text-white' : 'border-line text-ink'
+            }`}
+          >
+            All
+          </Link>
+          {FINISH_FAMILY_CARDS.map((f) => (
+            <Link
+              key={f.slug}
+              href={`/collections/${f.slug}`}
+              className={`border px-3 py-1.5 text-xs font-semibold uppercase ${
+                slug === f.slug ? 'border-navy bg-navy text-white' : 'border-line text-ink'
+              }`}
+            >
+              {f.title}
+            </Link>
+          ))}
+        </div>
+      </div>
+
+      {products.length === 0 ? (
+        <div className="mt-10 border border-line bg-surface p-10 text-center">
+          <h2 className="font-display text-xl font-bold text-ink">
+            Catalog database not connected yet
+          </h2>
+          <p className="mx-auto mt-2 max-w-lg text-sm text-muted">
+            Once Supabase migrations (`0001`–`0009`) and `NEXT_PUBLIC_SUPABASE_URL` are configured,
+            published SKUs with live stock render here automatically via `v_public_products`.
+          </p>
+          <div className="mt-6 flex flex-wrap justify-center gap-3">
+            <Link
+              href="/contact#bulk"
+              className="inline-flex h-10 items-center bg-navy-deep px-5 text-xs font-semibold tracking-[0.08em] text-white uppercase hover:bg-copper"
+            >
+              Request Trade Quote →
+            </Link>
+          </div>
+        </div>
+      ) : (
+        <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {products.map(({ product, variants, primaryImage }) => {
+            const minPrice = variants.reduce(
+              (min, v) => (v.price_paise < min ? v.price_paise : min),
+              variants[0]?.price_paise ?? 0,
+            );
+            return (
+              <Link
+                key={product.id}
+                href={`/products/${product.slug}`}
+                className="group flex flex-col border border-line bg-white transition-colors hover:border-navy"
+              >
+                <div className="relative aspect-square overflow-hidden bg-[#EEF0F3]">
+                  {primaryImage ? (
+                    <StoreImage
+                      src={primaryImage.storage_path}
+                      alt={primaryImage.alt_text}
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                      className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                    />
+                  ) : null}
+                </div>
+                <div className="flex flex-1 flex-col p-4">
+                  <p className="text-[11px] font-semibold tracking-[0.08em] text-copper uppercase">
+                    {product.finish_family ?? product.category_slug}
+                  </p>
+                  <h2 className="mt-1 font-display text-base font-bold text-ink">{product.name}</h2>
+                  <p className="mt-auto pt-3 text-sm font-semibold text-navy tabular-nums">
+                    From {formatInrFromPaise(minPrice)}
+                  </p>
+                </div>
+              </Link>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}
