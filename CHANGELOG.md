@@ -2,6 +2,19 @@
 
 All notable changes to the **Gatimaan Industries** e-commerce platform are documented here.
 
+## [0.2.3] — 2026-12-22 (Restored Original Logo, Optical Hero Dissolve & Full-Bleed Finish Cards)
+
+### Changed
+
+- Reverted header/footer logo to the original client `GI` mark (`public/preview/gi-monogram.png`, `public/preview/gi-logo-white.png`) in lossless PNG and removed `src/components/brand/BrandLogo.tsx`.
+- Replaced hard-edged `clip-path` wipe and sweep beam in `HeroSwatchSelector` / `src/app/globals.css` with a smooth `780ms` optical cross-dissolve (`cubic-bezier(0.16, 1, 0.3, 1)`), subtle `1.8%` scale settle, soft radial aura shift, and smooth `color` transition on the `Into ...` phrase.
+- Replaced `poster-glossy.webp` and `poster-matte.webp` (which had baked bottom dark rectangles) with fresh full-bleed `3:4` architectural fluted-metal photos, cache-busted as `poster-glossy-v2.webp` (`24.8 KB`) and `poster-matte-v2.webp` (`29.7 KB`).
+
+### Verified
+
+- `npm run lint` (`0` warnings), `npm run typecheck`, and `npm run build` exited `0` (`public/` `640.4 KB / 1024.0 KB`, CSS `8.6 KB gzip`, Root JS `110.9 KB br / 130.1 KB gzip`, `scan-secrets` `PASS`).
+- Visually confirmed on `http://localhost:3000/#finishes` (`final_step_54.png`): continuous edge-to-edge fluted metal on all 4 cards, crisp restored `GI` logo, `0` failed requests.
+
 ## [0.2.2] — 2026-12-22 (Hero Coating Animation, Lighter Poster Scrims & Vector BrandLogo)
 
 ### Changed

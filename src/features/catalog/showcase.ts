@@ -87,7 +87,7 @@ export const FINISH_FAMILY_CARDS: readonly FinishFamilyCard[] = [
     title: 'PVD Glossy',
     shadeSummary: '25 Mirror Shades',
     startingPricePaise: 174900,
-    imageSrc: '/preview/poster-glossy.webp',
+    imageSrc: '/preview/poster-glossy-v2.webp',
     imageAlt: 'Mirror-gloss 24K gold pull handle mounted on dark fluted metal panel',
   },
   {
@@ -95,7 +95,7 @@ export const FINISH_FAMILY_CARDS: readonly FinishFamilyCard[] = [
     title: 'PVD Matte',
     shadeSummary: '25 Satin Shades',
     startingPricePaise: 174900,
-    imageSrc: '/preview/poster-matte.webp',
+    imageSrc: '/preview/poster-matte-v2.webp',
     imageAlt: 'Satin matte PVD rose-gold curved lever handle on fluted wall',
   },
   {

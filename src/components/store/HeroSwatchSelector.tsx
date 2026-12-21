@@ -8,49 +8,41 @@ import { HERO_SWATCHES } from '@/features/catalog/showcase';
 const SHADE_ACCENTS: Readonly<
   Record<
     'gold' | 'rose' | 'copper' | 'black',
-    {
-      readonly phraseColor: string;
-      readonly sheenGlow: string;
-      readonly ringColor: string;
-    }
+    { readonly phraseColor: string; readonly ringColor: string; readonly auraColor: string }
   >
 > = {
   gold: {
-    phraseColor: '#F5DEA0',
-    sheenGlow:
-      'linear-gradient(90deg, transparent 0%, rgba(242,208,107,0.42) 50%, transparent 100%)',
-    ringColor: '#C8A24A',
+    phraseColor: '#F3DFAA',
+    ringColor: '#C59B38',
+    auraColor: 'rgba(218, 178, 86, 0.14)',
   },
   rose: {
-    phraseColor: '#F2CBC0',
-    sheenGlow:
-      'linear-gradient(90deg, transparent 0%, rgba(232,178,169,0.46) 50%, transparent 100%)',
-    ringColor: '#C27A6E',
+    phraseColor: '#F0CBC2',
+    ringColor: '#B97268',
+    auraColor: 'rgba(214, 146, 136, 0.14)',
   },
   copper: {
-    phraseColor: '#F2BE94',
-    sheenGlow:
-      'linear-gradient(90deg, transparent 0%, rgba(218,141,92,0.48) 50%, transparent 100%)',
+    phraseColor: '#EFC09B',
     ringColor: '#B55127',
+    auraColor: 'rgba(196, 108, 62, 0.16)',
   },
   black: {
     phraseColor: '#DCE3EC',
-    sheenGlow:
-      'linear-gradient(90deg, transparent 0%, rgba(190,206,224,0.34) 50%, transparent 100%)',
-    ringColor: '#2E3540',
+    ringColor: '#2B323C',
+    auraColor: 'rgba(155, 175, 198, 0.10)',
   },
 };
 
 /**
- * Locked Hero C1 — Real steel-to-finish photography with smooth left-to-right
- * PVD coating reveal wipe + metallic shimmer sweep on swatch switch.
- * All 4 hero layers preload eagerly (only gold carries priority/fetchPriority="high")
- * so shade changes play instantly with zero network flicker.
+ * Locked Hero C1 — Luxury optical cross-dissolve across identical staircase geometry.
+ * Zero hard-edged wipes, zero fake beam flashes, zero headline layout jump:
+ * the previous finish stays pinned underneath while the new PVD finish softly
+ * blooms in over 780ms with a subtle 1.8% optical settle.
  */
 export function HeroSwatchSelector() {
   const [activeId, setActiveId] = useState<'gold' | 'rose' | 'copper' | 'black'>('gold');
   const [prevId, setPrevId] = useState<'gold' | 'rose' | 'copper' | 'black'>('gold');
-  const [transitionTick, setTransitionTick] = useState(0);
+  const [tick, setTick] = useState(0);
 
   const active = HERO_SWATCHES.find((s) => s.id === activeId) ?? HERO_SWATCHES[0]!;
   const accent = SHADE_ACCENTS[active.id];
@@ -59,7 +51,7 @@ export function HeroSwatchSelector() {
     if (nextId === activeId) return;
     setPrevId(activeId);
     setActiveId(nextId);
-    setTransitionTick((t) => t + 1);
+    setTick((t) => t + 1);
   }
 
   return (
@@ -68,18 +60,18 @@ export function HeroSwatchSelector() {
         const isActive = swatch.id === activeId;
         const isPrev = swatch.id === prevId && swatch.id !== activeId;
         const layerClass = isActive
-          ? transitionTick > 0
-            ? 'z-[1] animate-coating-reveal opacity-100'
-            : 'z-[1] opacity-100 brightness-[1.03] contrast-[1.04] saturate-[1.12]'
+          ? tick > 0
+            ? 'z-[2] animate-hero-dissolve'
+            : 'z-[2] opacity-100'
           : isPrev
-            ? 'z-0 opacity-100'
-            : 'z-0 pointer-events-none opacity-0';
+            ? 'z-[1] opacity-100'
+            : 'pointer-events-none z-0 opacity-0';
 
         return (
           <div
-            key={isActive && transitionTick > 0 ? `${swatch.id}-${transitionTick}` : swatch.id}
+            key={isActive && tick > 0 ? `${swatch.id}-${tick}` : swatch.id}
             aria-hidden={!isActive}
-            className={`absolute inset-0 will-change-[clip-path,transform] ${layerClass}`}
+            className={`absolute inset-0 will-change-[opacity,transform] ${layerClass}`}
           >
             <Image
               src={swatch.imageSrc}
@@ -96,34 +88,32 @@ export function HeroSwatchSelector() {
         );
       })}
 
-      {/* One-shot metallic light beam sweeping left->right across steel on color switch */}
-      {transitionTick > 0 && (
-        <div
-          key={`sweep-${transitionTick}`}
-          aria-hidden="true"
-          className="animate-coating-sweep pointer-events-none absolute inset-y-0 left-0 z-[2] w-[42%]"
-          style={{ background: accent.sheenGlow }}
-        />
-      )}
-
-      {/* Refined architectural dark wall scrim (keeps right staircase metal vivid & bright) */}
+      {/* Soft ambient metallic glow shifting color smoothly on the right staircase */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-[3]"
+        className="pointer-events-none absolute inset-0 z-[3] transition-[background] duration-700 ease-out"
         style={{
-          background:
-            'linear-gradient(128deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0) 20%, rgba(255,255,255,0.04) 34%, rgba(0,0,0,0) 48%), linear-gradient(90deg, rgba(9,17,26,0.90) 0%, rgba(12,22,33,0.68) 28%, rgba(13,24,36,0.22) 44%, rgba(14,20,26,0) 56%), linear-gradient(180deg, rgba(10,14,18,0.10) 0%, transparent 22%, transparent 78%, rgba(9,13,18,0.34) 100%)',
+          background: `radial-gradient(62% 85% at 74% 48%, ${accent.auraColor} 0%, transparent 72%)`,
         }}
       />
 
-      <div className="relative z-[4] mx-auto grid h-full w-full max-w-[1260px] grid-cols-1 items-end px-5 pt-10 pb-8 sm:px-8 lg:grid-cols-[1.05fr_0.95fr]">
+      {/* Crisp dark wall scrim strictly behind left typography */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-[4]"
+        style={{
+          background:
+            'linear-gradient(128deg, rgba(255,255,255,0.035) 0%, rgba(255,255,255,0) 20%, rgba(255,255,255,0.035) 34%, rgba(0,0,0,0) 48%), linear-gradient(90deg, rgba(9,17,26,0.90) 0%, rgba(12,22,33,0.68) 28%, rgba(13,24,36,0.22) 44%, rgba(14,20,26,0) 56%), linear-gradient(180deg, rgba(10,14,18,0.08) 0%, transparent 22%, transparent 80%, rgba(9,13,18,0.30) 100%)',
+        }}
+      />
+
+      <div className="relative z-[5] mx-auto grid h-full w-full max-w-[1260px] grid-cols-1 items-end px-5 pt-10 pb-8 sm:px-8 lg:grid-cols-[1.05fr_0.95fr]">
         <div className="max-w-[560px] self-center">
           <h1 className="font-display text-[40px] leading-[1.05] font-bold tracking-[-0.03em] text-white sm:text-[50px] lg:text-[54px]">
             Turn Plain Steel
             <br />
             <span
-              key={`phrase-${active.id}`}
-              className="inline-block animate-phrase-settle font-light"
+              className="font-light transition-colors duration-700 ease-out"
               style={{ color: accent.phraseColor }}
             >
               {active.phrase}
@@ -165,16 +155,13 @@ export function HeroSwatchSelector() {
           </div>
         </div>
 
-        {/* S1: Unified White Pill Color Selector with active metallic ring glow */}
+        {/* S1: Unified White Pill Color Selector */}
         <div
           role="group"
           aria-label="Preview finish color"
           className="inline-flex items-center gap-3.5 justify-self-start self-end rounded-full bg-white py-2 pr-3 pl-4.5 shadow-[0_12px_30px_rgba(0,0,0,0.28)] lg:justify-self-end"
         >
-          <span
-            key={`lbl-${active.id}`}
-            className="animate-phrase-settle min-w-[90px] text-[12.5px] font-semibold whitespace-nowrap text-ink"
-          >
+          <span className="min-w-[90px] text-[12.5px] font-semibold whitespace-nowrap text-ink transition-opacity duration-300">
             {active.label}
           </span>
           <span className="h-4 w-px shrink-0 bg-[#DDE3EA]" aria-hidden="true" />
@@ -188,8 +175,10 @@ export function HeroSwatchSelector() {
                   onClick={() => selectShade(swatch.id)}
                   aria-label={swatch.label}
                   aria-pressed={selected}
-                  className={`h-[21px] w-[21px] cursor-pointer rounded-full border border-black/15 transition-transform duration-200 hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy ${
-                    selected ? 'scale-110 outline-2 outline-offset-2' : ''
+                  className={`h-[21px] w-[21px] cursor-pointer rounded-full border border-black/15 transition-[transform,outline-color] duration-300 ease-out hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy ${
+                    selected
+                      ? 'scale-105 outline-2 outline-offset-2'
+                      : 'outline-0 outline-transparent'
                   }`}
                   style={{
                     background: swatch.dotGradient,

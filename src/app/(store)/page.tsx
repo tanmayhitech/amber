@@ -70,7 +70,7 @@ export default function HomePage() {
                   alt={card.imageAlt}
                   fill
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                  objectPosition={card.slug === 'pvd-matte' ? '50% 25%' : '50% 10%'}
+                  objectPosition={card.slug === 'pvd-glossy' ? '50% 15%' : '50% 45%'}
                   className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.045]"
                 />
                 <div
@@ -78,7 +78,7 @@ export default function HomePage() {
                   className="pointer-events-none absolute inset-0"
                   style={{
                     background:
-                      'linear-gradient(180deg, rgba(10,16,24,0) 0%, rgba(10,16,24,0) 58%, rgba(10,16,24,0.34) 76%, rgba(10,16,24,0.70) 100%)',
+                      'linear-gradient(180deg, rgba(10,16,24,0) 0%, rgba(10,16,24,0) 56%, rgba(10,16,24,0.36) 76%, rgba(10,16,24,0.72) 100%)',
                   }}
                 />
                 <div

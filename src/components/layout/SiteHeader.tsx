@@ -1,8 +1,8 @@
 import Link from 'next/link';
-import { BrandLogo } from '@/components/brand/BrandLogo';
 import { BRAND_CONFIG } from '@/config/brand';
 import { BagCountLink } from '@/components/layout/BagCountLink';
 import { CurrencySwitcher } from '@/components/layout/CurrencySwitcher';
+import { StoreImage } from '@/components/media/StoreImage';
 
 /**
  * Locked B4 Top Bar + Clean Real GI Monogram | Stacked GATIMAAN / INDUSTRIES Header.
@@ -41,9 +41,25 @@ export function SiteHeader() {
           <Link
             href="/"
             aria-label={BRAND_CONFIG.name}
-            className="inline-flex shrink-0 items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy"
+            className="inline-flex shrink-0 items-center gap-3.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy"
           >
-            <BrandLogo variant="dark" />
+            <StoreImage
+              src="/preview/gi-monogram.png"
+              alt="GI"
+              width={54}
+              height={32}
+              sizes="54px"
+              className="h-8 w-auto object-contain"
+            />
+            <span className="h-7 w-px bg-[#C4CED9]" aria-hidden="true" />
+            <span className="flex flex-col justify-center leading-none">
+              <strong className="font-display text-[16.5px] font-bold tracking-[0.07em] text-[#0D0F12] uppercase">
+                Gatimaan
+              </strong>
+              <span className="mt-1 font-display text-[9px] font-semibold tracking-[0.305em] text-[#0D0F12] uppercase">
+                Industries
+              </span>
+            </span>
           </Link>
 
           <nav
