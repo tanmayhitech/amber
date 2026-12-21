@@ -1,7 +1,12 @@
 import Link from 'next/link';
 import { StoreImage } from '@/components/media/StoreImage';
+import { FlagshipProductCardView } from '@/components/store/FlagshipProductsSection';
 import { fetchPublicProductsByCategory } from '@/features/catalog/queries';
-import { COMPANION_CATEGORIES, FINISH_FAMILY_CARDS } from '@/features/catalog/showcase';
+import {
+  COMPANION_CATEGORIES,
+  FINISH_FAMILY_CARDS,
+  FLAGSHIP_PRODUCTS,
+} from '@/features/catalog/showcase';
 import { formatInrFromPaise } from '@/lib/format/money';
 
 export const revalidate = 300;
@@ -16,6 +21,10 @@ export default async function CollectionPage({
   const allFamilies = [...FINISH_FAMILY_CARDS, ...COMPANION_CATEGORIES];
   const matchedFamily = allFamilies.find((f) => f.slug === slug);
   const heading = slug === 'all' ? 'All Coatings & Surface Care' : (matchedFamily?.title ?? slug);
+  const fallbackCards =
+    slug === 'all'
+      ? FLAGSHIP_PRODUCTS
+      : FLAGSHIP_PRODUCTS.filter((p) => p.collectionSlugs.includes(slug));
 
   return (
     <div className="mx-auto max-w-[1260px] px-5 py-12 sm:px-8 lg:py-16">
@@ -32,8 +41,7 @@ export default async function CollectionPage({
             {heading}
           </h1>
           <p className="mt-2 text-sm text-muted">
-            Factory-direct Steel Coat™ finishes and Glossic™ care. Live pricing and stock sync from
-            Supabase.
+            Factory-direct Steel Coat™ finishes and Glossic™ care manufactured in Kanpur.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -45,7 +53,7 @@ export default async function CollectionPage({
           >
             All
           </Link>
-          {FINISH_FAMILY_CARDS.map((f) => (
+          {allFamilies.map((f) => (
             <Link
               key={f.slug}
               href={`/collections/${f.slug}`}
@@ -59,25 +67,7 @@ export default async function CollectionPage({
         </div>
       </div>
 
-      {products.length === 0 ? (
-        <div className="mt-10 border border-line bg-surface p-10 text-center">
-          <h2 className="font-display text-xl font-bold text-ink">
-            Catalog database not connected yet
-          </h2>
-          <p className="mx-auto mt-2 max-w-lg text-sm text-muted">
-            Once Supabase migrations (`0001`–`0009`) and `NEXT_PUBLIC_SUPABASE_URL` are configured,
-            published SKUs with live stock render here automatically via `v_public_products`.
-          </p>
-          <div className="mt-6 flex flex-wrap justify-center gap-3">
-            <Link
-              href="/contact#bulk"
-              className="inline-flex h-10 items-center bg-navy-deep px-5 text-xs font-semibold tracking-[0.08em] text-white uppercase hover:bg-copper"
-            >
-              Request Trade Quote →
-            </Link>
-          </div>
-        </div>
-      ) : (
+      {products.length > 0 ? (
         <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {products.map(({ product, variants, primaryImage }) => {
             const minPrice = variants.reduce(
@@ -113,6 +103,30 @@ export default async function CollectionPage({
               </Link>
             );
           })}
+        </div>
+      ) : fallbackCards.length > 0 ? (
+        <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {fallbackCards.map((product) => (
+            <FlagshipProductCardView key={product.id} product={product} />
+          ))}
+        </div>
+      ) : (
+        <div className="mt-10 border border-line bg-surface p-10 text-center">
+          <h2 className="font-display text-xl font-bold text-ink">
+            Custom shade range available on order
+          </h2>
+          <p className="mx-auto mt-2 max-w-lg text-sm text-muted">
+            Contact our Kanpur plant team for full shade cards (A01–A10 antique &amp; custom project
+            batches), pack sizing, and GST trade pricing.
+          </p>
+          <div className="mt-6 flex flex-wrap justify-center gap-3">
+            <Link
+              href="/#bulk-trade"
+              className="inline-flex h-10 items-center bg-navy-deep px-5 text-xs font-semibold tracking-[0.08em] text-white uppercase hover:bg-copper"
+            >
+              Request Trade Quote →
+            </Link>
+          </div>
         </div>
       )}
     </div>

@@ -55,7 +55,7 @@ export function HeroSwatchSelector() {
   }
 
   return (
-    <section className="relative flex h-[580px] items-center overflow-hidden bg-[#0E1822] text-white lg:h-[620px]">
+    <section className="relative flex min-h-[560px] items-center overflow-hidden bg-[#0E1822] py-10 text-white lg:h-[620px] lg:py-0">
       {HERO_SWATCHES.map((swatch) => {
         const isActive = swatch.id === activeId;
         const isPrev = swatch.id === prevId && swatch.id !== activeId;
@@ -97,10 +97,18 @@ export function HeroSwatchSelector() {
         }}
       />
 
-      {/* Crisp dark wall scrim strictly behind left typography */}
+      {/* Crisp dark wall scrim — stronger on mobile so text stays sharp over steel */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-[4]"
+        className="pointer-events-none absolute inset-0 z-[4] lg:hidden"
+        style={{
+          background:
+            'linear-gradient(180deg, rgba(9,17,26,0.82) 0%, rgba(9,17,26,0.68) 60%, rgba(9,17,26,0.78) 100%)',
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-[4] hidden lg:block"
         style={{
           background:
             'linear-gradient(128deg, rgba(255,255,255,0.035) 0%, rgba(255,255,255,0) 20%, rgba(255,255,255,0.035) 34%, rgba(0,0,0,0) 48%), linear-gradient(90deg, rgba(9,17,26,0.90) 0%, rgba(12,22,33,0.68) 28%, rgba(13,24,36,0.22) 44%, rgba(14,20,26,0) 56%), linear-gradient(180deg, rgba(10,14,18,0.08) 0%, transparent 22%, transparent 80%, rgba(9,13,18,0.30) 100%)',
@@ -159,7 +167,7 @@ export function HeroSwatchSelector() {
         <div
           role="group"
           aria-label="Preview finish color"
-          className="inline-flex items-center gap-3.5 justify-self-start self-end rounded-full bg-white py-2 pr-3 pl-4.5 shadow-[0_12px_30px_rgba(0,0,0,0.28)] lg:justify-self-end"
+          className="mt-8 inline-flex items-center gap-3.5 justify-self-start self-end rounded-full bg-white py-2 pr-3 pl-4.5 shadow-[0_12px_30px_rgba(0,0,0,0.28)] lg:mt-0 lg:justify-self-end"
         >
           <span className="min-w-[90px] text-[12.5px] font-semibold whitespace-nowrap text-ink transition-opacity duration-300">
             {active.label}

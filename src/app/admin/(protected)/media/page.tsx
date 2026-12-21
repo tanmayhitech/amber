@@ -8,8 +8,9 @@ export default async function AdminMediaPage() {
     <div>
       <h1 className="font-display text-2xl font-bold text-ink">Homepage Media Blocks</h1>
       <p className="mt-2 text-sm text-muted">
-        Update Hero C1 imagery, focal points (`focal_x`, `focal_y`), and poster assets via direct
-        browser → Supabase Storage signed uploads.
+        Update Hero C1 imagery, focal points (<code className="text-ink">focal_x</code>,{' '}
+        <code className="text-ink">focal_y</code>), and poster assets via direct browser → Supabase
+        Storage signed uploads.
       </p>
     </div>
   );

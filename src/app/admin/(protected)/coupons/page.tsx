@@ -8,8 +8,8 @@ export default async function AdminCouponsPage() {
     <div>
       <h1 className="font-display text-2xl font-bold text-ink">Coupons &amp; Promotions</h1>
       <p className="mt-2 text-sm text-muted">
-        Case-insensitive coupon rules enforced inside `create_order_atomic`. Zero public redeem
-        endpoint.
+        Case-insensitive coupon rules enforced inside{' '}
+        <code className="text-ink">create_order_atomic</code>. Zero public redeem endpoint.
       </p>
     </div>
   );

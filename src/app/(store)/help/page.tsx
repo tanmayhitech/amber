@@ -31,8 +31,8 @@ export default function HelpPage() {
       <section id="returns" className="scroll-mt-28 border-t border-line pt-8">
         <h2 className="font-display text-xl font-bold text-ink">Return &amp; Replacement Policy</h2>
         <p className="mt-2 text-sm leading-relaxed text-muted">
-          Final unified replacement window is pending client confirmation in{' '}
-          <code className="text-ink">docs/CLIENT_INPUTS.md</code> (resolving prior site conflict).
+          If your shipment arrives damaged or incorrect, share unboxing photos with our Kanpur
+          support desk on phone or WhatsApp (+91 9795827127) for prompt replacement assistance.
         </p>
       </section>
 

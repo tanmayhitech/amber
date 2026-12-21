@@ -4,7 +4,34 @@ import { useState } from 'react';
 import { StoreImage } from '@/components/media/StoreImage';
 import { useDisplayCurrency } from '@/components/store/DisplayCurrencyContext';
 import { BRAND_CONFIG } from '@/config/brand';
-import { BULK_SHADES, BULK_VOLUMES } from '@/features/catalog/showcase';
+
+const BULK_SHADES = [
+  'PVD Rose Gold (GI02)',
+  'PVD Sunlight Gold (GI01)',
+  'PVD Copper (GI04)',
+  'SS Matte Black (GI17)',
+] as const;
+
+const BULK_VOLUMES = [
+  {
+    label: '5 Ltr Commercial (2 pcs/pack)',
+    value: '5 Ltr',
+    pricePaise: 1199900,
+    weightNote: '2 Cans / Pack · 5.1 kg Ship Weight',
+  },
+  {
+    label: '1 Ltr Project Pack (2 pcs/pack)',
+    value: '1 Ltr',
+    pricePaise: 289900,
+    weightNote: '2 Bottles / Pack · 1.1 kg Ship Weight',
+  },
+  {
+    label: '500 ml Trial Pack (2 pcs/pack)',
+    value: '500 ml',
+    pricePaise: 174900,
+    weightNote: '2 Bottles / Pack · 0.6 kg Ship Weight',
+  },
+] as const;
 
 export function BulkQuoteDesk() {
   const { formatPaise } = useDisplayCurrency();

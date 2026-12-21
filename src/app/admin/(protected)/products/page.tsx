@@ -8,8 +8,11 @@ export default async function AdminProductsPage() {
     <div>
       <h1 className="font-display text-2xl font-bold text-ink">Products &amp; Stock</h1>
       <p className="mt-2 text-sm text-muted">
-        Manage SKUs, `lead_time_days`, `hsn_code`, `gst_rate_bps`, presigned Supabase Storage image
-        uploads (`/api/admin/uploads/presign`), and safe `adjust_inventory_atomic` movements.
+        Manage SKUs, <code className="text-ink">lead_time_days</code>,{' '}
+        <code className="text-ink">hsn_code</code>, <code className="text-ink">gst_rate_bps</code>,
+        presigned Supabase Storage image uploads (
+        <code className="text-ink">/api/admin/uploads/presign</code>), and safe{' '}
+        <code className="text-ink">adjust_inventory_atomic</code> movements.
       </p>
     </div>
   );

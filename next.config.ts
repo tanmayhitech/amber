@@ -7,9 +7,11 @@ import type { NextConfig } from 'next';
  * - Dynamic sensitive routes (/admin/*, /checkout, /api/*) receive a per-request
  *   nonce CSP in src/proxy.ts.
  */
+const IS_DEV = process.env.NODE_ENV === 'development';
+
 const PUBLIC_CSP = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline'",
+  `script-src 'self' 'unsafe-inline'${IS_DEV ? " 'unsafe-eval'" : ''}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: https://*.supabase.co",
   "font-src 'self'",
@@ -17,7 +19,7 @@ const PUBLIC_CSP = [
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",
-  'upgrade-insecure-requests',
+  ...(IS_DEV ? [] : ['upgrade-insecure-requests']),
 ].join('; ');
 
 const nextConfig: NextConfig = {

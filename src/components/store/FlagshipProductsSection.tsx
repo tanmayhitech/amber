@@ -7,11 +7,19 @@ import { useDisplayCurrency } from '@/components/store/DisplayCurrencyContext';
 import { useCartStore } from '@/features/cart/store';
 import {
   FLAGSHIP_PRODUCTS,
-  PRODUCT_FILTER_TABS,
+  makeCartVariantId,
   type FlagshipProductCard,
 } from '@/features/catalog/showcase';
 
-function ProductCard({ product }: { readonly product: FlagshipProductCard }) {
+const FILTER_DEFS = [
+  { key: 'all', label: 'All Featured' },
+  { key: 'pvd', label: 'PVD Finishes' },
+  { key: 'metallic', label: 'Metallic Twin' },
+  { key: 'clear', label: 'Clear Lock' },
+  { key: 'glossic', label: 'Glossic Care' },
+] as const;
+
+export function FlagshipProductCardView({ product }: { readonly product: FlagshipProductCard }) {
   const { formatPaise } = useDisplayCurrency();
   const addLine = useCartStore((s) => s.addLine);
   const [selectedSize, setSelectedSize] = useState(product.defaultSizeLabel);
@@ -20,7 +28,7 @@ function ProductCard({ product }: { readonly product: FlagshipProductCard }) {
   const activeOption = product.sizes.find((s) => s.label === selectedSize) ?? product.sizes[0]!;
 
   function handleAdd() {
-    addLine(`${product.id}-${activeOption.label.toLowerCase().replace(/\s+/g, '')}`, 1);
+    addLine(makeCartVariantId(product.id, activeOption.label), 1);
     setAdded(true);
     setTimeout(() => setAdded(false), 1200);
   }
@@ -120,7 +128,11 @@ export function FlagshipProductsSection() {
         </div>
 
         <div className="mb-8 flex flex-wrap justify-center gap-2.5">
-          {PRODUCT_FILTER_TABS.map((tab) => {
+          {FILTER_DEFS.map((tab) => {
+            const count =
+              tab.key === 'all'
+                ? FLAGSHIP_PRODUCTS.length
+                : FLAGSHIP_PRODUCTS.filter((p) => p.category === tab.key).length;
             const on = tab.key === activeFilter;
             return (
               <button
@@ -128,13 +140,13 @@ export function FlagshipProductsSection() {
                 type="button"
                 aria-pressed={on}
                 onClick={() => setActiveFilter(tab.key)}
-                className={`cursor-pointer border px-4 py-2 text-[11.5px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy ${
+                className={`cursor-pointer border px-4 py-2 text-[11.5px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy tabular-nums ${
                   on
                     ? 'border-navy bg-navy font-semibold text-white'
                     : 'border-[#CFD8E2] bg-white font-medium text-ink hover:border-navy'
                 }`}
               >
-                {tab.label}
+                {tab.label} ({count})
               </button>
             );
           })}
@@ -142,7 +154,7 @@ export function FlagshipProductsSection() {
 
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {visible.map((product) => (
-            <ProductCard key={product.id} product={product} />
+            <FlagshipProductCardView key={product.id} product={product} />
           ))}
         </div>
 
@@ -151,7 +163,7 @@ export function FlagshipProductsSection() {
             href="/collections/all"
             className="inline-flex h-11 items-center border-[1.5px] border-navy px-7 text-[12px] font-semibold tracking-[0.06em] text-navy uppercase transition-colors hover:bg-navy hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
           >
-            View All 16 Products →
+            View All Finish Ranges →
           </Link>
         </div>
       </div>

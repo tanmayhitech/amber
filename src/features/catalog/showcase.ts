@@ -1,10 +1,6 @@
 /**
  * Locked Gatimaan Industries storefront showcase metadata matching
  * gatimaan-flagship-navy-copper.html / gatimaan-full-v3.jpg.
- *
- * All preview photography is served as optimized WebP from `/preview/*`
- * (total ~0.6 MB, strictly inside public/ < 1 MB budget) until live
- * Supabase Storage `catalog-media` URLs are attached.
  */
 
 export interface HeroShadeSwatch {
@@ -27,8 +23,8 @@ export interface FinishFamilyCard {
 
 export interface FlagshipProductCard {
   readonly id: string;
-  readonly variantId: string;
-  readonly category: 'pvd' | 'metallic' | 'combo' | 'clear' | 'glossic';
+  readonly category: 'pvd' | 'metallic' | 'clear' | 'glossic';
+  readonly collectionSlugs: readonly string[];
   readonly badge: string;
   readonly sku: string;
   readonly categoryLabel: string;
@@ -37,7 +33,6 @@ export interface FlagshipProductCard {
   readonly imageSrc: string;
   readonly imageAlt: string;
   readonly defaultSizeLabel: string;
-  readonly packNote: string;
   readonly sizes: readonly {
     readonly label: string;
     readonly pricePaise: number;
@@ -140,20 +135,11 @@ export const WHY_CHOOSE_ITEMS = [
   },
 ] as const;
 
-export const PRODUCT_FILTER_TABS = [
-  { key: 'all', label: 'All Bestsellers (16)' },
-  { key: 'pvd', label: 'PVD Finishes (7)' },
-  { key: 'metallic', label: 'Metallic Twin Packs (4)' },
-  { key: 'combo', label: 'Combo Kits (2)' },
-  { key: 'clear', label: 'Clear Lock (1)' },
-  { key: 'glossic', label: 'Glossic Care (2)' },
-] as const;
-
 export const FLAGSHIP_PRODUCTS: readonly FlagshipProductCard[] = [
   {
     id: 'gi02',
-    variantId: 'gi02-500ml',
     category: 'pvd',
+    collectionSlugs: ['all', 'pvd-glossy'],
     badge: 'Pack of 2',
     sku: 'GI02',
     categoryLabel: 'Steel Coat · Mirror PVD',
@@ -162,7 +148,6 @@ export const FLAGSHIP_PRODUCTS: readonly FlagshipProductCard[] = [
     imageSrc: '/preview/prod-rose-gold.webp',
     imageAlt: 'Steel Coat PVD Rose Gold twin pack bottles',
     defaultSizeLabel: '500 ml',
-    packNote: '500 ml (2 pcs) · GST incl.',
     sizes: [
       { label: '500 ml', pricePaise: 174900, note: '500 ml (2 pcs) · GST incl.' },
       { label: '1 Ltr', pricePaise: 289900, note: '1 Ltr (2 pcs) · GST incl.' },
@@ -171,8 +156,8 @@ export const FLAGSHIP_PRODUCTS: readonly FlagshipProductCard[] = [
   },
   {
     id: 'gi01',
-    variantId: 'gi01-1ltr',
     category: 'pvd',
+    collectionSlugs: ['all', 'pvd-glossy'],
     badge: 'Pack of 2',
     sku: 'GI01',
     categoryLabel: 'Steel Coat · Mirror PVD',
@@ -181,7 +166,6 @@ export const FLAGSHIP_PRODUCTS: readonly FlagshipProductCard[] = [
     imageSrc: '/preview/prod-sunlight-gold.webp',
     imageAlt: 'Steel Coat PVD Sunlight Gold twin pack bottles',
     defaultSizeLabel: '1 Ltr',
-    packNote: '1 Ltr (2 pcs) · Popular Size',
     sizes: [
       { label: '500 ml', pricePaise: 174900, note: '500 ml (2 pcs) · GST incl.' },
       { label: '1 Ltr', pricePaise: 289900, note: '1 Ltr (2 pcs) · Popular Size' },
@@ -190,8 +174,8 @@ export const FLAGSHIP_PRODUCTS: readonly FlagshipProductCard[] = [
   },
   {
     id: 'gi16',
-    variantId: 'gi16-500ml',
     category: 'pvd',
+    collectionSlugs: ['all', 'pvd-matte'],
     badge: 'Pack of 2',
     sku: 'GI16',
     categoryLabel: 'Steel Coat · Satin Matte',
@@ -200,7 +184,6 @@ export const FLAGSHIP_PRODUCTS: readonly FlagshipProductCard[] = [
     imageSrc: '/preview/prod-matte-gold.webp',
     imageAlt: 'Steel Coat SS PVD Matte Gold twin pack bottles',
     defaultSizeLabel: '500 ml',
-    packNote: '500 ml (2 pcs) · GST incl.',
     sizes: [
       { label: '500 ml', pricePaise: 174900, note: '500 ml (2 pcs) · GST incl.' },
       { label: '1 Ltr', pricePaise: 289900, note: '1 Ltr (2 pcs) · GST incl.' },
@@ -209,8 +192,8 @@ export const FLAGSHIP_PRODUCTS: readonly FlagshipProductCard[] = [
   },
   {
     id: 'gi10',
-    variantId: 'gi10-1ltr',
     category: 'metallic',
+    collectionSlugs: ['all', 'metallic-twin'],
     badge: 'Pack of 2',
     sku: 'GI10',
     categoryLabel: 'Steel Coat · Metallic Twin',
@@ -219,14 +202,13 @@ export const FLAGSHIP_PRODUCTS: readonly FlagshipProductCard[] = [
     imageSrc: '/preview/prod-metallic-twin.webp',
     imageAlt: 'Metallic Rose Gold twin system bottles',
     defaultSizeLabel: '1 Ltr',
-    packNote: 'Twin Base + Clear System',
     singleLine: '1 Ltr Twin Pack · 2 Bottles Included',
     sizes: [{ label: '1 Ltr', pricePaise: 239900, note: 'Twin Base + Clear System' }],
   },
   {
     id: 'gi11',
-    variantId: 'gi11-500ml',
     category: 'clear',
+    collectionSlugs: ['all', 'clear-coat-and-kits'],
     badge: 'Pack of 2',
     sku: 'GI11 / GI05',
     categoryLabel: 'Clear Lock · Topcoat Shield',
@@ -235,7 +217,6 @@ export const FLAGSHIP_PRODUCTS: readonly FlagshipProductCard[] = [
     imageSrc: '/preview/prod-clear-coat.webp',
     imageAlt: 'Steel Coat Clear Protective Spray twin pack',
     defaultSizeLabel: '500 ml',
-    packNote: '500 ml (2 pcs) · GST incl.',
     sizes: [
       { label: '500 ml', pricePaise: 149900, note: '500 ml (2 pcs) · GST incl.' },
       { label: '1 Ltr', pricePaise: 239900, note: '1 Ltr (2 pcs) · GST incl.' },
@@ -243,8 +224,8 @@ export const FLAGSHIP_PRODUCTS: readonly FlagshipProductCard[] = [
   },
   {
     id: 'pc02',
-    variantId: 'pc02-500ml',
     category: 'glossic',
+    collectionSlugs: ['all', 'glossic-care'],
     badge: 'Single Bottle',
     sku: 'PC-02',
     categoryLabel: 'Glossic™ · Surface Care',
@@ -253,7 +234,6 @@ export const FLAGSHIP_PRODUCTS: readonly FlagshipProductCard[] = [
     imageSrc: '/preview/prod-glossic.webp',
     imageAlt: 'Glossic multi-surface polishing compound bottle',
     defaultSizeLabel: '500 ml',
-    packNote: 'Retail Single Bottle · GST incl.',
     singleLine: '500 ml Care Bottle · Clean & Shine',
     sizes: [{ label: '500 ml', pricePaise: 65000, note: 'Retail Single Bottle · GST incl.' }],
   },
@@ -277,30 +257,24 @@ export const APPLICATION_STEPS = [
   },
 ] as const;
 
-export const BULK_SHADES = [
-  'PVD Rose Gold (GI02)',
-  'PVD Sunlight Gold (GI01)',
-  'PVD Copper (GI04)',
-  'SS Matte Black (GI17)',
-] as const;
+export function makeCartVariantId(productId: string, sizeLabel: string): string {
+  return `${productId}-${sizeLabel.toLowerCase().replace(/\s+/g, '')}`;
+}
 
-export const BULK_VOLUMES = [
-  {
-    label: '5 Ltr Commercial (2 pcs/pack)',
-    value: '5 Ltr',
-    pricePaise: 1199900,
-    weightNote: '2 Cans / Pack · 5.1 kg Ship Weight',
-  },
-  {
-    label: '1 Ltr Project Pack (2 pcs/pack)',
-    value: '1 Ltr',
-    pricePaise: 289900,
-    weightNote: '2 Bottles / Pack · 1.1 kg Ship Weight',
-  },
-  {
-    label: '500 ml Trial Pack (2 pcs/pack)',
-    value: '500 ml',
-    pricePaise: 174900,
-    weightNote: '2 Bottles / Pack · 0.6 kg Ship Weight',
-  },
-] as const;
+export function resolveCartLineDisplay(variantId: string) {
+  for (const product of FLAGSHIP_PRODUCTS) {
+    for (const sz of product.sizes) {
+      if (makeCartVariantId(product.id, sz.label) === variantId) {
+        return {
+          title: product.title,
+          sku: product.sku,
+          sizeLabel: sz.label,
+          pricePaise: sz.pricePaise,
+          note: sz.note,
+          imageSrc: product.imageSrc,
+        };
+      }
+    }
+  }
+  return null;
+}

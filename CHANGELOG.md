@@ -2,6 +2,29 @@
 
 All notable changes to the **Gatimaan Industries** e-commerce platform are documented here.
 
+## [0.2.4] — 2026-12-22 (Full Desktop, Mobile & Multi-Route QA Fix Pass)
+
+### Added
+
+- Accessible mobile navigation drawer (`src/components/layout/MobileNavToggle.tsx`) with `aria-expanded` and `Escape` close.
+- Functional shopping bag view (`src/components/store/CartView.tsx`) rendering real added items with thumbnails, SKUs, `+`/`−` quantity controls, Remove, Clear Bag, live currency-converted subtotal, and WhatsApp Trade Desk order link.
+- Extracted `src/components/store/SpacesGallerySection.tsx` so 100% of files in `src/` stay `≤ 280` lines (`≤ 300` limit).
+
+### Fixed
+
+- Fixed mobile `390×844` sticky header overflow (`Get Bulk Quote →` hidden on `< sm`), stray mobile top-bar separator dot, and strengthened mobile hero scrim for sharp headline contrast.
+- Fixed `#products` filter tabs to compute live counts strictly from rendered cards (`All Featured (6)`, `PVD Finishes (3)`, `Metallic Twin (1)`, `Clear Lock (1)`, `Glossic Care (1)`), eliminating the empty `Combo Kits (2)` state.
+- Replaced developer/migration empty states on `/collections/[slug]` with matching real product cards and a clean custom-shade inquiry state on `/collections/antique-finishes`.
+- Replaced raw markdown backticks and internal repo paths on `/help`, `/checkout`, `/admin/login`, and 6 `/admin/(protected)/*` pages with clean copy / `<code>` tags.
+- Switched `BagCountLink` and `CartView` to React 19 `useSyncExternalStore` hydration guards (clearing `react-hooks/set-state-in-effect` ESLint errors).
+- Scoped `'unsafe-eval'` CSP strictly to `NODE_ENV === 'development'` in `next.config.ts` so production stays hardened while dev console stays clean.
+
+### Verified
+
+- `npm run verify` (`lint`, `typecheck`, `test:unit` 5 files / 26 tests, `build`, `check-bundle-budget`, `scan-secrets`) exited `0`.
+- Budgets: `public/` `640.4 KB / 1024.0 KB`, CSS `8.9 KB gzip / 7.6 KB br`, Root JS `110.9 KB br / 130.1 KB gzip`, `scan-secrets` `PASS (132 files scanned)`.
+- Live re-audit passed at `390×844` mobile (`final_step_110.png` — zero overflow, crisp hero contrast, working drawer, zero dev error badge) and `1440×900` desktop across `/`, `/cart`, `/collections/all`, `/collections/antique-finishes`, `/help`, `/checkout`, and `/admin/login`.
+
 ## [0.2.3] — 2026-12-22 (Restored Original Logo, Optical Hero Dissolve & Full-Bleed Finish Cards)
 
 ### Changed
