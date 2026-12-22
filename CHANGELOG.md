@@ -2,6 +2,17 @@
 
 All notable changes to the **Gatimaan Industries** e-commerce platform are documented here.
 
+## [0.5.2] — 2026-12-22 (Pre-Launch Vercel Showcase Build Gate — Zero Fake Keys)
+
+### Changed
+
+- Updated `scripts/verify-env.mjs` so a Vercel Production deploy with **0 commerce secrets configured** succeeds in Pre-Launch Showcase Mode (building the public storefront cleanly while `/api/*` transactional routes and `/admin/*` auth remain strictly fail-closed via `src/config/env.ts` `getServerEnv()`).
+- Preserved strict all-or-nothing enforcement whenever `VERIFY_ENV_STRICT=true` or at least 1 service secret is configured in `VERCEL_ENV=production` (preventing half-configured live checkout or weak `@gmail.com`/`resend.dev` sender deploys).
+
+### Added
+
+- Added `tests/unit/verify-env.test.ts` covering showcase mode, partial-config block, strict flag, custom-domain email check, and full-env pass.
+
 ## [0.5.1] — 2026-12-22 (Restrained Luxury Motion: Fade-Out Hero Curtain, Faster Reveals & No Flashy Streaks)
 
 ### Changed
