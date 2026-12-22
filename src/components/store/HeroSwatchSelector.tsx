@@ -137,7 +137,7 @@ export function HeroSwatchSelector() {
                   ? { priority: true, fetchPriority: 'high' as const }
                   : { loading: 'eager' as const, fetchPriority: 'low' as const })}
                 sizes="100vw"
-                className="object-cover object-[86%_44%] sm:max-lg:origin-[100%_44%] sm:max-lg:scale-[1.28] sm:max-lg:object-[100%_44%] lg:object-[50%_50%]"
+                className="object-cover object-[96%_36%] sm:max-lg:origin-[100%_36%] sm:max-lg:scale-[1.30] sm:max-lg:object-[100%_36%] lg:object-[50%_50%]"
               />
             </div>
           );
@@ -164,7 +164,7 @@ export function HeroSwatchSelector() {
           className="pointer-events-none absolute inset-0 z-[4] lg:hidden"
           style={{
             background:
-              'linear-gradient(180deg, rgba(14,14,16,0) 0%, rgba(14,14,16,0) 50%, rgba(14,14,16,0.52) 66%, rgba(14,14,16,0.88) 80%, rgba(14,14,16,0.98) 92%, rgba(14,14,16,1) 100%)',
+              'linear-gradient(180deg, rgba(14,14,16,0) 0%, rgba(14,14,16,0) 48%, rgba(14,14,16,0.34) 60%, rgba(14,14,16,0.78) 74%, rgba(14,14,16,0.95) 86%, rgba(14,14,16,1) 100%)',
           }}
         />
 

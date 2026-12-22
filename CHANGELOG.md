@@ -2,6 +2,16 @@
 
 All notable changes to the **Gatimaan Industries** e-commerce platform are documented here.
 
+## [0.4.4] — 2026-12-22 (Mobile Option C: Compact CTA, Richer Bottom Shadow & Larger Type)
+
+### Changed
+
+- Applied Option C to mobile Hero (`src/components/store/HeroCopyBlock.tsx`, `src/components/store/HeroSwatchSelector.tsx`):
+  - Shifted mobile crop to `object-[96%_36%]` (and `sm:max-lg:scale-[1.30]`) so the bright left gold handrail loop stays off-screen and the headline sits cleanly over dark granite steps while keeping the upper staircase wide open.
+  - Switched mobile `CHOOSE YOUR FINISH →` from full-width bar to a sleek compact left-aligned white button (`h-[44px] w-auto px-6 rounded-[2px] bg-white/96`) with soft depth shadow (`shadow-[0_12px_30px_rgba(0,0,0,0.48)]`), opening up the lower-right staircase.
+  - Deepened the multi-stop Obsidian bottom shadow scrim (`48%` → `0.78` at `74%` → `0.95` at `86%` → `1.0` at `100%`) and strengthened headline `text-shadow` (`0 3px 22px rgba(0,0,0,0.62)`).
+  - Increased mobile type legibility (`<h1>` `33px`, metrics `15px` values / `10px` labels, `max-w-[330px]`).
+
 ## [0.4.3] — 2026-12-22 (Cleaner Mobile Hero: Bottom-Anchored Copy, No Guide Link & Compact Metrics)
 
 ### Changed
