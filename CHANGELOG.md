@@ -6,7 +6,7 @@ All notable changes to the **Gatimaan Industries** e-commerce platform are docum
 
 ### Added
 
-- Added `src/components/motion/SiteIntroCurtain.tsx` and GPU-only keyframes in `src/app/globals.css`: a crisp pure-white `#FFFFFF` architectural intro curtain showcasing the `GI | GATIMAAN INDUSTRIES` monogram lockup, champagne-gold hairline draw, and upward curtain lift (~1.46s total) on initial landing/refresh of `/`, skipping cleanly during in-app route transitions and honoring `prefers-reduced-motion: reduce`.
+- Added `src/components/motion/SiteIntroCurtain.tsx` and GPU-only parted-seam keyframes in `src/app/globals.css`: a minimal pure-white `#FFFFFF` architectural opening where the central vertical divider draws open, the `GI` monogram (with subtle metallic glint sweep) and `GATIMAAN INDUSTRIES` part cleanly outward above a 1px champagne rule, and the white curtain lifts upward smoothly (~1.58s total) with zero Skip button or subtitle clutter.
 
 ## [0.5.4] — 2026-12-22 (Desktop Swatch Pill Placement & Development Status Section)
 

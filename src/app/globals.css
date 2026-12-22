@@ -236,18 +236,7 @@ html {
   animation: heroRingProgress var(--cycle-ms, 4500ms) linear forwards;
 }
 
-/* --- White Gallery GI Intro Curtain (GPU-only, lifts cleanly off Hero) --- */
-@keyframes introMarkIn {
-  0% {
-    opacity: 0;
-    transform: translate3d(0, 10px, 0) scale(0.95);
-  }
-  100% {
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-}
-
+/* --- White Gallery GI Intro Curtain (Parted-seam architectural reveal) --- */
 @keyframes introDividerGrow {
   0% {
     opacity: 0;
@@ -259,14 +248,39 @@ html {
   }
 }
 
-@keyframes introWordmarkSlide {
+@keyframes introMarkPart {
   0% {
     opacity: 0;
-    transform: translate3d(-14px, 0, 0);
+    transform: translate3d(20px, 0, 0) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes introWordmarkPart {
+  0% {
+    opacity: 0;
+    transform: translate3d(-20px, 0, 0);
   }
   100% {
     opacity: 1;
     transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes introGlintSweep {
+  0% {
+    opacity: 0;
+    transform: translate3d(-12px, 0, 0) skewX(-18deg);
+  }
+  35% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(118px, 0, 0) skewX(-18deg);
   }
 }
 
@@ -281,6 +295,17 @@ html {
   }
 }
 
+@keyframes introLockupExit {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -14px, 0);
+  }
+}
+
 @keyframes introCurtainLift {
   0% {
     transform: translate3d(0, 0, 0);
@@ -290,30 +315,34 @@ html {
   }
 }
 
-.intro-mark {
-  animation: introMarkIn 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
 .intro-divider {
   transform-origin: center;
-  animation: introDividerGrow 420ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
+  animation: introDividerGrow 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.intro-mark {
+  animation: introMarkPart 560ms cubic-bezier(0.16, 1, 0.3, 1) 120ms both;
 }
 
 .intro-wordmark {
-  animation: introWordmarkSlide 500ms cubic-bezier(0.22, 1, 0.36, 1) 140ms both;
+  animation: introWordmarkPart 580ms cubic-bezier(0.16, 1, 0.3, 1) 140ms both;
+}
+
+.intro-glint {
+  animation: introGlintSweep 620ms cubic-bezier(0.22, 1, 0.36, 1) 420ms both;
 }
 
 .intro-rule {
   transform-origin: center;
-  animation: introRuleDraw 460ms cubic-bezier(0.22, 1, 0.36, 1) 240ms both;
+  animation: introRuleDraw 480ms cubic-bezier(0.22, 1, 0.36, 1) 340ms both;
 }
 
-.intro-sub {
-  animation: introMarkIn 420ms cubic-bezier(0.22, 1, 0.36, 1) 300ms both;
+.intro-lockup {
+  animation: introLockupExit 340ms cubic-bezier(0.4, 0, 0.2, 1) 860ms forwards;
 }
 
 .intro-curtain {
-  animation: introCurtainLift 560ms cubic-bezier(0.76, 0, 0.24, 1) 900ms forwards;
+  animation: introCurtainLift 620ms cubic-bezier(0.83, 0, 0.17, 1) 960ms forwards;
   will-change: transform;
 }
 
