@@ -20,7 +20,7 @@ export function CurrencySwitcher() {
       <select
         value={currency}
         onChange={(e) => setCurrency(e.target.value as DisplayCurrency)}
-        className="min-h-[26px] cursor-pointer rounded-[2px] border border-white/25 bg-white/10 px-2.5 py-0.5 text-[10px] font-medium tracking-[0.06em] text-white outline-none hover:border-white/50 focus-visible:ring-2 focus-visible:ring-copper-soft tabular-nums"
+        className="min-h-[26px] cursor-pointer rounded-[2px] border border-white/18 bg-white/8 px-2.5 py-0.5 text-[10px] font-medium tracking-[0.06em] text-white outline-none hover:border-white/45 focus-visible:ring-2 focus-visible:ring-copper-soft tabular-nums"
         aria-label="Select display currency"
       >
         {OPTIONS.map((opt) => (

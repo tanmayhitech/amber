@@ -29,11 +29,11 @@ export function HeroSwatchPill({
   onSelect,
 }: HeroSwatchPillProps) {
   const isMobile = variant === 'mobile';
-  const dotSizeClass = isMobile ? 'h-[22px] w-[22px]' : 'h-[21px] w-[21px] group-hover:scale-110';
-  const ringBox = isMobile ? 32 : 30;
-  const ringRadius = isMobile ? 14.2 : 13.4;
+  const dotSizeClass = isMobile ? 'h-[19px] w-[19px]' : 'h-[21px] w-[21px] group-hover:scale-110';
+  const ringBox = isMobile ? 28 : 30;
+  const ringRadius = isMobile ? 12.6 : 13.4;
   const ringCirc = 2 * Math.PI * ringRadius;
-  const trackStroke = isMobile ? 'rgba(255, 255, 255, 0.20)' : 'rgba(20, 20, 22, 0.12)';
+  const trackStroke = isMobile ? 'rgba(255, 255, 255, 0.22)' : 'rgba(20, 20, 22, 0.12)';
 
   return (
     <div
@@ -41,7 +41,7 @@ export function HeroSwatchPill({
       aria-label="Preview finish color"
       className={
         isMobile
-          ? 'inline-flex items-center gap-1.5 rounded-full bg-[#121214]/60 px-2 py-1.5 shadow-[0_8px_24px_rgba(0,0,0,0.36)] ring-1 ring-white/25 backdrop-blur-md'
+          ? 'inline-flex items-center gap-1 rounded-full bg-[#0E0E10]/58 px-1.5 py-1 shadow-[0_6px_20px_rgba(0,0,0,0.34)] ring-1 ring-white/22 backdrop-blur-md'
           : 'hidden items-center gap-2 justify-self-end self-end rounded-full bg-white/95 px-2.5 py-2 shadow-[0_12px_30px_rgba(0,0,0,0.34)] ring-1 ring-black/8 backdrop-blur-md lg:inline-flex'
       }
     >
@@ -57,7 +57,7 @@ export function HeroSwatchPill({
             aria-pressed={selected}
             className={`group relative flex cursor-pointer items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 ${
               isMobile
-                ? 'h-8 w-8 focus-visible:outline-white'
+                ? 'h-7 w-7 focus-visible:outline-white'
                 : 'h-[30px] w-[30px] focus-visible:outline-ink'
             }`}
           >
@@ -76,14 +76,14 @@ export function HeroSwatchPill({
                   r={ringRadius}
                   fill="none"
                   stroke={trackStroke}
-                  strokeWidth="1.5"
+                  strokeWidth="1.4"
                 />
                 <circle
                   cx={ringBox / 2}
                   cy={ringBox / 2}
                   r={ringRadius}
                   fill="none"
-                  stroke={isMobile ? '#E8D5A8' : ringColors[swatch.id]}
+                  stroke={ringColors[swatch.id]}
                   strokeWidth="1.75"
                   strokeLinecap="round"
                   strokeDasharray={ringCirc}

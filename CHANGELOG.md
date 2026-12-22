@@ -2,6 +2,17 @@
 
 All notable changes to the **Gatimaan Industries** e-commerce platform are documented here.
 
+## [0.4.1] — 2026-12-22 (Mobile Layout 1 Poster + Full-Width CTA + Softer Header)
+
+### Changed
+
+- Rebuilt the mobile Hero (`< lg`) into locked **Layout 1 — Poster + Full-Width CTA** keeping the full 3-line headline (`Turn Plain Steel / Into Mirror Gold / In One Afternoon.`):
+  - Moved the compact smoked-glass 4-bead pill calmly into the **top-right corner** (`top-4 right-4`) with active-finish-matched circular timer arc (`MOBILE_RING_COLORS`) so nothing sits over the curved handrail.
+  - Deepened the velvety Obsidian bottom scrim + added subtle `text-shadow` on `<h1>` for crisp legibility over diagonal metal lines.
+  - Replaced the wrapped subtitle (`"Spray on site. No removal. Clear Lock protected."`) with one crisp line: `60+ Shades · 15 Min Touch-Dry · 3 Pack Sizes` (zero orphan wraps).
+  - Made mobile `CHOOSE YOUR FINISH →` a **full-width solid white thumb button** (`#FFFFFF` / `#0E0E10`, zero brass-vs-copper clash) with centered `See 3-step guide` underneath (desktop `lg+` retains its side-by-side Champagne-Brass CTA and bottom-right white pill).
+- Softened top-bar and header borders (`CurrencySwitcher` `border-white/18`, `BagCountLink` & `MobileNavToggle` `border-black/14`).
+
 ## [0.4.0] — 2026-12-22 (Obsidian & Brushed Champagne Rebrand + Variant 1 Mobile Hero)
 
 ### Changed

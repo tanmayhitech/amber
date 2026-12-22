@@ -33,7 +33,7 @@ export function MobileNavToggle() {
         aria-controls="mobile-nav-drawer"
         aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
         onClick={() => setOpen((v) => !v)}
-        className="inline-flex h-11 w-11 cursor-pointer items-center justify-center border border-[#CFCBC2] text-ink transition-colors hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+        className="inline-flex h-11 w-11 cursor-pointer items-center justify-center border border-black/14 text-ink transition-colors hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
       >
         <svg width="20" height="20" viewBox="0 0 18 18" fill="none" aria-hidden="true">
           {open ? (

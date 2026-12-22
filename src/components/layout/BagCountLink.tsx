@@ -17,7 +17,7 @@ export function BagCountLink() {
   return (
     <Link
       href="/cart"
-      className="inline-flex h-11 shrink-0 items-center border border-[#CFCBC2] px-3 text-[11.5px] font-semibold tracking-[0.055em] whitespace-nowrap text-ink uppercase transition-colors hover:border-ink hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink sm:px-3.5 lg:h-9 tabular-nums"
+      className="inline-flex h-11 shrink-0 items-center border border-black/14 px-3 text-[11.5px] font-semibold tracking-[0.055em] whitespace-nowrap text-ink uppercase transition-colors hover:border-ink hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink sm:px-3.5 lg:h-9 tabular-nums"
     >
       Bag ({mounted ? totalQty : 0})
     </Link>
