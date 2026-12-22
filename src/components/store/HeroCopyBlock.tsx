@@ -95,7 +95,7 @@ export function HeroCopyBlock({
       <div className="mt-5 flex flex-col items-start gap-2 sm:mt-7 lg:mt-8 lg:flex-row lg:items-center lg:gap-x-7">
         <Link
           href="/#finishes"
-          className="group inline-flex h-[44px] w-auto items-center justify-center gap-2 rounded-[2px] bg-white/96 px-6 text-[12px] font-bold tracking-[0.065em] whitespace-nowrap text-navy-deep uppercase shadow-[0_12px_30px_rgba(0,0,0,0.48)] transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white lg:h-[46px] lg:px-7 lg:tracking-[0.07em] lg:shadow-none"
+          className="btn-lux btn-lux-light group inline-flex h-[44px] w-auto items-center justify-center gap-2 rounded-[2px] bg-white/96 px-6 text-[12px] font-bold tracking-[0.065em] whitespace-nowrap text-navy-deep uppercase shadow-[0_12px_30px_rgba(0,0,0,0.48)] hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white lg:h-[46px] lg:px-7 lg:tracking-[0.07em] lg:shadow-none"
         >
           <span>Choose Your Finish</span>
           <span

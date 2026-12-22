@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { StoreImage } from '@/components/media/StoreImage';
+import { Reveal } from '@/components/motion/Reveal';
 import { useDisplayCurrency } from '@/components/store/DisplayCurrencyContext';
 import { useCartStore } from '@/features/cart/store';
 import {
@@ -34,7 +35,7 @@ export function FlagshipProductCardView({ product }: { readonly product: Flagshi
   }
 
   return (
-    <article className="flex flex-col border border-line bg-white">
+    <article className="card-lux group flex flex-col border border-line bg-white hover:border-ink/25">
       <div className="relative aspect-[4/3] overflow-hidden border-b border-line bg-[#EFECE6] sm:aspect-square">
         <span className="absolute top-3 left-3 z-[2] bg-ink px-2 py-1 text-[10px] font-semibold tracking-[0.06em] text-white uppercase">
           {product.badge}
@@ -47,7 +48,7 @@ export function FlagshipProductCardView({ product }: { readonly product: Flagshi
           alt={product.imageAlt}
           fill
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          className="object-contain p-2 sm:object-cover sm:p-0"
+          className="object-contain p-2 transition-transform duration-500 ease-out group-hover:scale-[1.045] sm:object-cover sm:p-0"
         />
       </div>
 
@@ -99,7 +100,7 @@ export function FlagshipProductCardView({ product }: { readonly product: Flagshi
         <button
           type="button"
           onClick={handleAdd}
-          className="min-h-[42px] shrink-0 cursor-pointer bg-ink px-4 py-2 text-[11px] font-semibold tracking-[0.05em] whitespace-nowrap text-white uppercase transition-colors hover:bg-copper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink lg:min-h-[36px] lg:px-3.5"
+          className="btn-lux min-h-[42px] shrink-0 cursor-pointer bg-ink px-4 py-2 text-[11px] font-semibold tracking-[0.05em] whitespace-nowrap text-white uppercase hover:bg-copper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink lg:min-h-[36px] lg:px-3.5"
         >
           {added ? 'Added ✓' : 'Add to Bag'}
         </button>
@@ -116,16 +117,19 @@ export function FlagshipProductsSection() {
       : FLAGSHIP_PRODUCTS.filter((p) => p.category === activeFilter);
 
   return (
-    <section id="products" className="bg-white py-12 lg:py-[72px]">
+    <section
+      id="products"
+      className="scroll-mt-[104px] bg-white py-12 lg:scroll-mt-[126px] lg:py-[72px]"
+    >
       <div className="mx-auto max-w-[1260px] px-4 sm:px-8">
-        <div className="mb-6 text-center sm:mb-10">
+        <Reveal className="mb-6 text-center sm:mb-10">
           <h2 className="font-display text-[28px] font-light tracking-[-0.025em] text-ink sm:text-[34px]">
             Shop <strong className="font-bold">Flagship Formulations</strong>
           </h2>
           <p className="mt-1.5 text-[13.5px] text-muted text-balance sm:mt-2 sm:text-[14px]">
             Select pack size right on each card across PVD, Metallic, Clear Lock, and Glossic Care.
           </p>
-        </div>
+        </Reveal>
 
         {/* Single-row horizontal scroll on mobile (no awkward 2+2+1 wrap!) */}
         <div className="no-scrollbar -mx-4 mb-6 flex flex-nowrap gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:mb-8 sm:flex-wrap sm:justify-center sm:gap-2.5 sm:overflow-visible sm:px-0">
@@ -154,15 +158,17 @@ export function FlagshipProductsSection() {
         </div>
 
         <div className="grid grid-cols-1 gap-4.5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
-          {visible.map((product) => (
-            <FlagshipProductCardView key={product.id} product={product} />
+          {visible.map((product, idx) => (
+            <Reveal key={product.id} delayMs={(idx % 3) * 70} className="h-full">
+              <FlagshipProductCardView product={product} />
+            </Reveal>
           ))}
         </div>
 
         <div className="mt-8 text-center sm:mt-9">
           <Link
             href="/collections/all"
-            className="inline-flex h-11 items-center border-[1.5px] border-navy px-7 text-[12px] font-semibold tracking-[0.06em] text-navy uppercase transition-colors hover:bg-navy hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+            className="btn-lux btn-lux-light inline-flex h-11 items-center border-[1.5px] border-navy px-7 text-[12px] font-semibold tracking-[0.06em] text-navy uppercase hover:bg-navy hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
           >
             View All Finish Ranges →
           </Link>

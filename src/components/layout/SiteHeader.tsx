@@ -4,6 +4,7 @@ import { BagCountLink } from '@/components/layout/BagCountLink';
 import { CurrencySwitcher } from '@/components/layout/CurrencySwitcher';
 import { MobileNavToggle } from '@/components/layout/MobileNavToggle';
 import { StoreImage } from '@/components/media/StoreImage';
+import { ScrollProgressBar } from '@/components/motion/ScrollProgressBar';
 
 /**
  * Locked B4 Top Bar + Clean Original GI Monogram Header.
@@ -70,13 +71,16 @@ export function SiteHeader() {
             <Link href="/#finishes" className="border-b-2 border-brass py-1 font-bold text-ink">
               Finishes
             </Link>
-            <Link href="/#products" className="py-1 transition-colors hover:text-navy">
+            <Link href="/#products" className="nav-link-ux py-1 transition-colors hover:text-ink">
               Shop
             </Link>
-            <Link href="/#why-us" className="py-1 transition-colors hover:text-navy">
+            <Link href="/#why-us" className="nav-link-ux py-1 transition-colors hover:text-ink">
               Why Choose Us
             </Link>
-            <Link href="/#how-it-works" className="py-1 transition-colors hover:text-navy">
+            <Link
+              href="/#how-it-works"
+              className="nav-link-ux py-1 transition-colors hover:text-ink"
+            >
               How It Works
             </Link>
           </nav>
@@ -85,13 +89,14 @@ export function SiteHeader() {
             <BagCountLink />
             <Link
               href="/#bulk-trade"
-              className="hidden h-9 items-center bg-navy px-4 text-[11.5px] font-semibold tracking-[0.06em] whitespace-nowrap text-white uppercase transition-colors hover:bg-navy-mid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy sm:inline-flex"
+              className="btn-lux hidden h-9 items-center bg-navy px-4 text-[11.5px] font-semibold tracking-[0.06em] whitespace-nowrap text-white uppercase hover:bg-navy-mid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy sm:inline-flex"
             >
               Get Bulk Quote →
             </Link>
             <MobileNavToggle />
           </div>
         </div>
+        <ScrollProgressBar />
       </div>
     </header>
   );

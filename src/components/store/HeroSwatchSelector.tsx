@@ -108,7 +108,7 @@ export function HeroSwatchSelector() {
       onMouseLeave={() => setIsPaused(false)}
       onFocusCapture={() => setIsPaused(true)}
       onBlurCapture={() => setIsPaused(false)}
-      className="relative flex min-h-[calc(100svh-92px)] flex-col justify-end overflow-hidden bg-navy-deep text-white lg:block lg:h-[620px] lg:min-h-0"
+      className="sticky top-[92px] z-0 flex min-h-[calc(100svh-92px)] flex-col justify-end overflow-hidden bg-navy-deep text-white sm:top-[96px] lg:top-[114px] lg:block lg:h-[620px] lg:min-h-0"
     >
       <div className="absolute inset-0 overflow-hidden">
         {HERO_SWATCHES.map((swatch) => {

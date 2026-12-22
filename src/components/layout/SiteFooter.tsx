@@ -13,7 +13,7 @@ const POPULAR_SHADES = [
 
 export function SiteFooter() {
   return (
-    <>
+    <div className="relative z-10">
       {/* Popular Shades Ribbon — clickable chips, horizontal swipe on mobile */}
       <div className="border-t-2 border-brass bg-navy-mid py-3 text-[12px] text-[#EFEEEA]">
         <div className="mx-auto flex max-w-[1260px] flex-col gap-2 px-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-8">
@@ -25,7 +25,7 @@ export function SiteFooter() {
               <Link
                 key={shade.label}
                 href={shade.href}
-                className="inline-flex min-h-[32px] shrink-0 items-center border border-white/15 bg-white/5 px-2.5 text-[11px] whitespace-nowrap text-white/90 hover:border-copper-soft hover:text-white"
+                className="inline-flex min-h-[32px] shrink-0 items-center border border-white/15 bg-white/5 px-2.5 text-[11px] whitespace-nowrap text-white/90 transition-all duration-200 hover:-translate-y-0.5 hover:border-copper-soft hover:bg-white/10 hover:text-white"
               >
                 {shade.label}
               </Link>
@@ -168,6 +168,6 @@ export function SiteFooter() {
           </div>
         </div>
       </footer>
-    </>
+    </div>
   );
 }

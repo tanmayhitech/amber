@@ -2,6 +2,20 @@
 
 All notable changes to the **Gatimaan Industries** e-commerce platform are documented here.
 
+## [0.5.0] — 2026-12-22 (Sticky Hero Curtain-Over Scroll, Staggered Reveals & Luxury Micro-Motion)
+
+### Added
+
+- `src/components/motion/Reveal.tsx` — zero-dependency GPU-only scroll reveal (`IntersectionObserver`, staggered `delayMs`, immediate above-the-fold check, honors `prefers-reduced-motion: reduce`).
+- `src/components/motion/ScrollProgressBar.tsx` — whisper-thin `1.5px` Champagne-Brass scroll indicator pinned to the sticky header seam (`rAF`-throttled `scaleX`).
+- GPU-only motion utilities in `src/app/globals.css`: `.reveal-base` / `.reveal-in`, `.btn-lux` diagonal sheen sweep + tactile press scale, `.card-lux` smooth hover lift, `.nav-link-ux` center-out brass underline, and `scroll-behavior: smooth`.
+
+### Changed
+
+- Pinned `<HeroSwatchSelector />` (`sticky top-[92px] sm:top-[96px] lg:top-[114px] z-0`) so the gleaming staircase image stays fixed in place while the storefront sheet (`relative z-10 bg-white shadow-[0_-24px_60px_rgba(14,14,16,0.36)]`) and `SiteFooter` (`relative z-10`) glide smoothly up over it.
+- Added `scroll-mt-[104px] lg:scroll-mt-[126px]` anchor offsets across `#finishes`, `#why-us`, `#products`, `#bulk-trade`, and `#how-it-works`.
+- Added staggered scroll reveals, button sheen sweeps, image hover zooms, caption glides, and chip lifts across `page.tsx`, `HeroCopyBlock`, `SiteHeader`, `SiteFooter`, `FlagshipProductsSection`, `SpacesGallerySection`, and `BulkQuoteDesk`.
+
 ## [0.4.4] — 2026-12-22 (Mobile Option C: Compact CTA, Richer Bottom Shadow & Larger Type)
 
 ### Changed
