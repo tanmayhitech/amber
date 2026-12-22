@@ -2,6 +2,19 @@
 
 All notable changes to the **Gatimaan Industries** e-commerce platform are documented here.
 
+## [0.5.7] — 2026-12-22 (Decluttered Gallery Layout for Antique Finishes)
+
+### Changed
+
+- Simplified `src/components/store/AntiqueRangeConfigurator.tsx` and `/collections/antique-finishes`: removed nested card boxes and the 7-tab category bar above the configurator; placed the 10 borderless circular metallic color swatches on the left, multi-angle real sample photography (`poster-antique-hq.webp`, `space-hardware-hq.webp`, `why-plant-hq.webp`) on the right, and placed shade description, pack size selector, live price, and action buttons cleanly below.
+
+## [0.5.6] — 2026-12-22 (Interactive 10-Shade Antique Range Configurator)
+
+### Added
+
+- Added all 10 verified Steel Coat® Antique Series shades (`A01 Antique Gold` through `A10 Old Brass`) and pack options (`1 Ltr Kit` at `₹3,799`, `500 ml Trial`, `5 Ltr Bulk`) in `src/features/catalog/showcase.ts`, with cart resolution (`antique-a01-1ltr-kit` .. `antique-a10-1ltr-kit`) inside `resolveCartLineDisplay`.
+- Built `src/components/store/AntiqueRangeConfigurator.tsx` and mounted it on `/collections/antique-finishes`: clicking **Antique Finishes** immediately presents all 10 brushed-metal shade swatches, live selected orb stage, pack size selector, live currency display, `Add to Bag` (persisting chosen shade in cart), `Order on WhatsApp`, `Request GST Quote`, and `View Shopping Bag` actions.
+
 ## [0.5.5] — 2026-12-22 (White GI Architectural Intro Curtain Animation)
 
 ### Added

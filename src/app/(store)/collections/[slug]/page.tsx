@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { StoreImage } from '@/components/media/StoreImage';
+import { AntiqueRangeConfigurator } from '@/components/store/AntiqueRangeConfigurator';
 import { FlagshipProductCardView } from '@/components/store/FlagshipProductsSection';
 import { fetchPublicProductsByCategory } from '@/features/catalog/queries';
 import {
@@ -35,36 +36,47 @@ export default async function CollectionPage({
         / <span className="text-ink">{heading}</span>
       </nav>
 
-      <div className="mt-4 flex flex-col justify-between gap-4 border-b border-line pb-6 md:flex-row md:items-end">
+      <div className="mt-4 flex flex-col justify-between gap-4 border-b border-line pb-5 md:flex-row md:items-end">
         <div>
           <h1 className="font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
             {heading}
           </h1>
-          <p className="mt-2 text-sm text-muted">
-            Factory-direct Steel Coat™ finishes and Glossic™ care manufactured in Kanpur.
+          <p className="mt-1.5 text-sm text-muted">
+            {slug === 'antique-finishes'
+              ? 'Select an aged architectural shade (A01–A10), view hardware samples, and pick your pack size.'
+              : 'Factory-direct Steel Coat™ finishes and Glossic™ care manufactured in Kanpur.'}
           </p>
         </div>
-        <div className="flex flex-wrap gap-2">
+        {slug === 'antique-finishes' ? (
           <Link
-            href="/collections/all"
-            className={`border px-3 py-1.5 text-xs font-semibold uppercase ${
-              slug === 'all' ? 'border-navy bg-navy text-white' : 'border-line text-ink'
-            }`}
+            href="/#finishes"
+            className="text-xs font-semibold tracking-[0.06em] text-muted uppercase underline-offset-4 hover:text-ink hover:underline"
           >
-            All
+            ← All Finish Ranges
           </Link>
-          {allFamilies.map((f) => (
+        ) : (
+          <div className="flex flex-wrap gap-2">
             <Link
-              key={f.slug}
-              href={`/collections/${f.slug}`}
+              href="/collections/all"
               className={`border px-3 py-1.5 text-xs font-semibold uppercase ${
-                slug === f.slug ? 'border-navy bg-navy text-white' : 'border-line text-ink'
+                slug === 'all' ? 'border-navy bg-navy text-white' : 'border-line text-ink'
               }`}
             >
-              {f.title}
+              All
             </Link>
-          ))}
-        </div>
+            {allFamilies.map((f) => (
+              <Link
+                key={f.slug}
+                href={`/collections/${f.slug}`}
+                className={`border px-3 py-1.5 text-xs font-semibold uppercase ${
+                  slug === f.slug ? 'border-navy bg-navy text-white' : 'border-line text-ink'
+                }`}
+              >
+                {f.title}
+              </Link>
+            ))}
+          </div>
+        )}
       </div>
 
       {products.length > 0 ? (
@@ -104,6 +116,8 @@ export default async function CollectionPage({
             );
           })}
         </div>
+      ) : slug === 'antique-finishes' ? (
+        <AntiqueRangeConfigurator />
       ) : fallbackCards.length > 0 ? (
         <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {fallbackCards.map((product) => (

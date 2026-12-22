@@ -243,6 +243,126 @@ export const FLAGSHIP_PRODUCTS: readonly FlagshipProductCard[] = [
   },
 ] as const;
 
+export interface AntiqueShade {
+  readonly code: string;
+  readonly name: string;
+  readonly toneNote: string;
+  readonly highlightHex: string;
+  readonly midHex: string;
+  readonly shadowHex: string;
+}
+
+export interface AntiquePackOption {
+  readonly id: '1ltr-kit' | '500ml' | '5ltr';
+  readonly label: string;
+  readonly pricePaise: number | null;
+  readonly note: string;
+}
+
+export const ANTIQUE_SHADES: readonly AntiqueShade[] = [
+  {
+    code: 'A01',
+    name: 'Antique Gold',
+    toneNote: 'Warm brushed 24K heirloom gold with soft satin depth',
+    highlightHex: '#F5DC86',
+    midHex: '#BD8A2A',
+    shadowHex: '#593B09',
+  },
+  {
+    code: 'A02',
+    name: 'Antique Bronze',
+    toneNote: 'Burnished chestnut bronze for handles, lifts & mouldings',
+    highlightHex: '#E5A672',
+    midHex: '#9C5C34',
+    shadowHex: '#47220D',
+  },
+  {
+    code: 'A03',
+    name: 'Antique Copper',
+    toneNote: 'Rich aged architectural copper with warm metallic glow',
+    highlightHex: '#EE9966',
+    midHex: '#B25225',
+    shadowHex: '#541E08',
+  },
+  {
+    code: 'A04',
+    name: 'Antique Brass',
+    toneNote: 'Muted champagne-olive brushed brass for luxury cabinetry',
+    highlightHex: '#E8DE92',
+    midHex: '#AAA04A',
+    shadowHex: '#4C461A',
+  },
+  {
+    code: 'A05',
+    name: 'Antique Silver',
+    toneNote: 'Brushed pewter silver with clean cool steel undertones',
+    highlightHex: '#F3F5F8',
+    midHex: '#9CA2AA',
+    shadowHex: '#454951',
+  },
+  {
+    code: 'A06',
+    name: 'Antique Brown',
+    toneNote: 'Deep espresso metallic bronze for dark architectural accents',
+    highlightHex: '#C28E70',
+    midHex: '#704530',
+    shadowHex: '#2E190F',
+  },
+  {
+    code: 'A07',
+    name: 'Dark Antique',
+    toneNote: 'Smoky oiled charcoal-bronze for understated monochrome hardware',
+    highlightHex: '#B3A79D',
+    midHex: '#5F554D',
+    shadowHex: '#221D1A',
+  },
+  {
+    code: 'A08',
+    name: 'Vintage Brass',
+    toneNote: 'Golden-honey heritage brass suited to carved brass & SS profiles',
+    highlightHex: '#F0CC70',
+    midHex: '#AE852A',
+    shadowHex: '#523B09',
+  },
+  {
+    code: 'A09',
+    name: 'Rustic Bronze',
+    toneNote: 'Weathered amber bronze balanced for heritage villas & gates',
+    highlightHex: '#D1975C',
+    midHex: '#885425',
+    shadowHex: '#3B2009',
+  },
+  {
+    code: 'A10',
+    name: 'Old Brass',
+    toneNote: 'Aged patina olive-brass with classic European hardware warmth',
+    highlightHex: '#C4BB73',
+    midHex: '#7C753A',
+    shadowHex: '#363315',
+  },
+] as const;
+
+export const ANTIQUE_PACK_OPTIONS: readonly AntiquePackOption[] = [
+  {
+    id: '1ltr-kit',
+    label: '1 Ltr Kit',
+    pricePaise: 379900,
+    note: 'Factory-direct kit · GST incl.',
+  },
+  {
+    id: '500ml',
+    label: '500 ml Trial',
+    pricePaise: null,
+    note: 'Trial batch · Trade desk rate',
+  },
+  {
+    id: '5ltr',
+    label: '5 Ltr Bulk',
+    pricePaise: null,
+    note: 'Commercial batch · B2B GST rate',
+  },
+] as const;
+
 export const APPLICATION_STEPS = [
   {
     num: 'STEP 01',
@@ -265,6 +385,13 @@ export function makeCartVariantId(productId: string, sizeLabel: string): string 
   return `${productId}-${sizeLabel.toLowerCase().replace(/\s+/g, '')}`;
 }
 
+export function makeAntiqueCartVariantId(
+  shadeCode: string,
+  packId: AntiquePackOption['id'],
+): string {
+  return `antique-${shadeCode.toLowerCase()}-${packId}`;
+}
+
 export function resolveCartLineDisplay(variantId: string) {
   for (const product of FLAGSHIP_PRODUCTS) {
     for (const sz of product.sizes) {
@@ -280,5 +407,21 @@ export function resolveCartLineDisplay(variantId: string) {
       }
     }
   }
+
+  for (const shade of ANTIQUE_SHADES) {
+    for (const pack of ANTIQUE_PACK_OPTIONS) {
+      if (pack.pricePaise !== null && makeAntiqueCartVariantId(shade.code, pack.id) === variantId) {
+        return {
+          title: `Steel Coat ${shade.name}`,
+          sku: `${shade.code} · Antique`,
+          sizeLabel: pack.label,
+          pricePaise: pack.pricePaise,
+          note: pack.note,
+          imageSrc: '/preview/poster-antique-hq.webp',
+        };
+      }
+    }
+  }
+
   return null;
 }
