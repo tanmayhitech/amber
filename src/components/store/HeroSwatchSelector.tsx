@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import { HeroCopyBlock } from '@/components/store/HeroCopyBlock';
 import { HeroSwatchPill } from '@/components/store/HeroSwatchPill';
@@ -59,6 +59,9 @@ export function HeroSwatchSelector() {
     isManual: false,
   });
   const [isPaused, setIsPaused] = useState(false);
+  const photoParallaxRef = useRef<HTMLDivElement>(null);
+  const copyFadeRef = useRef<HTMLDivElement>(null);
+  const dimOverlayRef = useRef<HTMLDivElement>(null);
 
   const { activeId, prevId, tick, isManual } = slide;
   const active = HERO_SWATCHES.find((s) => s.id === activeId) ?? HERO_SWATCHES[0]!;
@@ -102,6 +105,48 @@ export function HeroSwatchSelector() {
     return () => window.clearTimeout(timer);
   }, [isPaused, tick, cycleMs]);
 
+  // Smooth curtain depth: photo stays pinned & softly dims while copy fades cleanly
+  // before the rising white sheet can slice across the headline.
+  useEffect(() => {
+    if (
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return;
+    }
+
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const y = Math.max(0, window.scrollY);
+      const vh = window.innerHeight || 720;
+      const p = Math.min(1, y / (vh * 0.72));
+      const copyP = Math.min(1, y / (vh * 0.42));
+
+      if (photoParallaxRef.current) {
+        photoParallaxRef.current.style.transform = `translate3d(0, ${(y * 0.12).toFixed(1)}px, 0) scale(${(1 + p * 0.035).toFixed(4)})`;
+      }
+      if (copyFadeRef.current) {
+        copyFadeRef.current.style.opacity = `${(1 - copyP).toFixed(3)}`;
+        copyFadeRef.current.style.transform = `translate3d(0, ${(-y * 0.16).toFixed(1)}px, 0)`;
+      }
+      if (dimOverlayRef.current) {
+        dimOverlayRef.current.style.opacity = `${(p * 0.46).toFixed(3)}`;
+      }
+    };
+
+    const onScroll = () => {
+      if (!raf) raf = window.requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      if (raf) window.cancelAnimationFrame(raf);
+      window.removeEventListener('scroll', onScroll);
+    };
+  }, []);
+
   return (
     <section
       onMouseEnter={() => setIsPaused(true)}
@@ -110,7 +155,10 @@ export function HeroSwatchSelector() {
       onBlurCapture={() => setIsPaused(false)}
       className="sticky top-[92px] z-0 flex min-h-[calc(100svh-92px)] flex-col justify-end overflow-hidden bg-navy-deep text-white sm:top-[96px] lg:top-[114px] lg:block lg:h-[620px] lg:min-h-0"
     >
-      <div className="absolute inset-0 overflow-hidden">
+      <div
+        ref={photoParallaxRef}
+        className="absolute inset-0 overflow-hidden will-change-transform"
+      >
         {HERO_SWATCHES.map((swatch) => {
           const isActive = swatch.id === activeId;
           const isPrev = swatch.id === prevId && swatch.id !== activeId;
@@ -176,6 +224,12 @@ export function HeroSwatchSelector() {
               'linear-gradient(90deg, rgba(14,14,16,0.94) 0%, rgba(14,14,16,0.72) 28%, rgba(14,14,16,0.20) 43%, rgba(14,14,16,0) 53%), linear-gradient(180deg, rgba(14,14,16,0.08) 0%, transparent 22%, transparent 82%, rgba(14,14,16,0.30) 100%)',
           }}
         />
+        <div
+          ref={dimOverlayRef}
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 z-[5] bg-[#0E0E10]"
+          style={{ opacity: 0 }}
+        />
       </div>
 
       <div className="absolute top-4 right-4 z-[6] lg:hidden">
@@ -190,7 +244,10 @@ export function HeroSwatchSelector() {
         />
       </div>
 
-      <div className="relative z-[5] mx-auto grid w-full max-w-[1260px] grid-cols-1 items-end px-5.5 pt-16 pb-5 sm:px-8 sm:pb-6 lg:h-full lg:grid-cols-[1.08fr_0.92fr] lg:pt-10 lg:pb-10">
+      <div
+        ref={copyFadeRef}
+        className="relative z-[5] mx-auto grid w-full max-w-[1260px] grid-cols-1 items-end px-5.5 pt-16 pb-5 sm:px-8 sm:pb-6 lg:h-full lg:grid-cols-[1.08fr_0.92fr] lg:pt-10 lg:pb-10"
+      >
         <HeroCopyBlock
           activePhrase={active.phrase}
           prevPhrase={prev.phrase}

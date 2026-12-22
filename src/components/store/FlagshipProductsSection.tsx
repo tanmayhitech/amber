@@ -159,7 +159,7 @@ export function FlagshipProductsSection() {
 
         <div className="grid grid-cols-1 gap-4.5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
           {visible.map((product, idx) => (
-            <Reveal key={product.id} delayMs={(idx % 3) * 70} className="h-full">
+            <Reveal key={product.id} delayMs={(idx % 3) * 40} className="h-full">
               <FlagshipProductCardView product={product} />
             </Reveal>
           ))}

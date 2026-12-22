@@ -53,7 +53,7 @@ export function SpacesGallerySection() {
           </Reveal>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-1 lg:grid-rows-2">
-            <Reveal delayMs={80}>
+            <Reveal delayMs={45}>
               <div className="group relative min-h-[210px] overflow-hidden bg-[#1A191D] sm:min-h-[233px]">
                 <StoreImage
                   src="/preview/space-hardware-hq.webp"
@@ -87,7 +87,7 @@ export function SpacesGallerySection() {
               </div>
             </Reveal>
 
-            <Reveal delayMs={160}>
+            <Reveal delayMs={90}>
               <div className="group relative min-h-[210px] overflow-hidden bg-[#1A191D] sm:min-h-[233px]">
                 <StoreImage
                   src="/preview/space-auto-hq.webp"

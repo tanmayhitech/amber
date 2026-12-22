@@ -2,6 +2,14 @@
 
 All notable changes to the **Gatimaan Industries** e-commerce platform are documented here.
 
+## [0.5.1] — 2026-12-22 (Restrained Luxury Motion: Fade-Out Hero Curtain, Faster Reveals & No Flashy Streaks)
+
+### Changed
+
+- Added scroll-linked depth choreography (`rAF`, zero React re-renders) in `src/components/store/HeroSwatchSelector.tsx`: the pinned Hero photo stays deeply anchored with subtle scale + Obsidian dimming while the Hero headline/CTA gently lift and fade out before the rising white sheet can slice across the text.
+- Removed the flashy diagonal white sheen streak (`.btn-lux::after`) and bouncy `-4px` card jump (`.card-lux:hover`) in `src/app/globals.css`, replacing them with calm, restrained transitions, tactile press scale, subtle border/shadow polish, and crisp arrow glides.
+- Tightened `.reveal-base` to `440ms` / `12px` travel (`threshold: 0.04`), removed the sluggish nested `<Reveal>` inside `#why-us`, trimmed staggers to `40–45ms`, softened the rising sheet top shadow (`shadow-[0_-10px_32px_rgba(14,14,16,0.16)]`), and slimmed `ScrollProgressBar` to `1px`.
+
 ## [0.5.0] — 2026-12-22 (Sticky Hero Curtain-Over Scroll, Staggered Reveals & Luxury Micro-Motion)
 
 ### Added

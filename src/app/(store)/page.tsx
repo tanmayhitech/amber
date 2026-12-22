@@ -22,7 +22,7 @@ export default function HomePage() {
       <HeroSwatchSelector />
 
       {/* Sliding content curtain lifts smoothly over the pinned Hero image */}
-      <div className="relative z-10 bg-white shadow-[0_-24px_60px_rgba(14,14,16,0.36)]">
+      <div className="relative z-10 bg-white shadow-[0_-10px_32px_rgba(14,14,16,0.16)]">
         {/* 2. Sleek Inline Editorial Trust Ribbon (balanced 2-tier 2x2 grid on mobile) */}
         <section aria-label="Manufacturer verification" className="border-b border-line bg-surface">
           <div className="mx-auto grid max-w-[1260px] grid-cols-2 gap-x-4 gap-y-2.5 px-4 py-3 text-[11.5px] leading-snug text-muted sm:px-8 sm:text-[12.5px] lg:flex lg:min-h-[50px] lg:items-center lg:justify-between lg:gap-x-5">
@@ -74,7 +74,7 @@ export default function HomePage() {
 
             <div className="grid grid-cols-2 gap-3 sm:gap-4.5 lg:grid-cols-4">
               {FINISH_FAMILY_CARDS.map((card, idx) => (
-                <Reveal key={card.slug} delayMs={idx * 70}>
+                <Reveal key={card.slug} delayMs={idx * 40}>
                   <Link
                     href={`/collections/${card.slug}`}
                     className="card-lux group relative block h-[245px] overflow-hidden rounded-[3px] bg-navy-deep ring-1 ring-black/8 sm:h-[340px] lg:h-[425px]"
@@ -85,7 +85,7 @@ export default function HomePage() {
                       fill
                       sizes="(max-width: 1024px) 50vw, 25vw"
                       objectPosition={card.slug === 'pvd-glossy' ? '50% 15%' : '50% 45%'}
-                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
+                      className="object-cover transition-transform duration-600 ease-out group-hover:scale-[1.035]"
                     />
                     <div
                       aria-hidden="true"
@@ -189,23 +189,24 @@ export default function HomePage() {
               </p>
 
               <div className="mt-5 border-t border-[#DCD8D0] sm:mt-7">
-                {WHY_CHOOSE_ITEMS.map((item, idx) => (
-                  <Reveal key={item.title} delayMs={100 + idx * 55}>
-                    <div className="grid grid-cols-[18px_1fr] items-start gap-3 border-b border-[#DCD8D0] py-3.5 transition-colors hover:bg-black/[0.015] sm:grid-cols-[22px_1fr] sm:py-4.5">
-                      <span
-                        className="mt-1.5 h-2.5 w-2.5 rounded-[1px] bg-brass"
-                        aria-hidden="true"
-                      />
-                      <div>
-                        <h3 className="font-display text-[15.5px] leading-snug font-bold text-ink sm:text-[16.5px]">
-                          {item.title}
-                        </h3>
-                        <p className="mt-0.5 text-[13px] leading-relaxed text-muted sm:text-[13.5px]">
-                          {item.body}
-                        </p>
-                      </div>
+                {WHY_CHOOSE_ITEMS.map((item) => (
+                  <div
+                    key={item.title}
+                    className="grid grid-cols-[18px_1fr] items-start gap-3 border-b border-[#DCD8D0] py-3.5 transition-colors hover:bg-black/[0.015] sm:grid-cols-[22px_1fr] sm:py-4.5"
+                  >
+                    <span
+                      className="mt-1.5 h-2.5 w-2.5 rounded-[1px] bg-brass"
+                      aria-hidden="true"
+                    />
+                    <div>
+                      <h3 className="font-display text-[15.5px] leading-snug font-bold text-ink sm:text-[16.5px]">
+                        {item.title}
+                      </h3>
+                      <p className="mt-0.5 text-[13px] leading-relaxed text-muted sm:text-[13.5px]">
+                        {item.body}
+                      </p>
                     </div>
-                  </Reveal>
+                  </div>
                 ))}
               </div>
 
@@ -236,7 +237,7 @@ export default function HomePage() {
             </Reveal>
             <div className="grid grid-cols-1 gap-6 sm:gap-7.5 md:grid-cols-3">
               {APPLICATION_STEPS.map((step, idx) => (
-                <Reveal key={step.num} delayMs={idx * 80}>
+                <Reveal key={step.num} delayMs={idx * 45}>
                   <div className="border-t-2 border-navy pt-3.5 transition-colors hover:border-brass sm:pt-4">
                     <p className="mb-1 text-[11px] font-medium text-copper tabular-nums sm:mb-1.5">
                       {step.num}
