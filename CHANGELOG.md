@@ -2,6 +2,22 @@
 
 All notable changes to the **Gatimaan Industries** e-commerce platform are documented here.
 
+## [0.4.0] — 2026-12-22 (Obsidian & Brushed Champagne Rebrand + Variant 1 Mobile Hero)
+
+### Changed
+
+- Rebranded the entire storefront theme from Prussian Navy & Orange-Copper to **Obsidian & Brushed Champagne** (`src/app/globals.css`, `docs/DESIGN_SYSTEM.md`):
+  - `#0E0E10` Obsidian (`--color-navy-deep`), `#141416` primary dark/ink (`--color-navy` / `--color-ink`), `#1E1E21` sub-strip (`--color-navy-mid`)
+  - `#826128` Brushed Champagne-Brass CTA fill (`5.69:1` WCAG AA+ with white text), `#9E7B3A` decorative brass underlines/borders (`--color-brass`), `#DFC487` dark-surface highlight (`11.37:1` AAA)
+  - `#F6F5F2` Warm Gallery Stone surface, `#E4E1DA` linen hairline dividers, `#5E5D59` muted copy (`6.59:1` AA)
+- Removed all remaining hardcoded navy/orange hexes across `SiteHeader`, `SiteFooter`, `BagCountLink`, `MobileNavToggle`, `page.tsx`, `BulkQuoteDesk`, `FlagshipProductsSection`, `SpacesGallerySection`, `CartView`, and `HeroSwatchSelector` (semantic token aliases preserved for zero-break compatibility across all routes).
+- Rebuilt the mobile/tablet Hero (`< lg`) as locked **Variant 1 — Full-Bleed Poster (Left-Aligned Editorial)** with a wall-free metal crop across `320px`–`1023px`, smooth Obsidian bottom scrim, translucent smoked-glass 4-bead swatch pill (`HeroSwatchPill.tsx`) directly above the left-aligned headline, single-row CTA + guide link, and single-line `60+ Shades · 15 Min Touch-Dry · 3 Pack Sizes`.
+
+### Verified
+
+- Zero leftover old navy/orange hex codes across `src/`.
+- `npm run verify` exited `0` (`eslint --max-warnings=0`, `tsc --noEmit`, `5` test files / `26` unit tests, `next build`, `public/` `983.6 KB / 1024.0 KB`, CSS `10.3 KB gzip`, Root JS `110.9 KB br / 130.1 KB gzip`, `scan-secrets` `PASS`).
+
 ## [0.3.2] — 2026-12-22 (Per-Letter Hero Animation, Minimal Swatch Pill & Mobile Home Polish)
 
 ### Changed

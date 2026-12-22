@@ -17,10 +17,10 @@ const SHADE_ACCENTS: Readonly<
     { readonly phraseColor: string; readonly shimmerHi: string; readonly ringColor: string }
   >
 > = {
-  gold: { phraseColor: '#F3DFAA', shimmerHi: '#FFFBEF', ringColor: '#C59B38' },
+  gold: { phraseColor: '#E8D5A8', shimmerHi: '#FFFBEF', ringColor: '#9E7B3A' },
   rose: { phraseColor: '#F0CBC2', shimmerHi: '#FFF5F2', ringColor: '#B97268' },
-  copper: { phraseColor: '#EFC09B', shimmerHi: '#FFF4E8', ringColor: '#B55127' },
-  black: { phraseColor: '#DCE3EC', shimmerHi: '#FFFFFF', ringColor: '#2B323C' },
+  copper: { phraseColor: '#EFC09B', shimmerHi: '#FFF4E8', ringColor: '#A66334' },
+  black: { phraseColor: '#E2E4E8', shimmerHi: '#FFFFFF', ringColor: '#2B2B30' },
 };
 
 const RING_COLORS: Readonly<Record<ShadeId, string>> = {
@@ -44,8 +44,11 @@ function splitPhrase(phrase: string): { prefix: string; shade: string } {
 }
 
 /**
- * Locked Hero C1 — Feathered liquid-metal coating sweep across pixel-locked
- * bare-steel staircase photography + per-letter staggered headline animation.
+ * Obsidian & Brushed Champagne Hero:
+ * - Mobile (< lg): Locked Variant 1 Full-Bleed Poster (Left-Aligned Editorial)
+ *   over wall-free gleaming metal with smoked translucent 4-bead swatch pill.
+ * - Desktop (lg+): Full-bleed side-by-side steel-to-finish showcase with liquid
+ *   metal coating sweep and per-letter kinetic headline wave.
  */
 export function HeroSwatchSelector() {
   const [slide, setSlide] = useState<HeroSlideState>({
@@ -107,10 +110,10 @@ export function HeroSwatchSelector() {
       onMouseLeave={() => setIsPaused(false)}
       onFocusCapture={() => setIsPaused(true)}
       onBlurCapture={() => setIsPaused(false)}
-      className="relative overflow-hidden bg-[#0B1520] text-white lg:h-[620px]"
+      className="relative flex min-h-[600px] flex-col justify-end overflow-hidden bg-navy-deep text-white sm:min-h-[640px] lg:block lg:h-[620px] lg:min-h-0"
     >
-      {/* Mobile-first staircase stage: zoomed slightly right so metal fills the phone frame */}
-      <div className="relative h-[270px] w-full overflow-hidden sm:h-[360px] lg:absolute lg:inset-0 lg:h-full">
+      {/* Full-bleed edge-to-edge photo stage; wall-free right crop on < lg */}
+      <div className="absolute inset-0 overflow-hidden">
         {HERO_SWATCHES.map((swatch) => {
           const isActive = swatch.id === activeId;
           const isPrev = swatch.id === prevId && swatch.id !== activeId;
@@ -137,7 +140,7 @@ export function HeroSwatchSelector() {
                   ? { priority: true, fetchPriority: 'high' as const }
                   : { loading: 'eager' as const, fetchPriority: 'low' as const })}
                 sizes="100vw"
-                className="object-cover object-[100%_48%] max-lg:origin-[98%_54%] max-lg:scale-[1.18] lg:object-[50%_50%]"
+                className="object-cover object-[78%_38%] min-[480px]:max-md:origin-[100%_42%] min-[480px]:max-md:scale-[1.40] min-[480px]:max-md:object-[100%_42%] md:max-lg:origin-[100%_42%] md:max-lg:scale-[1.78] md:max-lg:object-[100%_42%] lg:object-[50%_50%]"
               />
             </div>
           );
@@ -160,44 +163,44 @@ export function HeroSwatchSelector() {
           </div>
         )}
 
-        {/* Mobile bottom blend into #0B1520 navy copy zone */}
+        {/* Mobile Variant 1: smooth Obsidian bottom gradient scrim */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-[4] h-20 lg:hidden"
+          className="pointer-events-none absolute inset-0 z-[4] lg:hidden"
           style={{
             background:
-              'linear-gradient(180deg, rgba(11,21,32,0) 0%, rgba(11,21,32,0.72) 70%, rgba(11,21,32,1) 100%)',
+              'linear-gradient(180deg, rgba(14,14,16,0.04) 0%, rgba(14,14,16,0) 26%, rgba(14,14,16,0.22) 38%, rgba(14,14,16,0.62) 56%, rgba(14,14,16,0.92) 76%, rgba(14,14,16,1) 100%)',
           }}
         />
 
-        {/* Desktop directional scrim strictly behind left typography */}
+        {/* Desktop directional Obsidian scrim strictly behind left typography */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-[4] hidden lg:block"
           style={{
             background:
-              'linear-gradient(90deg, rgba(9,17,26,0.90) 0%, rgba(12,22,33,0.68) 28%, rgba(13,24,36,0.18) 43%, rgba(14,20,26,0) 53%), linear-gradient(180deg, rgba(10,14,18,0.08) 0%, transparent 22%, transparent 82%, rgba(9,13,18,0.28) 100%)',
+              'linear-gradient(90deg, rgba(14,14,16,0.94) 0%, rgba(14,14,16,0.72) 28%, rgba(14,14,16,0.20) 43%, rgba(14,14,16,0) 53%), linear-gradient(180deg, rgba(14,14,16,0.08) 0%, transparent 22%, transparent 82%, rgba(14,14,16,0.30) 100%)',
           }}
         />
-
-        {/* Mobile minimal swatch pill — compact jewel-like beads only */}
-        <div className="absolute inset-x-4 bottom-2.5 z-[5] flex justify-center lg:hidden">
-          <HeroSwatchPill
-            active={active}
-            tick={tick}
-            cycleMs={cycleMs}
-            isPaused={isPaused}
-            ringColors={RING_COLORS}
-            variant="mobile"
-            onSelect={selectShade}
-          />
-        </div>
       </div>
 
-      {/* Hero Copy + Desktop Minimal Swatch Pill */}
-      <div className="relative z-[5] mx-auto grid w-full max-w-[1260px] grid-cols-1 items-end px-5 pt-3.5 pb-6 sm:px-8 sm:pt-5 sm:pb-8 lg:h-full lg:grid-cols-[1.05fr_0.95fr] lg:pt-10 lg:pb-8">
-        <div className="max-w-[560px] text-center lg:self-center lg:text-left">
-          <h1 className="font-display text-[34px] leading-[1.08] font-bold tracking-[-0.03em] text-white sm:text-[46px] lg:text-[54px]">
+      {/* Editorial Left-Aligned Copy + Swatch Pill */}
+      <div className="relative z-[5] mx-auto grid w-full max-w-[1260px] grid-cols-1 items-end px-5.5 pt-28 pb-7 sm:px-8 sm:pb-9 lg:h-full lg:grid-cols-[1.05fr_0.95fr] lg:pt-10 lg:pb-8">
+        <div className="max-w-[560px] text-left lg:self-center">
+          {/* Mobile Variant 1: Smoked dark-glass pill sitting cleanly above the headline */}
+          <div className="mb-4 lg:hidden">
+            <HeroSwatchPill
+              active={active}
+              tick={tick}
+              cycleMs={cycleMs}
+              isPaused={isPaused}
+              ringColors={RING_COLORS}
+              variant="mobile"
+              onSelect={selectShade}
+            />
+          </div>
+
+          <h1 className="font-display text-[36px] leading-[1.06] font-bold tracking-[-0.03em] text-white sm:text-[46px] lg:text-[54px]">
             Turn Plain Steel
             <br />
             <span className="font-light whitespace-nowrap">
@@ -254,26 +257,26 @@ export function HeroSwatchSelector() {
             <br />
             In One Afternoon.
           </h1>
-          <p className="mx-auto mt-3 max-w-[34ch] text-[14px] leading-relaxed text-[#E4ECF3] text-balance lg:mx-0 lg:mt-4 lg:max-w-none lg:text-[15.5px]">
+          <p className="mt-3 max-w-[36ch] text-[14px] leading-relaxed text-[#E5E4E0] sm:mt-4 sm:text-[15.5px] lg:max-w-none">
             Spray on site. No removal. Clear Lock protected.
           </p>
 
-          <div className="mt-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 lg:mt-7 lg:justify-start">
+          <div className="mt-5 flex flex-wrap items-center justify-start gap-x-4 gap-y-2 sm:gap-x-6 lg:mt-7">
             <Link
               href="/#finishes"
-              className="inline-flex h-11 items-center bg-copper px-6 text-[12.5px] font-semibold tracking-[0.04em] text-white uppercase transition-colors hover:bg-white hover:text-navy-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="inline-flex h-11 items-center bg-copper px-4.5 text-[11.5px] font-semibold tracking-[0.045em] whitespace-nowrap text-white uppercase transition-colors hover:bg-white hover:text-navy-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-6 sm:text-[12.5px] sm:tracking-[0.05em]"
             >
               Choose Your Finish →
             </Link>
             <Link
               href="/#how-it-works"
-              className="inline-flex min-h-[44px] items-center text-[13.5px] font-medium text-white/90 underline decoration-white/45 underline-offset-4 transition-colors hover:text-white hover:decoration-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="inline-flex min-h-[44px] items-center text-[13px] font-medium whitespace-nowrap text-white/90 underline decoration-white/45 underline-offset-4 transition-colors hover:text-white hover:decoration-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:text-[13.5px]"
             >
               See 3-step guide
             </Link>
           </div>
 
-          <p className="mt-4 text-[12px] tracking-[0.01em] text-[#C9D4DF] lg:mt-7 lg:border-t lg:border-white/20 lg:pt-3.5">
+          <p className="mt-5 border-t border-white/15 pt-3.5 text-[12px] tracking-[0.01em] text-[#D1CFC9] lg:mt-7 lg:border-white/20">
             <strong className="font-semibold text-copper-soft">60+ Shades</strong>
             <span className="mx-2 text-white/35">·</span>
             <span>15 Min Touch-Dry</span>

@@ -3,7 +3,7 @@ import { DisplayPriceRange } from '@/components/store/DisplayCurrencyContext';
 
 export function SpacesGallerySection() {
   return (
-    <section className="bg-[#F4F1EC] py-12 lg:py-[72px]">
+    <section className="bg-surface py-12 lg:py-[72px]">
       <div className="mx-auto max-w-[1260px] px-4 sm:px-8">
         <div className="mb-7 text-center sm:mb-10">
           <h2 className="font-display text-[28px] font-light tracking-[-0.025em] text-ink text-balance sm:text-[34px]">
@@ -36,7 +36,7 @@ export function SpacesGallerySection() {
               className="absolute inset-x-5 bottom-5 z-[2] text-white sm:inset-x-7.5 sm:bottom-7"
               style={{ textShadow: '0 1px 8px rgba(0,0,0,0.5)' }}
             >
-              <span className="text-[11px] font-semibold tracking-[0.04em] text-[#F2BE94]">
+              <span className="text-[11px] font-semibold tracking-[0.04em] text-copper-soft">
                 Hotels &amp; Lobbies
               </span>
               <h3 className="mt-1 font-display text-[21px] leading-tight font-semibold sm:mt-1.5 sm:text-[26px]">
@@ -70,7 +70,7 @@ export function SpacesGallerySection() {
                 className="absolute inset-x-5 bottom-4.5 z-[2] text-white sm:inset-x-5.5 sm:bottom-5"
                 style={{ textShadow: '0 1px 8px rgba(0,0,0,0.55)' }}
               >
-                <span className="text-[11px] font-semibold tracking-[0.04em] text-[#F2BE94]">
+                <span className="text-[11px] font-semibold tracking-[0.04em] text-copper-soft">
                   Door Hardware
                 </span>
                 <h3 className="mt-1 font-display text-[18px] font-semibold sm:text-[19px]">
@@ -102,7 +102,7 @@ export function SpacesGallerySection() {
                 className="absolute inset-x-5 bottom-4.5 z-[2] text-white sm:inset-x-5.5 sm:bottom-5"
                 style={{ textShadow: '0 1px 8px rgba(0,0,0,0.55)' }}
               >
-                <span className="text-[11px] font-semibold tracking-[0.04em] text-[#F2BE94]">
+                <span className="text-[11px] font-semibold tracking-[0.04em] text-copper-soft">
                   Glossic™ Care · <DisplayPriceRange minPaise={49900} maxPaise={65000} />
                 </span>
                 <h3 className="mt-1 font-display text-[18px] font-semibold sm:text-[19px]">

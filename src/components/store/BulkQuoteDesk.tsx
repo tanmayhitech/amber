@@ -46,7 +46,7 @@ export function BulkQuoteDesk() {
   return (
     <section
       id="bulk-trade"
-      className="relative overflow-hidden bg-[#131117] py-12 text-white lg:py-[76px]"
+      className="relative overflow-hidden bg-navy-deep py-12 text-white lg:py-[76px]"
     >
       <StoreImage
         src="/preview/bulk-bg-hq.webp"
@@ -60,7 +60,7 @@ export function BulkQuoteDesk() {
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'linear-gradient(95deg, rgba(16,14,20,0.92) 0%, rgba(16,14,20,0.52) 52%, rgba(16,14,20,0.20) 100%)',
+            'linear-gradient(95deg, rgba(14,14,16,0.94) 0%, rgba(14,14,16,0.56) 52%, rgba(14,14,16,0.22) 100%)',
         }}
       />
 
@@ -72,7 +72,7 @@ export function BulkQuoteDesk() {
             <br />
             in <strong className="font-bold text-white">15 Minutes on Site.</strong>
           </h2>
-          <p className="mt-3 max-w-[48ch] text-[14px] leading-relaxed text-[#D6DFE6] sm:text-[14.5px]">
+          <p className="mt-3 max-w-[48ch] text-[14px] leading-relaxed text-[#DFDDD7] sm:text-[14.5px]">
             Need commercial{' '}
             <strong className="font-semibold text-white">
               5 Ltr Packs ({formatPaise(1199900)})
@@ -80,7 +80,7 @@ export function BulkQuoteDesk() {
             or recurring workshop supply? Select your shade and pack volume to send a pre-filled GST
             quote request straight to our Kanpur plant.
           </p>
-          <p className="mt-4 text-[13px] text-[#D2DCE5]">
+          <p className="mt-4 text-[13px] text-[#D8D5CF]">
             Looking for a regional dealership?{' '}
             <a
               href={`tel:${BRAND_CONFIG.phoneE164}`}
@@ -91,12 +91,12 @@ export function BulkQuoteDesk() {
           </p>
         </div>
 
-        <div className="border-t-[3px] border-[#C86438] bg-white p-5 text-ink shadow-[0_24px_52px_rgba(0,0,0,0.45)] sm:p-7">
+        <div className="border-t-[3px] border-brass bg-white p-5 text-ink shadow-[0_24px_52px_rgba(0,0,0,0.45)] sm:p-7">
           <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-3">
             <strong className="font-display text-[16px] font-bold">
               5 Ltr Bulk &amp; GST Quote Desk
             </strong>
-            <span className="text-[10.5px] font-medium whitespace-nowrap text-navy tabular-nums">
+            <span className="text-[10.5px] font-medium whitespace-nowrap text-ink tabular-nums">
               Trade Direct · {BRAND_CONFIG.phoneDisplay}
             </span>
           </div>
@@ -113,7 +113,7 @@ export function BulkQuoteDesk() {
                 id="bulk-shade"
                 value={shade}
                 onChange={(e) => setShade(e.target.value)}
-                className="min-h-[44px] w-full border border-[#CFD8E2] bg-white px-2.5 py-2 text-[12.5px] font-medium text-ink lg:min-h-[38px] lg:text-[12px]"
+                className="min-h-[44px] w-full border border-[#D4D0C7] bg-white px-2.5 py-2 text-[12.5px] font-medium text-ink lg:min-h-[38px] lg:text-[12px]"
               >
                 {BULK_SHADES.map((s) => (
                   <option key={s} value={s}>
@@ -133,7 +133,7 @@ export function BulkQuoteDesk() {
                 id="bulk-vol"
                 value={volumeValue}
                 onChange={(e) => setVolumeValue(e.target.value)}
-                className="min-h-[44px] w-full border border-[#CFD8E2] bg-white px-2.5 py-2 text-[12.5px] font-medium text-ink lg:min-h-[38px] lg:text-[12px]"
+                className="min-h-[44px] w-full border border-[#D4D0C7] bg-white px-2.5 py-2 text-[12.5px] font-medium text-ink lg:min-h-[38px] lg:text-[12px]"
               >
                 {BULK_VOLUMES.map((v) => (
                   <option key={v.value} value={v.value}>
@@ -145,13 +145,13 @@ export function BulkQuoteDesk() {
           </div>
 
           <div className="mb-3.5 grid gap-2.5 text-[12px] sm:grid-cols-2 sm:gap-3">
-            <div className="border-l-2 border-copper bg-[#F3F6F9] px-3 py-2">
+            <div className="border-l-2 border-brass bg-surface px-3 py-2">
               <span className="block text-[9.5px] font-semibold tracking-[0.08em] text-muted uppercase">
                 Included Companion
               </span>
               <span className="font-medium text-ink">+ Anti-Scratch Clear Lock (GI05)</span>
             </div>
-            <div className="border-l-2 border-navy bg-[#F3F6F9] px-3 py-2">
+            <div className="border-l-2 border-ink bg-surface px-3 py-2">
               <span className="block text-[9.5px] font-semibold tracking-[0.08em] text-muted uppercase">
                 Invoice Type
               </span>
@@ -159,12 +159,12 @@ export function BulkQuoteDesk() {
             </div>
           </div>
 
-          <div className="mb-3.5 flex items-center justify-between gap-3 border border-line bg-[#F3F6F9] px-3.5 py-3">
+          <div className="mb-3.5 flex items-center justify-between gap-3 border border-line bg-surface px-3.5 py-3">
             <div className="min-w-0">
               <span className="block text-[11px] leading-snug text-muted">
                 Factory Direct · 48-Hr Kanpur Dispatch
               </span>
-              <span className="text-[11px] font-semibold text-[#A14823]">
+              <span className="text-[11px] font-semibold text-copper">
                 {selectedVol.weightNote}
               </span>
             </div>

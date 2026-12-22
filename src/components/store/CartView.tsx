@@ -85,7 +85,7 @@ export function CartView() {
             key={line.variantId}
             className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:p-5"
           >
-            <div className="relative h-24 w-24 shrink-0 overflow-hidden border border-line bg-[#E8ECEF]">
+            <div className="relative h-24 w-24 shrink-0 overflow-hidden border border-line bg-[#EFECE6]">
               <StoreImage
                 src={detail.imageSrc}
                 alt={detail.title}

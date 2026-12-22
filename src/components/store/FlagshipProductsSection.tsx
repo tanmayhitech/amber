@@ -35,11 +35,11 @@ export function FlagshipProductCardView({ product }: { readonly product: Flagshi
 
   return (
     <article className="flex flex-col border border-line bg-white">
-      <div className="relative aspect-[4/3] overflow-hidden border-b border-[#ECEFF4] bg-[#E8ECEF] sm:aspect-square">
+      <div className="relative aspect-[4/3] overflow-hidden border-b border-line bg-[#EFECE6] sm:aspect-square">
         <span className="absolute top-3 left-3 z-[2] bg-ink px-2 py-1 text-[10px] font-semibold tracking-[0.06em] text-white uppercase">
           {product.badge}
         </span>
-        <span className="absolute right-3 bottom-2.5 z-[2] border border-[#CFD8E2] bg-white/95 px-1.5 py-0.5 text-[9.5px] font-medium text-ink tabular-nums">
+        <span className="absolute right-3 bottom-2.5 z-[2] border border-[#D4D0C7] bg-white/95 px-1.5 py-0.5 text-[9.5px] font-medium text-ink tabular-nums">
           {product.sku}
         </span>
         <StoreImage
@@ -59,7 +59,7 @@ export function FlagshipProductCardView({ product }: { readonly product: Flagshi
         <p className="mt-0.5 text-[12px] text-muted">{product.useLine}</p>
 
         {product.singleLine ? (
-          <p className="mt-3 text-[11.5px] font-medium text-[#465361] tabular-nums">
+          <p className="mt-3 text-[11.5px] font-medium text-muted tabular-nums">
             {product.singleLine}
           </p>
         ) : (
@@ -75,10 +75,10 @@ export function FlagshipProductCardView({ product }: { readonly product: Flagshi
                   type="button"
                   aria-pressed={on}
                   onClick={() => setSelectedSize(sz.label)}
-                  className={`min-h-[42px] cursor-pointer border px-1 py-1.5 text-center text-[11px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy lg:min-h-[34px] lg:text-[10.5px] ${
+                  className={`min-h-[42px] cursor-pointer border px-1 py-1.5 text-center text-[11px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink lg:min-h-[34px] lg:text-[10.5px] ${
                     on
                       ? 'border-ink bg-ink font-semibold text-white'
-                      : 'border-[#CFD8E2] bg-white font-medium text-muted hover:border-navy'
+                      : 'border-[#D4D0C7] bg-white font-medium text-muted hover:border-ink'
                   }`}
                 >
                   {sz.label}
@@ -89,17 +89,17 @@ export function FlagshipProductCardView({ product }: { readonly product: Flagshi
         )}
       </div>
 
-      <div className="flex items-center justify-between gap-3 border-t border-[#D6E0EA] bg-[#E8EEF4] px-4 py-2.5 text-[#132436] sm:px-4.5 sm:py-3">
+      <div className="flex items-center justify-between gap-3 border-t border-line bg-surface px-4 py-2.5 text-ink sm:px-4.5 sm:py-3">
         <div className="min-w-0">
           <strong className="block text-[16px] leading-tight font-semibold tabular-nums sm:text-[15.5px]">
             {formatPaise(activeOption.pricePaise)}
           </strong>
-          <span className="block truncate text-[10px] text-[#445A70]">{activeOption.note}</span>
+          <span className="block truncate text-[10px] text-muted">{activeOption.note}</span>
         </div>
         <button
           type="button"
           onClick={handleAdd}
-          className="min-h-[42px] shrink-0 cursor-pointer bg-[#132436] px-4 py-2 text-[11px] font-semibold tracking-[0.05em] whitespace-nowrap text-white uppercase transition-colors hover:bg-copper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy lg:min-h-[36px] lg:px-3.5"
+          className="min-h-[42px] shrink-0 cursor-pointer bg-ink px-4 py-2 text-[11px] font-semibold tracking-[0.05em] whitespace-nowrap text-white uppercase transition-colors hover:bg-copper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink lg:min-h-[36px] lg:px-3.5"
         >
           {added ? 'Added ✓' : 'Add to Bag'}
         </button>
@@ -144,7 +144,7 @@ export function FlagshipProductsSection() {
                 className={`min-h-[40px] shrink-0 cursor-pointer border px-3.5 py-2 text-[11.5px] whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy sm:px-4 tabular-nums ${
                   on
                     ? 'border-navy bg-navy font-semibold text-white'
-                    : 'border-[#CFD8E2] bg-white font-medium text-ink hover:border-navy'
+                    : 'border-[#D4D0C7] bg-white font-medium text-ink hover:border-ink'
                 }`}
               >
                 {tab.label} ({count})

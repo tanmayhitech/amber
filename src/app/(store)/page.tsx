@@ -21,32 +21,32 @@ export default function HomePage() {
       <HeroSwatchSelector />
 
       {/* 2. Sleek Inline Editorial Trust Ribbon (balanced 2-tier 2x2 grid on mobile) */}
-      <section aria-label="Manufacturer verification" className="border-b border-line bg-[#F4F6F8]">
-        <div className="mx-auto grid max-w-[1260px] grid-cols-2 gap-x-4 gap-y-2.5 px-4 py-3 text-[11.5px] leading-snug text-[#4A5664] sm:px-8 sm:text-[12.5px] lg:flex lg:min-h-[50px] lg:items-center lg:justify-between lg:gap-x-5">
+      <section aria-label="Manufacturer verification" className="border-b border-line bg-surface">
+        <div className="mx-auto grid max-w-[1260px] grid-cols-2 gap-x-4 gap-y-2.5 px-4 py-3 text-[11.5px] leading-snug text-muted sm:px-8 sm:text-[12.5px] lg:flex lg:min-h-[50px] lg:items-center lg:justify-between lg:gap-x-5">
           <span>
-            <strong className="block font-display font-bold text-navy sm:inline">
+            <strong className="block font-display font-bold text-ink sm:inline">
               48-Hr Dispatch
             </strong>{' '}
             <span className="hidden sm:inline">from </span>Kanpur
           </span>
-          <span className="hidden h-3.5 w-px bg-[#D0D8E2] lg:inline-block" aria-hidden="true" />
+          <span className="hidden h-3.5 w-px bg-[#D7D3CA] lg:inline-block" aria-hidden="true" />
           <span>
-            <strong className="block font-display font-bold text-navy sm:inline">
+            <strong className="block font-display font-bold text-ink sm:inline">
               On-Site Spray
             </strong>{' '}
             Zero dismantling
           </span>
-          <span className="hidden h-3.5 w-px bg-[#D0D8E2] lg:inline-block" aria-hidden="true" />
+          <span className="hidden h-3.5 w-px bg-[#D7D3CA] lg:inline-block" aria-hidden="true" />
           <span>
-            <strong className="block font-display font-bold text-navy sm:inline">100% GST</strong>{' '}
+            <strong className="block font-display font-bold text-ink sm:inline">100% GST</strong>{' '}
             HSN invoices
           </span>
-          <span className="hidden h-3.5 w-px bg-[#D0D8E2] lg:inline-block" aria-hidden="true" />
+          <span className="hidden h-3.5 w-px bg-[#D7D3CA] lg:inline-block" aria-hidden="true" />
           <span>
-            <strong className="block font-display font-bold text-navy sm:inline">
+            <strong className="block font-display font-bold text-ink sm:inline">
               Factory Direct
             </strong>{' '}
-            <span className="font-medium text-navy tabular-nums">
+            <span className="font-medium text-ink tabular-nums">
               <DisplayPriceRange minPaise={49900} maxPaise={1199900} />
             </span>
           </span>
@@ -57,11 +57,11 @@ export default function HomePage() {
       <section id="finishes" className="border-b border-line bg-white py-11 sm:py-16">
         <div className="mx-auto max-w-[1260px] px-4 sm:px-8">
           <div className="mb-7 text-center sm:mb-9">
-            <h2 className="font-display text-[28px] leading-[1.12] font-bold tracking-[-0.03em] text-[#0F1A26] sm:text-[42px]">
+            <h2 className="font-display text-[28px] leading-[1.12] font-bold tracking-[-0.03em] text-ink sm:text-[42px]">
               Explore Our Finish Ranges
             </h2>
-            <div className="mx-auto mt-3 mb-2.5 h-[2px] w-11 bg-copper" aria-hidden="true" />
-            <p className="text-[14px] text-[#556372] text-balance sm:text-[15.5px]">
+            <div className="mx-auto mt-3 mb-2.5 h-[2px] w-11 bg-brass" aria-hidden="true" />
+            <p className="text-[14px] text-muted text-balance sm:text-[15.5px]">
               Four coating families made at our Kanpur plant.
             </p>
           </div>
@@ -71,7 +71,7 @@ export default function HomePage() {
               <Link
                 key={card.slug}
                 href={`/collections/${card.slug}`}
-                className="group relative block h-[245px] overflow-hidden rounded-[3px] bg-[#161D24] ring-1 ring-black/8 transition-shadow duration-300 hover:shadow-[0_14px_30px_rgba(16,35,54,0.16)] sm:h-[340px] lg:h-[425px]"
+                className="group relative block h-[245px] overflow-hidden rounded-[3px] bg-navy-deep ring-1 ring-black/8 transition-shadow duration-300 hover:shadow-[0_14px_30px_rgba(14,14,16,0.18)] sm:h-[340px] lg:h-[425px]"
               >
                 <StoreImage
                   src={card.imageSrc}
@@ -103,7 +103,7 @@ export default function HomePage() {
                       <DisplayPrice paise={card.startingPricePaise} prefix="From " />
                     </span>
                   </p>
-                  <span className="inline-block rounded-[2px] bg-white px-3 py-1.5 text-[10px] font-bold tracking-[0.06em] text-[#101A24] uppercase shadow-sm transition-colors group-hover:bg-copper group-hover:text-white sm:px-4.5 sm:py-2.5 sm:text-[11.5px]">
+                  <span className="inline-block rounded-[2px] bg-white px-3 py-1.5 text-[10px] font-bold tracking-[0.06em] text-ink uppercase shadow-sm transition-colors group-hover:bg-copper group-hover:text-white sm:px-4.5 sm:py-2.5 sm:text-[11.5px]">
                     View Shades →
                   </span>
                 </div>
@@ -111,7 +111,7 @@ export default function HomePage() {
             ))}
           </div>
 
-          <div className="mt-5 flex flex-col items-center justify-center gap-x-2 gap-y-0.5 text-center text-[13px] text-[#556372] sm:mt-6 sm:flex-row sm:flex-wrap sm:gap-y-1 sm:text-[13.5px]">
+          <div className="mt-5 flex flex-col items-center justify-center gap-x-2 gap-y-0.5 text-center text-[13px] text-muted sm:mt-6 sm:flex-row sm:flex-wrap sm:gap-y-1 sm:text-[13.5px]">
             <span>Also available:</span>
             {COMPANION_CATEGORIES.map((item, idx) => (
               <span key={item.slug} className="inline-flex items-center gap-2">
@@ -122,7 +122,7 @@ export default function HomePage() {
                 )}
                 <Link
                   href={`/collections/${item.slug}`}
-                  className="inline-flex min-h-[34px] items-center border-b border-[#C5D0DC] font-semibold text-navy hover:border-copper hover:text-copper"
+                  className="inline-flex min-h-[34px] items-center border-b border-[#CFCBC2] font-semibold text-ink hover:border-copper hover:text-copper"
                 >
                   {item.title} (<DisplayPrice paise={item.startingPricePaise} prefix="from " />)
                 </Link>
@@ -135,7 +135,7 @@ export default function HomePage() {
       {/* 4. Real-Photo 2-Column Editorial Why Choose Gatimaan */}
       <section id="why-us" className="border-b border-line bg-surface py-12 lg:py-[76px]">
         <div className="mx-auto grid max-w-[1260px] grid-cols-1 items-center gap-7 px-4 sm:px-8 lg:grid-cols-[0.94fr_1.06fr] lg:gap-14">
-          <div className="overflow-hidden rounded-[3px] bg-[#101A24]">
+          <div className="overflow-hidden rounded-[3px] bg-navy-deep">
             <div className="relative h-[230px] sm:h-[340px] lg:h-[500px]">
               <StoreImage
                 src="/preview/why-plant-hq.webp"
@@ -146,7 +146,7 @@ export default function HomePage() {
                 className="object-cover"
               />
             </div>
-            <div className="flex flex-col items-start justify-between gap-2 bg-navy-deep px-4 py-3.5 text-[11.5px] text-[#DCE5EE] sm:flex-row sm:gap-3 sm:px-5.5 sm:py-4.5 sm:text-[12px]">
+            <div className="flex flex-col items-start justify-between gap-2 bg-navy-deep px-4 py-3.5 text-[11.5px] text-[#E6E4DF] sm:flex-row sm:gap-3 sm:px-5.5 sm:py-4.5 sm:text-[12px]">
               <div>
                 <strong className="mb-0.5 block font-display text-[12.5px] font-bold text-white">
                   {BRAND_CONFIG.name} · Kanpur Plant
@@ -159,7 +159,7 @@ export default function HomePage() {
                 </a>
                 <a
                   href={`mailto:${BRAND_CONFIG.supportEmail}`}
-                  className="mt-0.5 block text-[11px] text-[#AEBCCA] hover:text-white"
+                  className="mt-0.5 block text-[11px] text-[#B9B6AE] hover:text-white"
                 >
                   {BRAND_CONFIG.supportEmail}
                 </a>
@@ -168,26 +168,26 @@ export default function HomePage() {
           </div>
 
           <div>
-            <h2 className="font-display text-[28px] leading-[1.12] font-bold tracking-[-0.028em] text-[#0F1A26] sm:text-[38px]">
+            <h2 className="font-display text-[28px] leading-[1.12] font-bold tracking-[-0.028em] text-ink sm:text-[38px]">
               Why Choose Gatimaan
             </h2>
-            <p className="mt-2 text-[14.5px] leading-relaxed text-[#52606F] sm:mt-2.5 sm:text-[15.5px]">
+            <p className="mt-2 text-[14.5px] leading-relaxed text-muted sm:mt-2.5 sm:text-[15.5px]">
               Formulated, packed, and dispatched directly from our Kanpur facility. Built for
               fabricators, architects, and homeowners who need real results on site.
             </p>
 
-            <div className="mt-5 border-t border-[#D6DEE7] sm:mt-7">
+            <div className="mt-5 border-t border-[#DCD8D0] sm:mt-7">
               {WHY_CHOOSE_ITEMS.map((item) => (
                 <div
                   key={item.title}
-                  className="grid grid-cols-[18px_1fr] items-start gap-3 border-b border-[#D6DEE7] py-3.5 sm:grid-cols-[22px_1fr] sm:py-4.5"
+                  className="grid grid-cols-[18px_1fr] items-start gap-3 border-b border-[#DCD8D0] py-3.5 sm:grid-cols-[22px_1fr] sm:py-4.5"
                 >
-                  <span className="mt-1.5 h-2.5 w-2.5 rounded-[1px] bg-copper" aria-hidden="true" />
+                  <span className="mt-1.5 h-2.5 w-2.5 rounded-[1px] bg-brass" aria-hidden="true" />
                   <div>
-                    <h3 className="font-display text-[15.5px] leading-snug font-bold text-[#101A24] sm:text-[16.5px]">
+                    <h3 className="font-display text-[15.5px] leading-snug font-bold text-ink sm:text-[16.5px]">
                       {item.title}
                     </h3>
-                    <p className="mt-0.5 text-[13px] leading-relaxed text-[#556372] sm:text-[13.5px]">
+                    <p className="mt-0.5 text-[13px] leading-relaxed text-muted sm:text-[13.5px]">
                       {item.body}
                     </p>
                   </div>

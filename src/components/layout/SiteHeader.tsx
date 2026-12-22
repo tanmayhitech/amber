@@ -12,8 +12,8 @@ import { StoreImage } from '@/components/media/StoreImage';
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 w-full bg-white">
-      {/* B4 Top Credibility Bar */}
-      <div className="bg-navy-deep text-[#E2EAF1]">
+      {/* Top Credibility Bar — Obsidian */}
+      <div className="bg-navy-deep text-[#E6E4DF]">
         <div className="mx-auto flex h-8 max-w-[1260px] items-center justify-between gap-3 px-4 text-[10px] font-medium tracking-[0.07em] uppercase sm:h-9 sm:px-8 sm:text-[10.5px] sm:tracking-[0.08em]">
           <div className="flex min-w-0 items-center gap-2.5 truncate">
             <span className="truncate">Kanpur Plant Direct</span>
@@ -52,12 +52,12 @@ export function SiteHeader() {
               sizes="54px"
               className="h-7 w-auto object-contain sm:h-8"
             />
-            <span className="h-6 w-px bg-[#C4CED9] sm:h-7" aria-hidden="true" />
+            <span className="h-6 w-px bg-[#CBC8C0] sm:h-7" aria-hidden="true" />
             <span className="flex flex-col justify-center leading-none">
-              <strong className="font-display text-[15px] font-bold tracking-[0.07em] text-[#0D0F12] uppercase sm:text-[16.5px]">
+              <strong className="font-display text-[15px] font-bold tracking-[0.07em] text-ink uppercase sm:text-[16.5px]">
                 Gatimaan
               </strong>
-              <span className="mt-1 font-display text-[8.5px] font-semibold tracking-[0.3em] text-[#0D0F12] uppercase sm:text-[9px]">
+              <span className="mt-1 font-display text-[8.5px] font-semibold tracking-[0.3em] text-ink uppercase sm:text-[9px]">
                 Industries
               </span>
             </span>
@@ -65,12 +65,9 @@ export function SiteHeader() {
 
           <nav
             aria-label="Primary"
-            className="hidden items-center gap-7 text-[12px] font-semibold tracking-[0.045em] text-[#1F2A36] uppercase lg:flex"
+            className="hidden items-center gap-7 text-[12px] font-semibold tracking-[0.045em] text-[#2A2926] uppercase lg:flex"
           >
-            <Link
-              href="/#finishes"
-              className="border-b-2 border-[#C86438] py-1 font-bold text-[#132436]"
-            >
+            <Link href="/#finishes" className="border-b-2 border-brass py-1 font-bold text-ink">
               Finishes
             </Link>
             <Link href="/#products" className="py-1 transition-colors hover:text-navy">

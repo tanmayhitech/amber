@@ -15,7 +15,7 @@ export function SiteFooter() {
   return (
     <>
       {/* Popular Shades Ribbon — clickable chips, horizontal swipe on mobile */}
-      <div className="border-t-2 border-[#C86438] bg-navy-mid py-3 text-[12px] text-[#EEF2F5]">
+      <div className="border-t-2 border-brass bg-navy-mid py-3 text-[12px] text-[#EFEEEA]">
         <div className="mx-auto flex max-w-[1260px] flex-col gap-2 px-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-8">
           <strong className="shrink-0 font-display text-[11px] font-bold tracking-[0.06em] uppercase sm:text-[11.5px]">
             Popular Shades
@@ -34,14 +34,14 @@ export function SiteFooter() {
         </div>
       </div>
 
-      {/* Main Prussian Navy Footer (2-column compact layout on mobile) */}
-      <footer className="bg-navy py-10 text-[#E9EEF2] sm:py-13">
+      {/* Main Obsidian Footer (2-column compact layout on mobile) */}
+      <footer className="bg-navy py-10 text-[#ECEAE5] sm:py-13">
         <div className="mx-auto grid max-w-[1260px] grid-cols-2 gap-x-6 gap-y-8 px-4 sm:px-8 lg:grid-cols-[1fr_1fr_1.2fr_1.1fr] lg:gap-9">
           <div>
             <h2 className="mb-2.5 font-display text-[12px] font-semibold tracking-[0.05em] text-copper-soft uppercase sm:mb-3.5 sm:text-[12.5px]">
               Products
             </h2>
-            <ul className="space-y-0.5 text-[12.5px] text-[#CFD9E2] sm:space-y-1">
+            <ul className="space-y-0.5 text-[12.5px] text-[#D4D1CA] sm:space-y-1">
               <li>
                 <Link
                   href="/collections/pvd-glossy"
@@ -89,7 +89,7 @@ export function SiteFooter() {
             <h2 className="mb-2.5 font-display text-[12px] font-semibold tracking-[0.05em] text-copper-soft uppercase sm:mb-3.5 sm:text-[12.5px]">
               Policies &amp; Trade
             </h2>
-            <ul className="space-y-0.5 text-[12.5px] text-[#CFD9E2] sm:space-y-1">
+            <ul className="space-y-0.5 text-[12.5px] text-[#D4D1CA] sm:space-y-1">
               <li>
                 <Link href="/help#shipping" className="inline-block py-1.5 hover:text-white">
                   48-Hr Dispatch
@@ -122,7 +122,7 @@ export function SiteFooter() {
             <h2 className="mb-2.5 font-display text-[12px] font-semibold tracking-[0.05em] text-copper-soft uppercase sm:mb-3.5 sm:text-[12.5px]">
               Kanpur Plant
             </h2>
-            <ul className="space-y-1.5 text-[12.5px] text-[#CFD9E2]">
+            <ul className="space-y-1.5 text-[12.5px] text-[#D4D1CA]">
               <li>Gatimaan Industries (Steel Coat™)</li>
               <li>
                 {BRAND_CONFIG.address.line1}, {BRAND_CONFIG.address.line2}
@@ -152,7 +152,7 @@ export function SiteFooter() {
               sizes="110px"
               className="mb-3 h-[42px] w-auto object-contain lg:ml-auto lg:h-[46px]"
             />
-            <div className="space-y-1 text-[11.5px] leading-relaxed text-[#B5C3CF]">
+            <div className="space-y-1 text-[11.5px] leading-relaxed text-[#B9B6AE]">
               <div>
                 <a href={`mailto:${BRAND_CONFIG.supportEmail}`} className="hover:text-white">
                   {BRAND_CONFIG.supportEmail}
