@@ -2,6 +2,12 @@
 
 All notable changes to the **Gatimaan Industries** e-commerce platform are documented here.
 
+## [0.6.1] — 2026-12-22 (Customer-First Hierarchy, Popular Choice Cues & Single-Primary CTA)
+
+### Changed
+
+- Streamlined `AntiqueRangeConfigurator.tsx` (`src/features/catalog/showcase.ts`) for maximum conversion clarity on pure white (`#FFFFFF`): replaced repeated spec/description paragraphs with one scannable **`Best for:`** project guide per shade (`A01–A10`), added **`★ Popular Choice`** markers (`A01`, `A02`, `A07`) so first-time buyers immediately see top architectural sellers, consolidated the Buy Box dividers, promoted **`Add to Bag — ₹X`** (or **`Get Kanpur Rate on WhatsApp →`** for unpriced batch sizes) as the single dominant CTA, and demoted WhatsApp/GST quote + `View Bag (N) →` to calm secondary links underneath.
+
 ## [0.6.0] — 2026-12-22 (Standard High-Conversion E-Commerce PDP Layout for Antique Series)
 
 ### Changed

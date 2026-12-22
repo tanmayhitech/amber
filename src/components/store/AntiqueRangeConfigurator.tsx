@@ -85,7 +85,7 @@ export function AntiqueRangeConfigurator() {
   return (
     <section aria-label="Steel Coat Antique Series product details" className="mt-4 sm:mt-5">
       <div className="grid grid-cols-1 items-start gap-7 lg:grid-cols-[1.06fr_0.94fr] lg:gap-12">
-        {/* LEFT COLUMN: Clean E-Commerce Product Gallery Stage */}
+        {/* LEFT: Clean E-Commerce Sample Gallery */}
         <div className="flex flex-col gap-3">
           <div className="relative h-[240px] overflow-hidden rounded-[3px] bg-navy-deep ring-1 ring-black/8 sm:h-[360px] lg:h-[420px]">
             <StoreImage
@@ -133,38 +133,41 @@ export function AntiqueRangeConfigurator() {
           </div>
         </div>
 
-        {/* RIGHT COLUMN: Pure White E-Commerce Buy Box (Zero Background Shade Clutter) */}
-        <div className="flex flex-col">
-          <div className="flex items-center justify-between gap-2">
+        {/* RIGHT: Focused Pure-White Buy Box (Clear Visual Hierarchy & Decision Guidance) */}
+        <div className="flex flex-col bg-white">
+          <div className="flex flex-wrap items-center gap-2">
             <span className="text-[11px] font-semibold tracking-[0.12em] text-copper uppercase">
-              Steel Coat® Antique Series
+              Steel Coat® Antique
             </span>
-            <span className="text-[11px] font-medium text-[#2E6B47]">
-              In Stock · 48-Hr Dispatch
-            </span>
+            {activeShade.popular && (
+              <span className="bg-surface px-2 py-0.5 text-[10px] font-semibold tracking-[0.06em] text-ink uppercase">
+                ★ Popular Choice
+              </span>
+            )}
           </div>
 
           <h1 className="mt-1 font-display text-[26px] leading-tight font-bold tracking-tight text-ink sm:text-[30px]">
             {activeShade.code} · {activeShade.name}
           </h1>
 
-          <div className="mt-2 flex flex-wrap items-baseline gap-2.5">
+          <div className="mt-1.5 flex flex-wrap items-baseline gap-2.5">
             <strong className="font-display text-2xl font-bold text-ink tabular-nums">
               {lineTotalPaise !== null ? formatPaise(lineTotalPaise) : 'Quote on Request'}
             </strong>
-            <span className="text-xs text-muted">{activePack.note}</span>
+            <span className="text-xs text-muted">GST incl. · 48-hr Kanpur dispatch</span>
           </div>
 
-          <p className="mt-2.5 text-[13.5px] leading-relaxed text-muted">
-            {activeShade.toneNote}. Direct spray-on brushed antique coating engineered for SS 202,
-            304, 316 &amp; architectural hardware.
+          <p className="mt-2.5 text-[13.5px] leading-snug text-ink/85">
+            <strong className="font-semibold text-ink">Best for:</strong> {activeShade.bestFor}
           </p>
 
-          {/* Shade Swatch Circles directly on pure white */}
-          <div className="mt-5 border-t border-line pt-4">
+          {/* Shade Circles on Pure White with Subtle Popular Dot */}
+          <div className="mt-5">
             <div className="mb-3 flex items-center justify-between text-[11px] font-semibold tracking-[0.08em] text-muted uppercase">
-              <span>Finish Color</span>
-              <span className="text-ink tabular-nums">10 Shades</span>
+              <span>Finish Shade</span>
+              <span className="font-normal tracking-normal normal-case">
+                Tap any shade to preview · ★ = Popular
+              </span>
             </div>
 
             <div
@@ -181,17 +184,28 @@ export function AntiqueRangeConfigurator() {
                     role="radio"
                     aria-checked={selected}
                     onClick={() => setSelectedCode(shade.code)}
-                    className="group flex cursor-pointer flex-col items-center rounded-[4px] py-0.5 text-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                    className="group relative flex cursor-pointer flex-col items-center rounded-[4px] py-0.5 text-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
                   >
-                    <span
-                      aria-hidden="true"
-                      className={`h-10 w-10 rounded-full transition-all duration-200 group-hover:scale-[1.07] sm:h-11 sm:w-11 ${
-                        selected
-                          ? 'scale-[1.07] shadow-[0_6px_14px_rgba(14,14,16,0.22),inset_0_1px_2px_rgba(255,255,255,0.5)] ring-2 ring-ink ring-offset-3 ring-offset-white'
-                          : 'shadow-[0_3px_8px_rgba(14,14,16,0.12),inset_0_1px_2px_rgba(255,255,255,0.4)] ring-1 ring-black/15'
-                      }`}
-                      style={{ background: buildBrushedOrbStyle(shade) }}
-                    />
+                    <span className="relative inline-flex">
+                      <span
+                        aria-hidden="true"
+                        className={`h-10 w-10 rounded-full transition-all duration-200 group-hover:scale-[1.07] sm:h-11 sm:w-11 ${
+                          selected
+                            ? 'scale-[1.07] shadow-[0_6px_14px_rgba(14,14,16,0.22),inset_0_1px_2px_rgba(255,255,255,0.5)] ring-2 ring-ink ring-offset-3 ring-offset-white'
+                            : 'shadow-[0_3px_8px_rgba(14,14,16,0.12),inset_0_1px_2px_rgba(255,255,255,0.4)] ring-1 ring-black/15'
+                        }`}
+                        style={{ background: buildBrushedOrbStyle(shade) }}
+                      />
+                      {shade.popular && (
+                        <span
+                          aria-hidden="true"
+                          title="Popular shade"
+                          className="absolute -top-0.5 -right-0.5 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-navy-deep text-[8px] leading-none text-copper-soft ring-2 ring-white"
+                        >
+                          ★
+                        </span>
+                      )}
+                    </span>
                     <span
                       className={`mt-1.5 text-[10.5px] leading-tight transition-colors ${
                         selected
@@ -207,8 +221,8 @@ export function AntiqueRangeConfigurator() {
             </div>
           </div>
 
-          {/* Pack Size Picker */}
-          <div className="mt-4 border-t border-line pt-4">
+          {/* Pack Size Selector */}
+          <div className="mt-5">
             <span className="block text-[11px] font-semibold tracking-[0.08em] text-muted uppercase">
               Pack Size
             </span>
@@ -226,7 +240,7 @@ export function AntiqueRangeConfigurator() {
                     role="radio"
                     aria-checked={on}
                     onClick={() => setSelectedPackId(pack.id)}
-                    className={`h-9 cursor-pointer rounded-[2px] border px-2 text-[11px] font-semibold tracking-[0.04em] uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
+                    className={`h-9.5 cursor-pointer rounded-[2px] border px-2 text-[11px] font-semibold tracking-[0.04em] uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
                       on
                         ? 'border-ink bg-navy-deep text-white'
                         : 'border-line bg-white text-ink hover:border-ink/60 hover:bg-surface'
@@ -239,18 +253,18 @@ export function AntiqueRangeConfigurator() {
             </div>
           </div>
 
-          {/* Quantity + Primary Purchase Controls */}
-          <div className="mt-4 space-y-2.5">
+          {/* Clear CTA Hierarchy: Dominant Primary Action + Subtle Secondary Links */}
+          <div className="mt-5 border-t border-line pt-4">
             <div className="flex items-stretch gap-2.5">
               <div
                 aria-label="Quantity"
-                className="inline-flex h-11 shrink-0 items-center rounded-[2px] border border-line bg-white"
+                className="inline-flex h-12 shrink-0 items-center rounded-[2px] border border-line bg-white"
               >
                 <button
                   type="button"
                   aria-label="Decrease quantity"
                   onClick={() => setQuantity((q) => Math.max(COMMERCE_CONFIG.minCartQty, q - 1))}
-                  className="h-full w-9 cursor-pointer text-sm font-semibold text-ink hover:bg-surface"
+                  className="h-full w-10 cursor-pointer text-sm font-semibold text-ink hover:bg-surface"
                 >
                   −
                 </button>
@@ -261,51 +275,61 @@ export function AntiqueRangeConfigurator() {
                   type="button"
                   aria-label="Increase quantity"
                   onClick={() => setQuantity((q) => Math.min(COMMERCE_CONFIG.maxCartQty, q + 1))}
-                  className="h-full w-9 cursor-pointer text-sm font-semibold text-ink hover:bg-surface"
+                  className="h-full w-10 cursor-pointer text-sm font-semibold text-ink hover:bg-surface"
                 >
                   +
                 </button>
               </div>
 
-              {activePack.pricePaise !== null ? (
+              {lineTotalPaise !== null ? (
                 <button
                   type="button"
                   onClick={handleAddToBag}
-                  className="btn-lux flex h-11 flex-1 cursor-pointer items-center justify-center rounded-[2px] bg-navy-deep px-5 text-xs font-bold tracking-[0.08em] text-white uppercase hover:bg-copper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+                  className="btn-lux flex h-12 flex-1 cursor-pointer items-center justify-center rounded-[2px] bg-navy-deep px-5 text-xs font-bold tracking-[0.08em] text-white uppercase hover:bg-copper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy tabular-nums"
                 >
-                  {isJustAdded ? 'Added to Bag ✓' : 'Add to Bag'}
+                  {isJustAdded ? 'Added to Bag ✓' : `Add to Bag — ${formatPaise(lineTotalPaise)}`}
                 </button>
               ) : (
-                <Link
-                  href="/contact#bulk"
-                  className="btn-lux flex h-11 flex-1 items-center justify-center rounded-[2px] bg-navy-deep px-5 text-xs font-bold tracking-[0.08em] text-white uppercase hover:bg-copper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+                <a
+                  href={waHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-lux flex h-12 flex-1 items-center justify-center rounded-[2px] bg-navy-deep px-5 text-xs font-bold tracking-[0.08em] text-white uppercase hover:bg-copper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
                 >
-                  Request GST Quote →
-                </Link>
+                  Get Kanpur Rate on WhatsApp →
+                </a>
               )}
             </div>
 
-            <div className="flex items-center gap-3">
-              <a
-                href={waHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-lux flex h-10 flex-1 items-center justify-center rounded-[2px] border border-ink bg-white px-4 text-[11.5px] font-bold tracking-[0.06em] text-ink uppercase hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
-              >
-                Order on WhatsApp →
-              </a>
-              <Link
-                href="/cart"
-                className="inline-flex h-10 items-center px-2 text-xs font-semibold whitespace-nowrap text-ink underline-offset-4 hover:text-copper hover:underline tabular-nums"
-              >
-                {bagCount > 0 ? `View Bag (${bagCount}) →` : 'View Bag →'}
-              </Link>
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
+              {lineTotalPaise !== null ? (
+                <a
+                  href={waHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium underline-offset-4 hover:text-ink hover:underline"
+                >
+                  Need help or bulk rate? Order on WhatsApp →
+                </a>
+              ) : (
+                <Link
+                  href="/contact#bulk"
+                  className="font-medium underline-offset-4 hover:text-ink hover:underline"
+                >
+                  Request formal GST invoice quote →
+                </Link>
+              )}
+
+              {bagCount > 0 && (
+                <Link
+                  href="/cart"
+                  className="font-semibold text-ink underline-offset-4 hover:text-copper hover:underline tabular-nums"
+                >
+                  View Bag ({bagCount}) →
+                </Link>
+              )}
             </div>
           </div>
-
-          <p className="mt-4 border-t border-line pt-3 text-[11px] text-muted">
-            HSN Tax Invoice Included · Spray Application · Pan-India Kanpur Dispatch
-          </p>
         </div>
       </div>
     </section>

@@ -246,7 +246,8 @@ export const FLAGSHIP_PRODUCTS: readonly FlagshipProductCard[] = [
 export interface AntiqueShade {
   readonly code: string;
   readonly name: string;
-  readonly toneNote: string;
+  readonly bestFor: string;
+  readonly popular?: boolean;
   readonly highlightHex: string;
   readonly midHex: string;
   readonly shadowHex: string;
@@ -264,7 +265,8 @@ export const ANTIQUE_SHADES: readonly AntiqueShade[] = [
   {
     code: 'A01',
     name: 'Antique Gold',
-    toneNote: 'Warm brushed 24K heirloom gold with soft satin depth',
+    bestFor: 'Main gates, hotel lobbies & warm gold railings',
+    popular: true,
     highlightHex: '#F5DC86',
     midHex: '#BD8A2A',
     shadowHex: '#593B09',
@@ -273,7 +275,8 @@ export const ANTIQUE_SHADES: readonly AntiqueShade[] = [
   {
     code: 'A02',
     name: 'Antique Bronze',
-    toneNote: 'Burnished chestnut bronze for handles, lifts & mouldings',
+    bestFor: 'Door handles, lift jambs & fluted bronze panels',
+    popular: true,
     highlightHex: '#E5A672',
     midHex: '#9C5C34',
     shadowHex: '#47220D',
@@ -282,7 +285,7 @@ export const ANTIQUE_SHADES: readonly AntiqueShade[] = [
   {
     code: 'A03',
     name: 'Antique Copper',
-    toneNote: 'Rich aged architectural copper with warm metallic glow',
+    bestFor: 'Designer hardware, bar fronts & warm accent screens',
     highlightHex: '#EE9966',
     midHex: '#B25225',
     shadowHex: '#541E08',
@@ -291,7 +294,7 @@ export const ANTIQUE_SHADES: readonly AntiqueShade[] = [
   {
     code: 'A04',
     name: 'Antique Brass',
-    toneNote: 'Muted champagne-olive brushed brass for luxury cabinetry',
+    bestFor: 'Cabinet pulls, wardrobe trims & soft champagne joinery',
     highlightHex: '#E8DE92',
     midHex: '#AAA04A',
     shadowHex: '#4C461A',
@@ -300,7 +303,7 @@ export const ANTIQUE_SHADES: readonly AntiqueShade[] = [
   {
     code: 'A05',
     name: 'Antique Silver',
-    toneNote: 'Brushed pewter silver with clean cool steel undertones',
+    bestFor: 'Modern minimal doors, brushed louvers & cool SS frames',
     highlightHex: '#F3F5F8',
     midHex: '#9CA2AA',
     shadowHex: '#454951',
@@ -309,7 +312,7 @@ export const ANTIQUE_SHADES: readonly AntiqueShade[] = [
   {
     code: 'A06',
     name: 'Antique Brown',
-    toneNote: 'Deep espresso metallic bronze for dark architectural accents',
+    bestFor: 'Exterior facades, balcony rails & espresso metal frames',
     highlightHex: '#C28E70',
     midHex: '#704530',
     shadowHex: '#2E190F',
@@ -318,7 +321,8 @@ export const ANTIQUE_SHADES: readonly AntiqueShade[] = [
   {
     code: 'A07',
     name: 'Dark Antique',
-    toneNote: 'Smoky oiled charcoal-bronze for understated monochrome hardware',
+    bestFor: 'Monochrome charcoal hardware & dark bronze profiles',
+    popular: true,
     highlightHex: '#B3A79D',
     midHex: '#5F554D',
     shadowHex: '#221D1A',
@@ -327,7 +331,7 @@ export const ANTIQUE_SHADES: readonly AntiqueShade[] = [
   {
     code: 'A08',
     name: 'Vintage Brass',
-    toneNote: 'Golden-honey heritage brass suited to carved brass & SS profiles',
+    bestFor: 'Villa gates, carved grilles & classic golden hardware',
     highlightHex: '#F0CC70',
     midHex: '#AE852A',
     shadowHex: '#523B09',
@@ -336,7 +340,7 @@ export const ANTIQUE_SHADES: readonly AntiqueShade[] = [
   {
     code: 'A09',
     name: 'Rustic Bronze',
-    toneNote: 'Weathered amber bronze balanced for heritage villas & gates',
+    bestFor: 'Heritage doors, architectural columns & aged metalwork',
     highlightHex: '#D1975C',
     midHex: '#885425',
     shadowHex: '#3B2009',
@@ -345,7 +349,7 @@ export const ANTIQUE_SHADES: readonly AntiqueShade[] = [
   {
     code: 'A10',
     name: 'Old Brass',
-    toneNote: 'Aged patina olive-brass with classic European hardware warmth',
+    bestFor: 'Patina olive fittings, sideboards & European handles',
     highlightHex: '#C4BB73',
     midHex: '#7C753A',
     shadowHex: '#363315',
