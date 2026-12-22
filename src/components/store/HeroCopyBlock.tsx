@@ -107,7 +107,7 @@ export function HeroCopyBlock({
         </Link>
         <Link
           href="/#how-it-works"
-          className="inline-flex min-h-[38px] items-center justify-center text-[13px] font-medium whitespace-nowrap text-white/85 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white lg:min-h-[44px] lg:justify-start lg:text-[13.5px]"
+          className="hidden min-h-[44px] items-center justify-start text-[13.5px] font-medium whitespace-nowrap text-white/85 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white lg:inline-flex"
         >
           <span className="border-b border-white/35 pb-0.5 transition-colors hover:border-white">
             See 3-step guide
@@ -115,28 +115,28 @@ export function HeroCopyBlock({
         </Link>
       </div>
 
-      <dl className="mt-6 grid max-w-[440px] grid-cols-3 gap-4 border-t border-white/14 pt-4 sm:gap-6 lg:mt-9 lg:pt-5">
-        <div className="flex flex-col gap-1">
-          <dt className="text-[10.5px] font-medium tracking-[0.02em] text-[#B8B6B0] lg:text-[11px]">
+      <dl className="mt-4 grid max-w-[310px] grid-cols-3 gap-3 border-t border-white/14 pt-3 sm:mt-5 lg:mt-9 lg:max-w-[440px] lg:gap-6 lg:pt-5">
+        <div className="flex flex-col gap-0.5 lg:gap-1">
+          <dt className="text-[9.5px] font-medium tracking-[0.02em] text-[#A8A6A0] lg:text-[11px] lg:text-[#B8B6B0]">
             PVD Shades
           </dt>
-          <dd className="order-first font-display text-[19px] leading-none font-semibold text-white tabular-nums lg:text-[22px]">
+          <dd className="order-first font-display text-[13.5px] leading-tight font-semibold text-white tabular-nums lg:text-[22px] lg:leading-none">
             60+
           </dd>
         </div>
-        <div className="flex flex-col gap-1 border-l border-white/12 pl-4 sm:pl-6">
-          <dt className="text-[10.5px] font-medium tracking-[0.02em] text-[#B8B6B0] lg:text-[11px]">
+        <div className="flex flex-col gap-0.5 border-l border-white/12 pl-3 lg:gap-1 lg:pl-6">
+          <dt className="text-[9.5px] font-medium tracking-[0.02em] text-[#A8A6A0] lg:text-[11px] lg:text-[#B8B6B0]">
             Touch-Dry
           </dt>
-          <dd className="order-first font-display text-[19px] leading-none font-semibold text-white tabular-nums lg:text-[22px]">
+          <dd className="order-first font-display text-[13.5px] leading-tight font-semibold text-white tabular-nums lg:text-[22px] lg:leading-none">
             15 min
           </dd>
         </div>
-        <div className="flex flex-col gap-1 border-l border-white/12 pl-4 sm:pl-6">
-          <dt className="text-[10.5px] font-medium tracking-[0.02em] text-[#B8B6B0] lg:text-[11px]">
+        <div className="flex flex-col gap-0.5 border-l border-white/12 pl-3 lg:gap-1 lg:pl-6">
+          <dt className="text-[9.5px] font-medium tracking-[0.02em] text-[#A8A6A0] lg:text-[11px] lg:text-[#B8B6B0]">
             Pack Sizes
           </dt>
-          <dd className="order-first font-display text-[19px] leading-none font-semibold text-white tabular-nums lg:text-[22px]">
+          <dd className="order-first font-display text-[13.5px] leading-tight font-semibold text-white tabular-nums lg:text-[22px] lg:leading-none">
             3
           </dd>
         </div>

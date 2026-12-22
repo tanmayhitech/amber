@@ -2,6 +2,14 @@
 
 All notable changes to the **Gatimaan Industries** e-commerce platform are documented here.
 
+## [0.4.3] — 2026-12-22 (Cleaner Mobile Hero: Bottom-Anchored Copy, No Guide Link & Compact Metrics)
+
+### Changed
+
+- Hid `See 3-step guide` strictly on mobile (`hidden lg:inline-flex` in `src/components/store/HeroCopyBlock.tsx`; desktop `lg+` unchanged).
+- Made the 3-column mobile proof metrics (`60+ / PVD Shades`, `15 min / Touch-Dry`, `3 / Pack Sizes`) compact (`13.5px` values, `9.5px` labels, `max-w-[310px]`, tighter vertical padding).
+- Expanded mobile Hero to full-screen (`min-h-[calc(100svh-92px)]`), anchored the copy block flush at the very bottom (`pb-5`), delayed the Obsidian scrim start to `50%`, and shifted crop to `object-[86%_44%]` so the gleaming staircase stays wide open and unobstructed with zero dark left wall.
+
 ## [0.4.2] — 2026-12-22 (Hero Typography Harmony, Monochrome White CTA & 3-Column Metrics)
 
 ### Changed

@@ -108,7 +108,7 @@ export function HeroSwatchSelector() {
       onMouseLeave={() => setIsPaused(false)}
       onFocusCapture={() => setIsPaused(true)}
       onBlurCapture={() => setIsPaused(false)}
-      className="relative flex min-h-[580px] flex-col justify-end overflow-hidden bg-navy-deep text-white sm:min-h-[630px] lg:block lg:h-[620px] lg:min-h-0"
+      className="relative flex min-h-[calc(100svh-92px)] flex-col justify-end overflow-hidden bg-navy-deep text-white lg:block lg:h-[620px] lg:min-h-0"
     >
       <div className="absolute inset-0 overflow-hidden">
         {HERO_SWATCHES.map((swatch) => {
@@ -137,7 +137,7 @@ export function HeroSwatchSelector() {
                   ? { priority: true, fetchPriority: 'high' as const }
                   : { loading: 'eager' as const, fetchPriority: 'low' as const })}
                 sizes="100vw"
-                className="object-cover object-[78%_38%] min-[480px]:max-md:origin-[100%_42%] min-[480px]:max-md:scale-[1.40] min-[480px]:max-md:object-[100%_42%] md:max-lg:origin-[100%_42%] md:max-lg:scale-[1.78] md:max-lg:object-[100%_42%] lg:object-[50%_50%]"
+                className="object-cover object-[86%_44%] sm:max-lg:origin-[100%_44%] sm:max-lg:scale-[1.28] sm:max-lg:object-[100%_44%] lg:object-[50%_50%]"
               />
             </div>
           );
@@ -164,7 +164,7 @@ export function HeroSwatchSelector() {
           className="pointer-events-none absolute inset-0 z-[4] lg:hidden"
           style={{
             background:
-              'linear-gradient(180deg, rgba(14,14,16,0.04) 0%, rgba(14,14,16,0) 32%, rgba(14,14,16,0.22) 44%, rgba(14,14,16,0.78) 62%, rgba(14,14,16,0.96) 78%, rgba(14,14,16,1) 100%)',
+              'linear-gradient(180deg, rgba(14,14,16,0) 0%, rgba(14,14,16,0) 50%, rgba(14,14,16,0.52) 66%, rgba(14,14,16,0.88) 80%, rgba(14,14,16,0.98) 92%, rgba(14,14,16,1) 100%)',
           }}
         />
 
@@ -190,7 +190,7 @@ export function HeroSwatchSelector() {
         />
       </div>
 
-      <div className="relative z-[5] mx-auto grid w-full max-w-[1260px] grid-cols-1 items-end px-5.5 pt-32 pb-6 sm:px-8 sm:pb-8 lg:h-full lg:grid-cols-[1.08fr_0.92fr] lg:pt-10 lg:pb-10">
+      <div className="relative z-[5] mx-auto grid w-full max-w-[1260px] grid-cols-1 items-end px-5.5 pt-16 pb-5 sm:px-8 sm:pb-6 lg:h-full lg:grid-cols-[1.08fr_0.92fr] lg:pt-10 lg:pb-10">
         <HeroCopyBlock
           activePhrase={active.phrase}
           prevPhrase={prev.phrase}
