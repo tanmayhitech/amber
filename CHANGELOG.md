@@ -2,6 +2,25 @@
 
 All notable changes to the **Gatimaan Industries** e-commerce platform are documented here.
 
+## [0.3.1] — 2026-12-22 (Hero v2 Staircase, Liquid-Metal Sweep & Kinetic Headline Roll)
+
+### Changed
+
+- Replaced all 4 Hero background WebPs with the sharper, newer curved glass staircase master (`pvd_luxury_hero_banner_v2_1797920145004.jpg`, bare brushed stainless steel foreground handrail sweeping into coated PVD):
+  - `hero-v2-gold.webp` (`81.0 KB`, subtle `f/11` metal sharpening)
+  - `hero-v2-rose.webp` (`74.9 KB`, pixel-locked 18K champagne-rose metallic reflectance grade — `0.000px` drift)
+  - `hero-v2-copper.webp` (`72.5 KB`, pixel-locked burnished PVD copper grade — `0.000px` drift)
+  - `hero-v2-black.webp` (`71.8 KB`, aligned Satin Matte Black PVD render — `leftWallMAD=1.55 / graniteMAD=1.72`)
+  - Removed previous `hero-gold-u.webp` / `hero-*-hq.webp` assets (`public/` total `983.6 KB / 1024.0 KB`).
+- Replaced the flat Hero cross-fade with a choreographed `1250ms` **feathered liquid-metal coating sweep** (`mask-image` gliding left-to-right along the handrail direction + whisper-soft `soft-light` studio sheen confined strictly to the metal zone) using dual keyframe names (`heroCoatSweepA`/`B`) so permanently mounted `<Image>` layers never remount or flicker.
+- Added masked vertical **kinetic headline roll** + **one-shot metallic specular shimmer** on the colored phrase (`Into Mirror Gold` → `Into Rose Gold` → `Into Mirror Copper` → `Into Matte Black`) synchronized with the steel sweep.
+- Extracted `src/components/store/HeroSwatchPill.tsx` with a masked vertical label roll and a subtle Swiss-watch circular progress arc around the active swatch bead (pauses on hover/focus, resets cleanly to `9s` after manual clicks).
+
+### Verified
+
+- `npm run verify` exited `0` (`eslint --max-warnings=0`, `tsc --noEmit`, `5` test files / `26` unit tests, `next build`, `public/` `983.6 KB / 1024.0 KB`, CSS `10.4 KB gzip / 8.9 KB br`, Root JS `110.9 KB br / 130.1 KB gzip`, `scan-secrets` `PASS` across `133` files).
+- Live browser check (`http://localhost:3000/`, `0` console/hydration errors, `0` failed requests, `0` old hero asset requests) verified all 4 `hero-v2-*.webp` assets, mid-transition text roll, `Matte Black` & `PVD Copper` settles, single-line `Into Mirror Copper` on desktop & `390×844` mobile, and active swatch progress ring (`final_step_127.png`).
+
 ## [0.3.0] — 2026-12-22 (Upper-Framed PVD Glossy Card, Auto-Cycling Hero & Clearer Spec Line)
 
 ### Changed

@@ -22,19 +22,208 @@ html {
   -webkit-font-smoothing: antialiased;
 }
 
-@keyframes heroOpticalSettle {
+/* --- Hero Liquid-Metal Coating Sweep (Dual keyframe names avoid <Image> remounts) --- */
+@keyframes heroCoatSweepA {
   0% {
-    opacity: 0;
-    transform: scale(1.018);
+    -webkit-mask-position: 100% 0%;
+    mask-position: 100% 0%;
+    transform: scale(1.012);
   }
   100% {
-    opacity: 1;
-    transform: scale(1);
+    -webkit-mask-position: 0% 0%;
+    mask-position: 0% 0%;
+    transform: none;
   }
 }
 
-.animate-hero-dissolve {
-  animation: heroOpticalSettle 780ms cubic-bezier(0.16, 1, 0.3, 1) both;
+@keyframes heroCoatSweepB {
+  0% {
+    -webkit-mask-position: 100% 0%;
+    mask-position: 100% 0%;
+    transform: scale(1.012);
+  }
+  100% {
+    -webkit-mask-position: 0% 0%;
+    mask-position: 0% 0%;
+    transform: none;
+  }
+}
+
+.hero-coat-sweep-a,
+.hero-coat-sweep-b {
+  -webkit-mask-image: linear-gradient(
+    110deg,
+    #000 0%,
+    #000 42%,
+    rgba(0, 0, 0, 0) 64%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  mask-image: linear-gradient(
+    110deg,
+    #000 0%,
+    #000 42%,
+    rgba(0, 0, 0, 0) 64%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  -webkit-mask-size: 340% 100%;
+  mask-size: 340% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+.hero-coat-sweep-a {
+  animation: heroCoatSweepA 1250ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hero-coat-sweep-b {
+  animation: heroCoatSweepB 1250ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Whisper-soft studio sheen synchronized with the metal sweep (right staircase zone only) */
+@keyframes heroSheenPassA {
+  0% {
+    opacity: 0;
+    transform: translateX(-60%) skewX(-16deg);
+  }
+  28% {
+    opacity: 0.78;
+  }
+  78% {
+    opacity: 0.42;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(185%) skewX(-16deg);
+  }
+}
+
+@keyframes heroSheenPassB {
+  0% {
+    opacity: 0;
+    transform: translateX(-60%) skewX(-16deg);
+  }
+  28% {
+    opacity: 0.78;
+  }
+  78% {
+    opacity: 0.42;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(185%) skewX(-16deg);
+  }
+}
+
+.animate-hero-sheen-a {
+  animation: heroSheenPassA 1250ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-hero-sheen-b {
+  animation: heroSheenPassB 1250ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* --- Kinetic Masked Headline Roll + One-Shot Metallic Letter Sheen --- */
+@keyframes heroPhraseOut {
+  0% {
+    opacity: 1;
+    transform: translateY(0%);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-108%);
+  }
+}
+
+@keyframes heroPhraseIn {
+  0% {
+    opacity: 0;
+    transform: translateY(108%);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0%);
+  }
+}
+
+@keyframes heroMetalShimmer {
+  0% {
+    background-position: 135% 0%;
+  }
+  100% {
+    background-position: -35% 0%;
+  }
+}
+
+.animate-hero-phrase-out {
+  animation: heroPhraseOut 500ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.animate-hero-phrase-in {
+  animation: heroPhraseIn 760ms cubic-bezier(0.16, 1, 0.3, 1) 80ms both;
+}
+
+.hero-metal-shimmer {
+  background-image: linear-gradient(
+    108deg,
+    var(--metal-base) 0%,
+    var(--metal-base) 38%,
+    var(--metal-hi) 50%,
+    var(--metal-base) 62%,
+    var(--metal-base) 100%
+  );
+  background-size: 240% 100%;
+  background-position: -35% 0%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.animate-hero-shimmer {
+  animation: heroMetalShimmer 1120ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both;
+}
+
+@keyframes heroPillLabelOut {
+  0% {
+    opacity: 1;
+    transform: translateY(0%);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-95%);
+  }
+}
+
+@keyframes heroPillLabelIn {
+  0% {
+    opacity: 0;
+    transform: translateY(95%);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0%);
+  }
+}
+
+.animate-pill-out {
+  animation: heroPillLabelOut 300ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.animate-pill-in {
+  animation: heroPillLabelIn 420ms cubic-bezier(0.16, 1, 0.3, 1) 40ms both;
+}
+
+/* Swiss-watch circular timer arc hugging active swatch bead */
+@keyframes heroRingProgress {
+  from {
+    stroke-dashoffset: var(--ring-circ);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-hero-ring {
+  animation: heroRingProgress var(--cycle-ms, 4500ms) linear forwards;
 }
 
 .no-scrollbar {

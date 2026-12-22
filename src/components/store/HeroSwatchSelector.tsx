@@ -1,38 +1,34 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import Link from 'next/link';
+import { useEffect, useState, type CSSProperties } from 'react';
 import Image from 'next/image';
-import { HERO_SWATCHES } from '@/features/catalog/showcase';
+import Link from 'next/link';
+import { HeroSwatchPill } from '@/components/store/HeroSwatchPill';
+import { HERO_SWATCHES, type HeroShadeSwatch } from '@/features/catalog/showcase';
 
 const AUTO_CYCLE_MS = 4500;
 const MANUAL_PAUSE_MS = 9000;
 
+type ShadeId = HeroShadeSwatch['id'];
+
 const SHADE_ACCENTS: Readonly<
   Record<
-    'gold' | 'rose' | 'copper' | 'black',
-    { readonly phraseColor: string; readonly ringColor: string }
+    ShadeId,
+    { readonly phraseColor: string; readonly shimmerHi: string; readonly ringColor: string }
   >
 > = {
-  gold: {
-    phraseColor: '#F3DFAA',
-    ringColor: '#C59B38',
-  },
-  rose: {
-    phraseColor: '#F0CBC2',
-    ringColor: '#B97268',
-  },
-  copper: {
-    phraseColor: '#EFC09B',
-    ringColor: '#B55127',
-  },
-  black: {
-    phraseColor: '#DCE3EC',
-    ringColor: '#2B323C',
-  },
+  gold: { phraseColor: '#F3DFAA', shimmerHi: '#FFF9E4', ringColor: '#C59B38' },
+  rose: { phraseColor: '#F0CBC2', shimmerHi: '#FFF1EC', ringColor: '#B97268' },
+  copper: { phraseColor: '#EFC09B', shimmerHi: '#FFF0DF', ringColor: '#B55127' },
+  black: { phraseColor: '#DCE3EC', shimmerHi: '#FFFFFF', ringColor: '#2B323C' },
 };
 
-type ShadeId = 'gold' | 'rose' | 'copper' | 'black';
+const RING_COLORS: Readonly<Record<ShadeId, string>> = {
+  gold: SHADE_ACCENTS.gold.ringColor,
+  rose: SHADE_ACCENTS.rose.ringColor,
+  copper: SHADE_ACCENTS.copper.ringColor,
+  black: SHADE_ACCENTS.black.ringColor,
+};
 
 interface HeroSlideState {
   readonly activeId: ShadeId;
@@ -42,10 +38,8 @@ interface HeroSlideState {
 }
 
 /**
- * Locked Hero C1 — Luxury optical cross-dissolve across identical staircase geometry.
- * - Mobile (< lg): Unobscured gleaming steel-to-finish photo showcase on top with
- *   floating S1 swatch pill, smoothly dissolving into deep navy copy below (zero fog).
- * - Desktop (lg+): Full-bleed side-by-side editorial composition.
+ * Locked Hero C1 — Feathered liquid-metal coating sweep across pixel-locked
+ * bare-steel staircase photography + masked kinetic headline roll & metallic shimmer.
  */
 export function HeroSwatchSelector() {
   const [slide, setSlide] = useState<HeroSlideState>({
@@ -58,7 +52,12 @@ export function HeroSwatchSelector() {
 
   const { activeId, prevId, tick, isManual } = slide;
   const active = HERO_SWATCHES.find((s) => s.id === activeId) ?? HERO_SWATCHES[0]!;
+  const prev = HERO_SWATCHES.find((s) => s.id === prevId) ?? active;
   const accent = SHADE_ACCENTS[active.id];
+  const prevAccent = SHADE_ACCENTS[prev.id];
+  const cycleMs = isManual ? MANUAL_PAUSE_MS : AUTO_CYCLE_MS;
+  const sweepParityClass = tick % 2 === 1 ? 'hero-coat-sweep-a' : 'hero-coat-sweep-b';
+  const sheenParityClass = tick % 2 === 1 ? 'animate-hero-sheen-a' : 'animate-hero-sheen-b';
 
   function selectShade(nextId: ShadeId) {
     setSlide((curr) =>
@@ -77,7 +76,6 @@ export function HeroSwatchSelector() {
       return;
     }
 
-    const delay = isManual ? MANUAL_PAUSE_MS : AUTO_CYCLE_MS;
     const timer = window.setTimeout(() => {
       setSlide((curr) => {
         const idx = HERO_SWATCHES.findIndex((s) => s.id === curr.activeId);
@@ -89,10 +87,10 @@ export function HeroSwatchSelector() {
           isManual: false,
         };
       });
-    }, delay);
+    }, cycleMs);
 
     return () => window.clearTimeout(timer);
-  }, [isPaused, tick, isManual]);
+  }, [isPaused, tick, cycleMs]);
 
   return (
     <section
@@ -102,14 +100,14 @@ export function HeroSwatchSelector() {
       onBlurCapture={() => setIsPaused(false)}
       className="relative overflow-hidden bg-[#0B1520] text-white lg:h-[620px]"
     >
-      {/* Mobile-first photo stage (bright & vivid on mobile; absolute full-bleed on lg+) */}
+      {/* Mobile-first photo stage; permanently mounted layers prevent decode flicker */}
       <div className="relative h-[285px] w-full overflow-hidden sm:h-[360px] lg:absolute lg:inset-0 lg:h-full">
         {HERO_SWATCHES.map((swatch) => {
           const isActive = swatch.id === activeId;
           const isPrev = swatch.id === prevId && swatch.id !== activeId;
           const layerClass = isActive
             ? tick > 0
-              ? 'z-[2] animate-hero-dissolve'
+              ? `z-[2] opacity-100 ${sweepParityClass}`
               : 'z-[2] opacity-100'
             : isPrev
               ? 'z-[1] opacity-100'
@@ -117,7 +115,7 @@ export function HeroSwatchSelector() {
 
           return (
             <div
-              key={isActive && tick > 0 ? `${swatch.id}-${tick}` : swatch.id}
+              key={swatch.id}
               aria-hidden={!isActive}
               className={`absolute inset-0 ${layerClass}`}
             >
@@ -130,13 +128,30 @@ export function HeroSwatchSelector() {
                   ? { priority: true, fetchPriority: 'high' as const }
                   : { loading: 'eager' as const, fetchPriority: 'low' as const })}
                 sizes="100vw"
-                className="object-cover object-[76%_38%] lg:object-[50%_54%]"
+                className="object-cover object-[82%_48%] lg:object-[50%_50%]"
               />
             </div>
           );
         })}
 
-        {/* Mobile bottom blend into #0B1520 navy copy zone (top photo stays vivid!) */}
+        {/* Whisper-soft studio sheen gliding over the metal zone in sync with the sweep */}
+        {tick > 0 && (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 right-0 left-[44%] z-[3] overflow-hidden max-lg:left-0"
+          >
+            <div
+              key={`sheen-${tick}`}
+              className={`absolute inset-y-0 left-0 w-[34%] mix-blend-soft-light ${sheenParityClass}`}
+              style={{
+                background:
+                  'linear-gradient(90deg, rgba(255,248,236,0) 0%, rgba(255,248,236,0.34) 50%, rgba(255,248,236,0) 100%)',
+              }}
+            />
+          </div>
+        )}
+
+        {/* Mobile bottom blend into #0B1520 navy copy zone */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 bottom-0 z-[4] h-24 lg:hidden"
@@ -152,45 +167,22 @@ export function HeroSwatchSelector() {
           className="pointer-events-none absolute inset-0 z-[4] hidden lg:block"
           style={{
             background:
-              'linear-gradient(128deg, rgba(255,255,255,0.035) 0%, rgba(255,255,255,0) 20%, rgba(255,255,255,0.035) 34%, rgba(0,0,0,0) 48%), linear-gradient(90deg, rgba(9,17,26,0.90) 0%, rgba(12,22,33,0.68) 28%, rgba(13,24,36,0.22) 44%, rgba(14,20,26,0) 56%), linear-gradient(180deg, rgba(10,14,18,0.08) 0%, transparent 22%, transparent 80%, rgba(9,13,18,0.30) 100%)',
+              'linear-gradient(90deg, rgba(9,17,26,0.90) 0%, rgba(12,22,33,0.68) 28%, rgba(13,24,36,0.18) 43%, rgba(14,20,26,0) 53%), linear-gradient(180deg, rgba(10,14,18,0.08) 0%, transparent 22%, transparent 82%, rgba(9,13,18,0.28) 100%)',
           }}
         />
 
-        {/* Mobile floating S1 pill anchored cleanly on the bottom edge of the gleaming photo */}
+        {/* Mobile floating S1 swatch pill */}
         <div className="absolute inset-x-4 bottom-3 z-[5] flex justify-center lg:hidden">
-          <div
-            role="group"
-            aria-label="Preview finish color"
-            className="inline-flex items-center gap-3 rounded-full bg-white py-1.5 pr-2.5 pl-4 shadow-[0_10px_26px_rgba(0,0,0,0.36)]"
-          >
-            <span className="min-w-[82px] text-[12px] font-semibold whitespace-nowrap text-ink">
-              {active.label}
-            </span>
-            <span className="h-4 w-px shrink-0 bg-[#DDE3EA]" aria-hidden="true" />
-            <div className="inline-flex items-center gap-2.5">
-              {HERO_SWATCHES.map((swatch) => {
-                const selected = swatch.id === active.id;
-                return (
-                  <button
-                    key={swatch.id}
-                    type="button"
-                    onClick={() => selectShade(swatch.id)}
-                    aria-label={swatch.label}
-                    aria-pressed={selected}
-                    className={`h-6.5 w-6.5 cursor-pointer rounded-full border border-black/15 transition-[transform,outline-color] duration-300 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy ${
-                      selected
-                        ? 'scale-105 outline-2 outline-offset-2'
-                        : 'outline-0 outline-transparent'
-                    }`}
-                    style={{
-                      background: swatch.dotGradient,
-                      ...(selected ? { outlineColor: SHADE_ACCENTS[swatch.id].ringColor } : {}),
-                    }}
-                  />
-                );
-              })}
-            </div>
-          </div>
+          <HeroSwatchPill
+            active={active}
+            prev={prev}
+            tick={tick}
+            cycleMs={cycleMs}
+            isPaused={isPaused}
+            ringColors={RING_COLORS}
+            variant="mobile"
+            onSelect={selectShade}
+          />
         </div>
       </div>
 
@@ -200,11 +192,32 @@ export function HeroSwatchSelector() {
           <h1 className="font-display text-[35px] leading-[1.06] font-bold tracking-[-0.03em] text-white sm:text-[46px] lg:text-[54px]">
             Turn Plain Steel
             <br />
-            <span
-              className="font-light transition-colors duration-700 ease-out"
-              style={{ color: accent.phraseColor }}
-            >
-              {active.phrase}
+            <span className="relative -mb-[0.08em] inline-grid overflow-hidden pb-[0.08em] align-top">
+              {tick > 0 && (
+                <span
+                  key={`phrase-out-${tick}`}
+                  aria-hidden="true"
+                  className="animate-hero-phrase-out col-start-1 row-start-1 font-light whitespace-nowrap"
+                  style={{ color: prevAccent.phraseColor }}
+                >
+                  {prev.phrase}
+                </span>
+              )}
+              <span
+                key={`phrase-in-${tick}`}
+                className={`hero-metal-shimmer col-start-1 row-start-1 font-light whitespace-nowrap ${
+                  tick > 0 ? 'animate-hero-phrase-in animate-hero-shimmer' : ''
+                }`}
+                style={
+                  {
+                    '--metal-base': accent.phraseColor,
+                    '--metal-hi': accent.shimmerHi,
+                    color: accent.phraseColor,
+                  } as CSSProperties
+                }
+              >
+                {active.phrase}
+              </span>
             </span>
             <br />
             In One Afternoon.
@@ -228,7 +241,6 @@ export function HeroSwatchSelector() {
             </Link>
           </div>
 
-          {/* Simplified scannable key facts */}
           <p className="mt-5 text-[12px] tracking-[0.01em] text-[#C9D4DF] lg:mt-7 lg:border-t lg:border-white/20 lg:pt-3.5">
             <strong className="font-semibold text-copper-soft">60+ Shades</strong>
             <span className="mx-2 text-white/35">·</span>
@@ -238,40 +250,16 @@ export function HeroSwatchSelector() {
           </p>
         </div>
 
-        {/* Desktop S1: Unified White Pill Color Selector */}
-        <div
-          role="group"
-          aria-label="Preview finish color"
-          className="hidden items-center gap-3.5 justify-self-end self-end rounded-full bg-white py-2 pr-3 pl-4.5 shadow-[0_12px_30px_rgba(0,0,0,0.28)] lg:inline-flex"
-        >
-          <span className="min-w-[90px] text-[12.5px] font-semibold whitespace-nowrap text-ink transition-opacity duration-300">
-            {active.label}
-          </span>
-          <span className="h-4 w-px shrink-0 bg-[#DDE3EA]" aria-hidden="true" />
-          <div className="inline-flex items-center gap-2.5">
-            {HERO_SWATCHES.map((swatch) => {
-              const selected = swatch.id === active.id;
-              return (
-                <button
-                  key={swatch.id}
-                  type="button"
-                  onClick={() => selectShade(swatch.id)}
-                  aria-label={swatch.label}
-                  aria-pressed={selected}
-                  className={`h-[21px] w-[21px] cursor-pointer rounded-full border border-black/15 transition-[transform,outline-color] duration-300 ease-out hover:scale-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy ${
-                    selected
-                      ? 'scale-105 outline-2 outline-offset-2'
-                      : 'outline-0 outline-transparent'
-                  }`}
-                  style={{
-                    background: swatch.dotGradient,
-                    ...(selected ? { outlineColor: SHADE_ACCENTS[swatch.id].ringColor } : {}),
-                  }}
-                />
-              );
-            })}
-          </div>
-        </div>
+        <HeroSwatchPill
+          active={active}
+          prev={prev}
+          tick={tick}
+          cycleMs={cycleMs}
+          isPaused={isPaused}
+          ringColors={RING_COLORS}
+          variant="desktop"
+          onSelect={selectShade}
+        />
       </div>
     </section>
   );
