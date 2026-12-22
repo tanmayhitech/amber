@@ -2,6 +2,18 @@
 
 All notable changes to the **Gatimaan Industries** e-commerce platform are documented here.
 
+## [0.2.7] — 2026-12-22 (Mobile Hero Photo Stage & Simplified Spec Line)
+
+### Changed
+
+- Redesigned the mobile (`< lg`) Hero in `src/components/store/HeroSwatchSelector.tsx` into an unobstructed `285px` gleaming staircase photo stage (`object-[76%_38%]`) with floating `S1` white swatch pill dissolving seamlessly into deep `#0B1520` navy copy below (tight `underline-offset-4` on `See 3-step guide`, centered mobile typography; desktop `lg+` unchanged).
+- Simplified the Hero spec line from a wrapped 3-part strip to a single clean whisper line: `SS 202 / 304 / 316 · 15 Min Touch-Dry` on mobile (`· 500 ml – 5 Ltr` added on `sm+`).
+
+### Verified
+
+- `lint` (`0` warnings), `typecheck`, and `build` exited `0` (`public/` `968.8 KB / 1024.0 KB`, CSS `9.8 KB gzip`, Root JS `110.9 KB br / 130.1 KB gzip`, `scan-secrets` `PASS`).
+- Visually confirmed on both `390×844` mobile (`final_step_92.png`, live Rose Gold switch) and `1440×900` desktop (`0` overflow).
+
 ## [0.2.6] — 2026-12-22 (Mobile 390×844 UX Overhaul)
 
 ### Changed
