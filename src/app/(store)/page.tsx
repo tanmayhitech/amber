@@ -20,25 +20,32 @@ export default function HomePage() {
     <>
       <HeroSwatchSelector />
 
-      {/* 2. Sleek Inline Editorial Trust Ribbon (2x2 compact grid on mobile) */}
+      {/* 2. Sleek Inline Editorial Trust Ribbon (balanced 2-tier 2x2 grid on mobile) */}
       <section aria-label="Manufacturer verification" className="border-b border-line bg-[#F4F6F8]">
-        <div className="mx-auto grid max-w-[1260px] grid-cols-2 gap-x-4 gap-y-2.5 px-4 py-3 text-[11.5px] text-[#4A5664] sm:px-8 sm:text-[12.5px] lg:flex lg:min-h-[50px] lg:items-center lg:justify-between lg:gap-x-5">
+        <div className="mx-auto grid max-w-[1260px] grid-cols-2 gap-x-4 gap-y-2.5 px-4 py-3 text-[11.5px] leading-snug text-[#4A5664] sm:px-8 sm:text-[12.5px] lg:flex lg:min-h-[50px] lg:items-center lg:justify-between lg:gap-x-5">
           <span>
-            <strong className="font-display font-bold text-navy">48-Hr Dispatch</strong>{' '}
+            <strong className="block font-display font-bold text-navy sm:inline">
+              48-Hr Dispatch
+            </strong>{' '}
             <span className="hidden sm:inline">from </span>Kanpur
           </span>
           <span className="hidden h-3.5 w-px bg-[#D0D8E2] lg:inline-block" aria-hidden="true" />
           <span>
-            <strong className="font-display font-bold text-navy">On-Site Spray</strong> Zero
-            dismantling
+            <strong className="block font-display font-bold text-navy sm:inline">
+              On-Site Spray
+            </strong>{' '}
+            Zero dismantling
           </span>
           <span className="hidden h-3.5 w-px bg-[#D0D8E2] lg:inline-block" aria-hidden="true" />
           <span>
-            <strong className="font-display font-bold text-navy">100% GST</strong> HSN invoices
+            <strong className="block font-display font-bold text-navy sm:inline">100% GST</strong>{' '}
+            HSN invoices
           </span>
           <span className="hidden h-3.5 w-px bg-[#D0D8E2] lg:inline-block" aria-hidden="true" />
           <span>
-            <strong className="font-display font-bold text-navy">Factory Direct</strong>{' '}
+            <strong className="block font-display font-bold text-navy sm:inline">
+              Factory Direct
+            </strong>{' '}
             <span className="font-medium text-navy tabular-nums">
               <DisplayPriceRange minPaise={49900} maxPaise={1199900} />
             </span>
@@ -104,14 +111,18 @@ export default function HomePage() {
             ))}
           </div>
 
-          <div className="mt-5 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-center text-[13px] text-[#556372] sm:mt-6 sm:text-[13.5px]">
+          <div className="mt-5 flex flex-col items-center justify-center gap-x-2 gap-y-0.5 text-center text-[13px] text-[#556372] sm:mt-6 sm:flex-row sm:flex-wrap sm:gap-y-1 sm:text-[13.5px]">
             <span>Also available:</span>
             {COMPANION_CATEGORIES.map((item, idx) => (
               <span key={item.slug} className="inline-flex items-center gap-2">
-                {idx > 0 && <span aria-hidden="true">·</span>}
+                {idx > 0 && (
+                  <span aria-hidden="true" className="hidden sm:inline">
+                    ·
+                  </span>
+                )}
                 <Link
                   href={`/collections/${item.slug}`}
-                  className="inline-flex min-h-[36px] items-center border-b border-[#C5D0DC] font-semibold text-navy hover:border-copper hover:text-copper"
+                  className="inline-flex min-h-[34px] items-center border-b border-[#C5D0DC] font-semibold text-navy hover:border-copper hover:text-copper"
                 >
                   {item.title} (<DisplayPrice paise={item.startingPricePaise} prefix="from " />)
                 </Link>

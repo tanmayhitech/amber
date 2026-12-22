@@ -17,9 +17,9 @@ const SHADE_ACCENTS: Readonly<
     { readonly phraseColor: string; readonly shimmerHi: string; readonly ringColor: string }
   >
 > = {
-  gold: { phraseColor: '#F3DFAA', shimmerHi: '#FFF9E4', ringColor: '#C59B38' },
-  rose: { phraseColor: '#F0CBC2', shimmerHi: '#FFF1EC', ringColor: '#B97268' },
-  copper: { phraseColor: '#EFC09B', shimmerHi: '#FFF0DF', ringColor: '#B55127' },
+  gold: { phraseColor: '#F3DFAA', shimmerHi: '#FFFBEF', ringColor: '#C59B38' },
+  rose: { phraseColor: '#F0CBC2', shimmerHi: '#FFF5F2', ringColor: '#B97268' },
+  copper: { phraseColor: '#EFC09B', shimmerHi: '#FFF4E8', ringColor: '#B55127' },
   black: { phraseColor: '#DCE3EC', shimmerHi: '#FFFFFF', ringColor: '#2B323C' },
 };
 
@@ -37,9 +37,15 @@ interface HeroSlideState {
   readonly isManual: boolean;
 }
 
+function splitPhrase(phrase: string): { prefix: string; shade: string } {
+  const idx = phrase.indexOf(' ');
+  if (idx === -1) return { prefix: '', shade: phrase };
+  return { prefix: phrase.slice(0, idx + 1), shade: phrase.slice(idx + 1) };
+}
+
 /**
  * Locked Hero C1 — Feathered liquid-metal coating sweep across pixel-locked
- * bare-steel staircase photography + masked kinetic headline roll & metallic shimmer.
+ * bare-steel staircase photography + per-letter staggered headline animation.
  */
 export function HeroSwatchSelector() {
   const [slide, setSlide] = useState<HeroSlideState>({
@@ -58,6 +64,9 @@ export function HeroSwatchSelector() {
   const cycleMs = isManual ? MANUAL_PAUSE_MS : AUTO_CYCLE_MS;
   const sweepParityClass = tick % 2 === 1 ? 'hero-coat-sweep-a' : 'hero-coat-sweep-b';
   const sheenParityClass = tick % 2 === 1 ? 'animate-hero-sheen-a' : 'animate-hero-sheen-b';
+
+  const activeParts = splitPhrase(active.phrase);
+  const prevParts = splitPhrase(prev.phrase);
 
   function selectShade(nextId: ShadeId) {
     setSlide((curr) =>
@@ -100,8 +109,8 @@ export function HeroSwatchSelector() {
       onBlurCapture={() => setIsPaused(false)}
       className="relative overflow-hidden bg-[#0B1520] text-white lg:h-[620px]"
     >
-      {/* Mobile-first photo stage; permanently mounted layers prevent decode flicker */}
-      <div className="relative h-[285px] w-full overflow-hidden sm:h-[360px] lg:absolute lg:inset-0 lg:h-full">
+      {/* Mobile-first staircase stage: zoomed slightly right so metal fills the phone frame */}
+      <div className="relative h-[270px] w-full overflow-hidden sm:h-[360px] lg:absolute lg:inset-0 lg:h-full">
         {HERO_SWATCHES.map((swatch) => {
           const isActive = swatch.id === activeId;
           const isPrev = swatch.id === prevId && swatch.id !== activeId;
@@ -128,7 +137,7 @@ export function HeroSwatchSelector() {
                   ? { priority: true, fetchPriority: 'high' as const }
                   : { loading: 'eager' as const, fetchPriority: 'low' as const })}
                 sizes="100vw"
-                className="object-cover object-[82%_48%] lg:object-[50%_50%]"
+                className="object-cover object-[100%_48%] max-lg:origin-[98%_54%] max-lg:scale-[1.18] lg:object-[50%_50%]"
               />
             </div>
           );
@@ -154,10 +163,10 @@ export function HeroSwatchSelector() {
         {/* Mobile bottom blend into #0B1520 navy copy zone */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-[4] h-24 lg:hidden"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-[4] h-20 lg:hidden"
           style={{
             background:
-              'linear-gradient(180deg, rgba(11,21,32,0) 0%, rgba(11,21,32,0.72) 72%, rgba(11,21,32,1) 100%)',
+              'linear-gradient(180deg, rgba(11,21,32,0) 0%, rgba(11,21,32,0.72) 70%, rgba(11,21,32,1) 100%)',
           }}
         />
 
@@ -171,11 +180,10 @@ export function HeroSwatchSelector() {
           }}
         />
 
-        {/* Mobile floating S1 swatch pill */}
-        <div className="absolute inset-x-4 bottom-3 z-[5] flex justify-center lg:hidden">
+        {/* Mobile minimal swatch pill — compact jewel-like beads only */}
+        <div className="absolute inset-x-4 bottom-2.5 z-[5] flex justify-center lg:hidden">
           <HeroSwatchPill
             active={active}
-            prev={prev}
             tick={tick}
             cycleMs={cycleMs}
             isPaused={isPaused}
@@ -186,47 +194,71 @@ export function HeroSwatchSelector() {
         </div>
       </div>
 
-      {/* Hero Copy + Desktop S1 Swatch Pill */}
-      <div className="relative z-[5] mx-auto grid w-full max-w-[1260px] grid-cols-1 items-end px-5 pt-5 pb-8 sm:px-8 lg:h-full lg:grid-cols-[1.05fr_0.95fr] lg:pt-10 lg:pb-8">
+      {/* Hero Copy + Desktop Minimal Swatch Pill */}
+      <div className="relative z-[5] mx-auto grid w-full max-w-[1260px] grid-cols-1 items-end px-5 pt-3.5 pb-6 sm:px-8 sm:pt-5 sm:pb-8 lg:h-full lg:grid-cols-[1.05fr_0.95fr] lg:pt-10 lg:pb-8">
         <div className="max-w-[560px] text-center lg:self-center lg:text-left">
-          <h1 className="font-display text-[35px] leading-[1.06] font-bold tracking-[-0.03em] text-white sm:text-[46px] lg:text-[54px]">
+          <h1 className="font-display text-[34px] leading-[1.08] font-bold tracking-[-0.03em] text-white sm:text-[46px] lg:text-[54px]">
             Turn Plain Steel
             <br />
-            <span className="relative -mb-[0.08em] inline-grid overflow-hidden pb-[0.08em] align-top">
-              {tick > 0 && (
-                <span
-                  key={`phrase-out-${tick}`}
-                  aria-hidden="true"
-                  className="animate-hero-phrase-out col-start-1 row-start-1 font-light whitespace-nowrap"
-                  style={{ color: prevAccent.phraseColor }}
-                >
-                  {prev.phrase}
-                </span>
-              )}
+            <span className="font-light whitespace-nowrap">
               <span
-                key={`phrase-in-${tick}`}
-                className={`hero-metal-shimmer col-start-1 row-start-1 font-light whitespace-nowrap ${
-                  tick > 0 ? 'animate-hero-phrase-in animate-hero-shimmer' : ''
-                }`}
-                style={
-                  {
-                    '--metal-base': accent.phraseColor,
-                    '--metal-hi': accent.shimmerHi,
-                    color: accent.phraseColor,
-                  } as CSSProperties
-                }
+                className="transition-colors duration-700 ease-out"
+                style={{ color: accent.phraseColor }}
               >
-                {active.phrase}
+                {activeParts.prefix}
+              </span>
+              <span className="relative -mb-[0.10em] inline-grid overflow-hidden pb-[0.10em] align-top">
+                <span className="sr-only">{activeParts.shade}</span>
+                {tick > 0 && (
+                  <span
+                    key={`chars-out-${tick}`}
+                    aria-hidden="true"
+                    className="col-start-1 row-start-1 inline-flex whitespace-nowrap"
+                    style={{ color: prevAccent.phraseColor }}
+                  >
+                    {Array.from(prevParts.shade).map((ch, i) => (
+                      <span
+                        key={i}
+                        className="animate-hero-char-out inline-block"
+                        style={{ '--char-i': i } as CSSProperties}
+                      >
+                        {ch === ' ' ? '\u00A0' : ch}
+                      </span>
+                    ))}
+                  </span>
+                )}
+                <span
+                  key={`chars-in-${tick}`}
+                  aria-hidden="true"
+                  className="col-start-1 row-start-1 inline-flex whitespace-nowrap"
+                  style={
+                    {
+                      '--metal-base': accent.phraseColor,
+                      '--metal-hi': accent.shimmerHi,
+                      color: accent.phraseColor,
+                    } as CSSProperties
+                  }
+                >
+                  {Array.from(activeParts.shade).map((ch, i) => (
+                    <span
+                      key={i}
+                      className={`inline-block ${tick > 0 ? 'animate-hero-char-in' : ''}`}
+                      style={{ '--char-i': i } as CSSProperties}
+                    >
+                      {ch === ' ' ? '\u00A0' : ch}
+                    </span>
+                  ))}
+                </span>
               </span>
             </span>
             <br />
             In One Afternoon.
           </h1>
-          <p className="mx-auto mt-3.5 max-w-[34ch] text-[14.5px] leading-relaxed text-[#E4ECF3] text-balance lg:mx-0 lg:mt-4 lg:max-w-none lg:text-[15.5px]">
+          <p className="mx-auto mt-3 max-w-[34ch] text-[14px] leading-relaxed text-[#E4ECF3] text-balance lg:mx-0 lg:mt-4 lg:max-w-none lg:text-[15.5px]">
             Spray on site. No removal. Clear Lock protected.
           </p>
 
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 lg:mt-7 lg:justify-start">
+          <div className="mt-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 lg:mt-7 lg:justify-start">
             <Link
               href="/#finishes"
               className="inline-flex h-11 items-center bg-copper px-6 text-[12.5px] font-semibold tracking-[0.04em] text-white uppercase transition-colors hover:bg-white hover:text-navy-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
@@ -241,7 +273,7 @@ export function HeroSwatchSelector() {
             </Link>
           </div>
 
-          <p className="mt-5 text-[12px] tracking-[0.01em] text-[#C9D4DF] lg:mt-7 lg:border-t lg:border-white/20 lg:pt-3.5">
+          <p className="mt-4 text-[12px] tracking-[0.01em] text-[#C9D4DF] lg:mt-7 lg:border-t lg:border-white/20 lg:pt-3.5">
             <strong className="font-semibold text-copper-soft">60+ Shades</strong>
             <span className="mx-2 text-white/35">·</span>
             <span>15 Min Touch-Dry</span>
@@ -252,7 +284,6 @@ export function HeroSwatchSelector() {
 
         <HeroSwatchPill
           active={active}
-          prev={prev}
           tick={tick}
           cycleMs={cycleMs}
           isPaused={isPaused}

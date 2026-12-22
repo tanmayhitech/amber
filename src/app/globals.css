@@ -122,94 +122,42 @@ html {
   animation: heroSheenPassB 1250ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* --- Kinetic Masked Headline Roll + One-Shot Metallic Letter Sheen --- */
-@keyframes heroPhraseOut {
+/* --- Per-Letter Kinetic Headline Roll + Metallic Specular Wave --- */
+@keyframes heroCharOut {
   0% {
     opacity: 1;
     transform: translateY(0%);
   }
   100% {
     opacity: 0;
-    transform: translateY(-108%);
+    transform: translateY(-112%);
   }
 }
 
-@keyframes heroPhraseIn {
+@keyframes heroCharIn {
   0% {
     opacity: 0;
-    transform: translateY(108%);
+    transform: translateY(112%);
+    color: var(--metal-hi);
+  }
+  42% {
+    opacity: 1;
+    color: var(--metal-hi);
   }
   100% {
     opacity: 1;
     transform: translateY(0%);
+    color: var(--metal-base);
   }
 }
 
-@keyframes heroMetalShimmer {
-  0% {
-    background-position: 135% 0%;
-  }
-  100% {
-    background-position: -35% 0%;
-  }
+.animate-hero-char-out {
+  animation: heroCharOut 380ms cubic-bezier(0.4, 0, 0.2, 1) calc(var(--char-i, 0) * 18ms) forwards;
 }
 
-.animate-hero-phrase-out {
-  animation: heroPhraseOut 500ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
-}
-
-.animate-hero-phrase-in {
-  animation: heroPhraseIn 760ms cubic-bezier(0.16, 1, 0.3, 1) 80ms both;
-}
-
-.hero-metal-shimmer {
-  background-image: linear-gradient(
-    108deg,
-    var(--metal-base) 0%,
-    var(--metal-base) 38%,
-    var(--metal-hi) 50%,
-    var(--metal-base) 62%,
-    var(--metal-base) 100%
-  );
-  background-size: 240% 100%;
-  background-position: -35% 0%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.animate-hero-shimmer {
-  animation: heroMetalShimmer 1120ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both;
-}
-
-@keyframes heroPillLabelOut {
-  0% {
-    opacity: 1;
-    transform: translateY(0%);
-  }
-  100% {
-    opacity: 0;
-    transform: translateY(-95%);
-  }
-}
-
-@keyframes heroPillLabelIn {
-  0% {
-    opacity: 0;
-    transform: translateY(95%);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0%);
-  }
-}
-
-.animate-pill-out {
-  animation: heroPillLabelOut 300ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
-}
-
-.animate-pill-in {
-  animation: heroPillLabelIn 420ms cubic-bezier(0.16, 1, 0.3, 1) 40ms both;
+.animate-hero-char-in {
+  animation: heroCharIn 580ms cubic-bezier(0.16, 1, 0.3, 1) calc(90ms + var(--char-i, 0) * 28ms)
+    both;
 }
 
 /* Swiss-watch circular timer arc hugging active swatch bead */

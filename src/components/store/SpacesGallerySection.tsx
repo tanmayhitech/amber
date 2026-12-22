@@ -29,7 +29,7 @@ export function SpacesGallerySection() {
               className="pointer-events-none absolute inset-0"
               style={{
                 background:
-                  'linear-gradient(180deg, rgba(10,12,16,0.06) 24%, rgba(10,12,16,0.68) 62%, rgba(10,12,16,0.92) 100%)',
+                  'linear-gradient(180deg, rgba(10,12,16,0.08) 18%, rgba(10,12,16,0.74) 54%, rgba(10,12,16,0.94) 100%)',
               }}
             />
             <div

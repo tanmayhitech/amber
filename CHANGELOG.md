@@ -2,6 +2,23 @@
 
 All notable changes to the **Gatimaan Industries** e-commerce platform are documented here.
 
+## [0.3.2] — 2026-12-22 (Per-Letter Hero Animation, Minimal Swatch Pill & Mobile Home Polish)
+
+### Changed
+
+- Upgraded the Hero headline transition in `src/components/store/HeroSwatchSelector.tsx` and `src/app/globals.css` to **staggered per-letter kinetic animation** (`heroCharOut` / `heroCharIn`, keeping `"Into "` anchored while each finish character rises with a `28ms` stagger and specular-to-metal `color` ripple, preserving subpixel sharpness on Manrope Light + screen-reader-safe `sr-only` phrase text).
+- Removed redundant shade text and divider line from `src/components/store/HeroSwatchPill.tsx` so the S1 selector renders as a compact, frosted jewel-like bead bar (`~162px` mobile / `~164px` desktop) with the active circular progress arc and native hover `title` / `aria-label` tooltips.
+- Refined mobile (`390×844`) homepage layout:
+  - Zoomed and shifted mobile Hero photo framing (`max-lg:scale-[1.18] max-lg:origin-[98%_54%] object-[100%_48%]`, `h-[270px]`) so gleaming curved steel fills the phone stage instead of dark empty wall.
+  - Switched the mobile Trust Ribbon (`src/app/(store)/page.tsx`) to balanced 2-tier `2×2` cells so all 4 verified facts sit cleanly above the fold with zero orphan word wraps.
+  - Stacked companion category links cleanly on mobile (`flex-col sm:flex-row`) without a leading middot (`·`) wrap.
+  - Slightly lifted the bottom scrim start on the `"Hotels & Lobbies"` bento card (`src/components/store/SpacesGallerySection.tsx`) for sharper eyebrow contrast over sunlit balusters.
+
+### Verified
+
+- `npm run verify` exited `0` (`eslint --max-warnings=0`, `tsc --noEmit`, `5` test files / `26` unit tests, `next build`, `public/` `983.6 KB / 1024.0 KB`, CSS `10.5 KB gzip / 8.9 KB br`, Root JS `110.9 KB br / 130.1 KB gzip`, `scan-secrets` `PASS`).
+- Live browser audit (`http://localhost:3000/`, `0` console/hydration errors, `0` failed requests) verified the compact textless pill, staggered `"Rose Gold"` character roll, full `390×844` mobile above-the-fold Hero + Trust Ribbon (`final_step_170.png`), and clean full-page scroll with zero horizontal overflow.
+
 ## [0.3.1] — 2026-12-22 (Hero v2 Staircase, Liquid-Metal Sweep & Kinetic Headline Roll)
 
 ### Changed
