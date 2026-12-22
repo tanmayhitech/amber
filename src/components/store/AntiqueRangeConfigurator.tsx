@@ -74,68 +74,50 @@ export function AntiqueRangeConfigurator() {
   }
 
   return (
-    <section aria-label="Steel Coat Antique Series shade and sample view" className="mt-8">
-      {/* Upper 2-Column Stage: Left Color Circles + Right Sample Images */}
-      <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14">
-        {/* LEFT: Clean Color Circles Only */}
-        <div>
-          <div className="flex items-baseline justify-between border-b border-line pb-3">
-            <span className="text-xs font-semibold tracking-[0.08em] text-muted uppercase">
-              Choose Shade (10)
-            </span>
-            <span className="text-sm font-semibold text-ink tabular-nums">
-              {activeShade.code} · {activeShade.name}
-            </span>
-          </div>
-
-          <div
-            role="radiogroup"
-            aria-label="Antique finish color circles"
-            className="mt-6 grid grid-cols-3 gap-x-4 gap-y-6 sm:grid-cols-5"
-          >
-            {ANTIQUE_SHADES.map((shade) => {
-              const selected = shade.code === activeShade.code;
-              return (
-                <button
-                  key={shade.code}
-                  type="button"
-                  role="radio"
-                  aria-checked={selected}
-                  onClick={() => setSelectedCode(shade.code)}
-                  className="group flex cursor-pointer flex-col items-center text-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+    <section aria-label="Steel Coat Antique Series configurator" className="mt-5">
+      {/* First-Screen 2-Column Stage: Color Circles (Left) + Sample Images (Right) */}
+      <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-[0.95fr_1.05fr] lg:gap-12">
+        {/* LEFT: Pure Color Circles Only (zero nested card clutter) */}
+        <div
+          role="radiogroup"
+          aria-label="Antique finish color circles"
+          className="grid grid-cols-4 gap-x-2.5 gap-y-4 sm:grid-cols-5 sm:gap-x-3 sm:gap-y-5"
+        >
+          {ANTIQUE_SHADES.map((shade) => {
+            const selected = shade.code === activeShade.code;
+            return (
+              <button
+                key={shade.code}
+                type="button"
+                role="radio"
+                aria-checked={selected}
+                onClick={() => setSelectedCode(shade.code)}
+                className="group flex cursor-pointer flex-col items-center text-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
+              >
+                <span
+                  aria-hidden="true"
+                  className={`h-11 w-11 rounded-full transition-transform duration-200 group-hover:scale-105 sm:h-12 sm:w-12 ${
+                    selected
+                      ? 'scale-105 shadow-md ring-2 ring-ink ring-offset-3'
+                      : 'shadow-sm ring-1 ring-black/12'
+                  }`}
+                  style={{ background: buildBrushedOrbStyle(shade) }}
+                />
+                <span
+                  className={`mt-2 text-[11px] leading-tight ${
+                    selected ? 'font-bold text-ink' : 'font-medium text-muted'
+                  }`}
                 >
-                  <span
-                    aria-hidden="true"
-                    className={`h-14 w-14 rounded-full transition-transform duration-200 group-hover:scale-105 sm:h-15 sm:w-15 ${
-                      selected
-                        ? 'scale-105 shadow-md ring-2 ring-ink ring-offset-4'
-                        : 'shadow-sm ring-1 ring-black/12'
-                    }`}
-                    style={{ background: buildBrushedOrbStyle(shade) }}
-                  />
-                  <span
-                    className={`mt-2.5 text-[11px] font-semibold tracking-[0.04em] tabular-nums ${
-                      selected ? 'text-copper' : 'text-muted'
-                    }`}
-                  >
-                    {shade.code}
-                  </span>
-                  <span
-                    className={`mt-0.5 text-[12px] leading-tight ${
-                      selected ? 'font-bold text-ink' : 'font-medium text-ink/80'
-                    }`}
-                  >
-                    {shade.name}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
+                  {shade.name}
+                </span>
+              </button>
+            );
+          })}
         </div>
 
-        {/* RIGHT: Real Architectural Sample Images */}
+        {/* RIGHT: Clean Sample Photo + Compact 3-Thumbnail Strip */}
         <div>
-          <div className="relative aspect-[4/3] overflow-hidden rounded-[3px] bg-surface ring-1 ring-black/8">
+          <div className="relative h-[220px] overflow-hidden rounded-[3px] bg-surface ring-1 ring-black/8 sm:h-[260px]">
             <StoreImage
               src={activeSample.src}
               alt={activeSample.alt}
@@ -149,19 +131,9 @@ export function AntiqueRangeConfigurator() {
               className="pointer-events-none absolute inset-0 opacity-20 mix-blend-color transition-colors duration-300"
               style={{ backgroundColor: activeShade.midHex }}
             />
-            <div className="absolute bottom-3.5 left-3.5 inline-flex items-center gap-2.5 bg-white/95 px-3 py-1.5 shadow-sm backdrop-blur-sm">
-              <span
-                aria-hidden="true"
-                className="h-3.5 w-3.5 rounded-full ring-1 ring-black/15"
-                style={{ background: buildBrushedOrbStyle(activeShade) }}
-              />
-              <span className="text-xs font-semibold text-ink tabular-nums">
-                {activeShade.code} · {activeShade.name}
-              </span>
-            </div>
           </div>
 
-          <div className="mt-3 grid grid-cols-3 gap-3">
+          <div className="mt-2.5 grid grid-cols-3 gap-2.5">
             {SAMPLE_GALLERY.map((sample) => {
               const active = sample.id === activeSample.id;
               return (
@@ -169,7 +141,7 @@ export function AntiqueRangeConfigurator() {
                   key={sample.id}
                   type="button"
                   onClick={() => setSelectedSampleId(sample.id)}
-                  className={`group relative aspect-[16/10] cursor-pointer overflow-hidden rounded-[2px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
+                  className={`relative h-14 cursor-pointer overflow-hidden rounded-[2px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
                     active ? 'ring-2 ring-ink' : 'opacity-70 ring-1 ring-black/10 hover:opacity-100'
                   }`}
                 >
@@ -188,32 +160,42 @@ export function AntiqueRangeConfigurator() {
         </div>
       </div>
 
-      {/* Bottom Band: Description on Left + Sizes & Action Buttons on Right */}
-      <div className="mt-12 grid grid-cols-1 gap-8 border-t border-line pt-8 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14">
-        {/* Description */}
+      {/* Compact Lower Bar: Description (Left) + Size, Price & Buttons (Right) */}
+      <div className="mt-6 grid grid-cols-1 items-start gap-6 border-t border-line pt-5 lg:grid-cols-[0.95fr_1.05fr] lg:gap-12">
         <div>
-          <p className="text-[11px] font-semibold tracking-[0.1em] text-copper uppercase">
-            Steel Coat® Antique Series · {activeShade.code}
-          </p>
-          <h2 className="mt-1.5 font-display text-2xl font-bold tracking-tight text-ink">
-            {activeShade.name}
-          </h2>
-          <p className="mt-3 text-sm leading-relaxed text-muted">
-            {activeShade.toneNote}. Spray-applied architectural brushed finish formulated for high
-            adhesion and long-lasting durability directly on SS 202, 304, 316, brass, and door
-            hardware with pan-India GST dispatch from our Kanpur plant.
-          </p>
-          <p className="mt-3 text-xs font-medium text-ink">
-            Spray Application · Brushed Antique Look · 48-Hr Dispatch
+          <h1 className="font-display text-xl font-bold tracking-tight text-ink sm:text-2xl">
+            {activeShade.code} · {activeShade.name}
+          </h1>
+          <p className="mt-1.5 text-[13px] leading-relaxed text-muted">
+            {activeShade.toneNote}. Spray-applied brushed antique finish for SS 202, 304, 316 &amp;
+            architectural hardware. Pan-India GST dispatch from Kanpur in 48 hrs.
           </p>
         </div>
 
-        {/* Sizes, Price & All Buttons */}
-        <div>
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <span className="text-xs font-semibold tracking-[0.08em] text-muted uppercase">
-              Pack Size
-            </span>
+        <div className="space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div role="radiogroup" aria-label="Antique pack sizes" className="flex flex-wrap gap-2">
+              {ANTIQUE_PACK_OPTIONS.map((pack) => {
+                const on = pack.id === activePack.id;
+                return (
+                  <button
+                    key={pack.id}
+                    type="button"
+                    role="radio"
+                    aria-checked={on}
+                    onClick={() => setSelectedPackId(pack.id)}
+                    className={`h-9 cursor-pointer border px-3.5 text-[11px] font-semibold tracking-[0.04em] uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
+                      on
+                        ? 'border-ink bg-navy-deep text-white'
+                        : 'border-line bg-white text-ink hover:border-ink/50'
+                    }`}
+                  >
+                    {pack.label}
+                  </button>
+                );
+              })}
+            </div>
+
             <strong className="font-display text-2xl font-bold text-ink tabular-nums">
               {activePack.pricePaise !== null
                 ? formatPaise(activePack.pricePaise)
@@ -221,45 +203,19 @@ export function AntiqueRangeConfigurator() {
             </strong>
           </div>
 
-          <div
-            role="radiogroup"
-            aria-label="Antique pack sizes"
-            className="mt-3 grid grid-cols-3 gap-2.5"
-          >
-            {ANTIQUE_PACK_OPTIONS.map((pack) => {
-              const on = pack.id === activePack.id;
-              return (
-                <button
-                  key={pack.id}
-                  type="button"
-                  role="radio"
-                  aria-checked={on}
-                  onClick={() => setSelectedPackId(pack.id)}
-                  className={`flex min-h-[46px] cursor-pointer items-center justify-center border px-3 text-xs font-semibold tracking-[0.04em] uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
-                    on
-                      ? 'border-ink bg-navy-deep text-white'
-                      : 'border-line bg-white text-ink hover:border-ink/50'
-                  }`}
-                >
-                  {pack.label}
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+          <div className="flex flex-wrap items-center gap-2.5">
             {activePack.pricePaise !== null ? (
               <button
                 type="button"
                 onClick={handleAddToBag}
-                className="btn-lux flex h-12 cursor-pointer items-center justify-center bg-navy-deep px-5 text-xs font-bold tracking-[0.08em] text-white uppercase hover:bg-copper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+                className="btn-lux flex h-11 min-w-[160px] flex-1 cursor-pointer items-center justify-center bg-navy-deep px-5 text-xs font-bold tracking-[0.08em] text-white uppercase hover:bg-copper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
               >
                 {isJustAdded ? 'Added to Bag ✓' : 'Add to Bag'}
               </button>
             ) : (
               <Link
                 href="/contact#bulk"
-                className="btn-lux flex h-12 items-center justify-center bg-navy-deep px-5 text-xs font-bold tracking-[0.08em] text-white uppercase hover:bg-copper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+                className="btn-lux flex h-11 min-w-[160px] flex-1 items-center justify-center bg-navy-deep px-5 text-xs font-bold tracking-[0.08em] text-white uppercase hover:bg-copper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
               >
                 Request GST Quote →
               </Link>
@@ -269,33 +225,16 @@ export function AntiqueRangeConfigurator() {
               href={waHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-lux flex h-12 items-center justify-center border border-ink bg-white px-5 text-xs font-bold tracking-[0.06em] text-ink uppercase hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+              className="btn-lux flex h-11 min-w-[160px] flex-1 items-center justify-center border border-ink bg-white px-5 text-xs font-bold tracking-[0.06em] text-ink uppercase hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
             >
               Order on WhatsApp →
             </a>
-          </div>
 
-          <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
-            <div className="flex flex-wrap items-center gap-3">
-              <Link
-                href="/cart"
-                className="font-semibold text-ink underline-offset-4 hover:text-copper hover:underline"
-              >
-                View Shopping Bag →
-              </Link>
-              <span aria-hidden="true">·</span>
-              <a
-                href={`tel:${BRAND_CONFIG.phoneE164}`}
-                className="font-medium hover:text-ink tabular-nums"
-              >
-                Call {BRAND_CONFIG.phoneDisplay}
-              </a>
-            </div>
             <Link
-              href="/collections/clear-coat-and-kits"
-              className="font-medium text-copper underline-offset-4 hover:underline"
+              href="/cart"
+              className="inline-flex h-11 items-center px-2 text-xs font-semibold text-muted underline-offset-4 hover:text-ink hover:underline"
             >
-              + Pair with Clear Lock Topcoat
+              View Bag →
             </Link>
           </div>
         </div>

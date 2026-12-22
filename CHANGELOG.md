@@ -2,6 +2,12 @@
 
 All notable changes to the **Gatimaan Industries** e-commerce platform are documented here.
 
+## [0.5.8] — 2026-12-22 (Above-the-Fold Zero-Duplication Antique Series PDP)
+
+### Changed
+
+- Compacted `/collections/antique-finishes` (`src/components/store/AntiqueRangeConfigurator.tsx` & `src/app/(store)/collections/[slug]/page.tsx`) so the entire product configurator — color circles (`A01–A10` on left), sample photos + thumbnails (right), single shade title/description, pack size selector, live price, `Add to Bag`, `Order on WhatsApp`, and `View Bag` — fits cleanly on the first screen (`1366×768` / `1440×900`) with zero repeated shade titles or filler copy.
+
 ## [0.5.7] — 2026-12-22 (Decluttered Gallery Layout for Antique Finishes)
 
 ### Changed
