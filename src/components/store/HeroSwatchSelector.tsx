@@ -1,8 +1,8 @@
 'use client';
 
-import { useEffect, useState, type CSSProperties } from 'react';
+import { useEffect, useState } from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
+import { HeroCopyBlock } from '@/components/store/HeroCopyBlock';
 import { HeroSwatchPill } from '@/components/store/HeroSwatchPill';
 import { HERO_SWATCHES, type HeroShadeSwatch } from '@/features/catalog/showcase';
 
@@ -44,18 +44,12 @@ interface HeroSlideState {
   readonly isManual: boolean;
 }
 
-function splitPhrase(phrase: string): { prefix: string; shade: string } {
-  const idx = phrase.indexOf(' ');
-  if (idx === -1) return { prefix: '', shade: phrase };
-  return { prefix: phrase.slice(0, idx + 1), shade: phrase.slice(idx + 1) };
-}
-
 /**
  * Obsidian & Brushed Champagne Hero:
- * - Mobile (< lg): Locked Variant 1 Full-Bleed Poster (Left-Aligned Editorial)
- *   over wall-free gleaming metal with smoked translucent 4-bead swatch pill.
- * - Desktop (lg+): Full-bleed side-by-side steel-to-finish showcase with liquid
- *   metal coating sweep and per-letter kinetic headline wave.
+ * - Mobile (< lg): Layout 1 Full-Bleed Poster with top-right smoked 4-bead pill,
+ *   deeper Obsidian bottom scrim, monochrome white thumb CTA, and hairline metrics.
+ * - Desktop (lg+): Side-by-side steel-to-finish showcase with feathered liquid-metal
+ *   coating sweep and per-letter kinetic headline animation.
  */
 export function HeroSwatchSelector() {
   const [slide, setSlide] = useState<HeroSlideState>({
@@ -74,9 +68,6 @@ export function HeroSwatchSelector() {
   const cycleMs = isManual ? MANUAL_PAUSE_MS : AUTO_CYCLE_MS;
   const sweepParityClass = tick % 2 === 1 ? 'hero-coat-sweep-a' : 'hero-coat-sweep-b';
   const sheenParityClass = tick % 2 === 1 ? 'animate-hero-sheen-a' : 'animate-hero-sheen-b';
-
-  const activeParts = splitPhrase(active.phrase);
-  const prevParts = splitPhrase(prev.phrase);
 
   function selectShade(nextId: ShadeId) {
     setSlide((curr) =>
@@ -119,7 +110,6 @@ export function HeroSwatchSelector() {
       onBlurCapture={() => setIsPaused(false)}
       className="relative flex min-h-[580px] flex-col justify-end overflow-hidden bg-navy-deep text-white sm:min-h-[630px] lg:block lg:h-[620px] lg:min-h-0"
     >
-      {/* Full-bleed edge-to-edge photo stage; wall-free right crop on < lg */}
       <div className="absolute inset-0 overflow-hidden">
         {HERO_SWATCHES.map((swatch) => {
           const isActive = swatch.id === activeId;
@@ -153,7 +143,6 @@ export function HeroSwatchSelector() {
           );
         })}
 
-        {/* Whisper-soft studio sheen gliding over the metal zone in sync with the sweep */}
         {tick > 0 && (
           <div
             aria-hidden="true"
@@ -170,7 +159,6 @@ export function HeroSwatchSelector() {
           </div>
         )}
 
-        {/* Mobile Layout 1: deeper velvety Obsidian scrim leaves upper handrail open */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-[4] lg:hidden"
@@ -180,7 +168,6 @@ export function HeroSwatchSelector() {
           }}
         />
 
-        {/* Desktop directional Obsidian scrim strictly behind left typography */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-[4] hidden lg:block"
@@ -191,7 +178,6 @@ export function HeroSwatchSelector() {
         />
       </div>
 
-      {/* Mobile Layout 1: Smoked 4-bead pill tucked cleanly in top-right (zero rail overlap!) */}
       <div className="absolute top-4 right-4 z-[6] lg:hidden">
         <HeroSwatchPill
           active={active}
@@ -204,92 +190,15 @@ export function HeroSwatchSelector() {
         />
       </div>
 
-      {/* Editorial Left-Aligned Copy + Full-Width Mobile Thumb CTA */}
-      <div className="relative z-[5] mx-auto grid w-full max-w-[1260px] grid-cols-1 items-end px-5.5 pt-32 pb-6 sm:px-8 sm:pb-8 lg:h-full lg:grid-cols-[1.05fr_0.95fr] lg:pt-10 lg:pb-8">
-        <div className="max-w-[560px] text-left lg:self-center">
-          <h1
-            className="font-display text-[34px] leading-[1.06] font-bold tracking-[-0.03em] text-white sm:text-[46px] lg:text-[54px]"
-            style={{ textShadow: '0 2px 18px rgba(0,0,0,0.48)' }}
-          >
-            Turn Plain Steel
-            <br />
-            <span className="font-light whitespace-nowrap">
-              <span
-                className="transition-colors duration-700 ease-out"
-                style={{ color: accent.phraseColor }}
-              >
-                {activeParts.prefix}
-              </span>
-              <span className="relative -mb-[0.10em] inline-grid overflow-hidden pb-[0.10em] align-top">
-                <span className="sr-only">{activeParts.shade}</span>
-                {tick > 0 && (
-                  <span
-                    key={`chars-out-${tick}`}
-                    aria-hidden="true"
-                    className="col-start-1 row-start-1 inline-flex whitespace-nowrap"
-                    style={{ color: prevAccent.phraseColor }}
-                  >
-                    {Array.from(prevParts.shade).map((ch, i) => (
-                      <span
-                        key={i}
-                        className="animate-hero-char-out inline-block"
-                        style={{ '--char-i': i } as CSSProperties}
-                      >
-                        {ch === ' ' ? '\u00A0' : ch}
-                      </span>
-                    ))}
-                  </span>
-                )}
-                <span
-                  key={`chars-in-${tick}`}
-                  aria-hidden="true"
-                  className="col-start-1 row-start-1 inline-flex whitespace-nowrap"
-                  style={
-                    {
-                      '--metal-base': accent.phraseColor,
-                      '--metal-hi': accent.shimmerHi,
-                      color: accent.phraseColor,
-                    } as CSSProperties
-                  }
-                >
-                  {Array.from(activeParts.shade).map((ch, i) => (
-                    <span
-                      key={i}
-                      className={`inline-block ${tick > 0 ? 'animate-hero-char-in' : ''}`}
-                      style={{ '--char-i': i } as CSSProperties}
-                    >
-                      {ch === ' ' ? '\u00A0' : ch}
-                    </span>
-                  ))}
-                </span>
-              </span>
-            </span>
-            <br />
-            In One Afternoon.
-          </h1>
-          <p className="mt-3 text-[13px] tracking-[0.01em] text-[#DFDDD7] sm:mt-4 sm:text-[15.5px]">
-            <strong className="font-semibold text-copper-soft">60+ Shades</strong>
-            <span className="mx-2 text-white/35">·</span>
-            <span>15 Min Touch-Dry</span>
-            <span className="mx-2 text-white/35">·</span>
-            <span>3 Pack Sizes</span>
-          </p>
-
-          <div className="mt-5 flex flex-col items-stretch gap-1.5 lg:mt-7 lg:flex-row lg:items-center lg:gap-x-6 lg:gap-y-2">
-            <Link
-              href="/#finishes"
-              className="inline-flex h-[48px] w-full items-center justify-center bg-white px-6 text-[12px] font-bold tracking-[0.06em] whitespace-nowrap text-navy-deep uppercase transition-colors hover:bg-copper-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white lg:h-11 lg:w-auto lg:bg-copper lg:font-semibold lg:tracking-[0.05em] lg:text-white lg:hover:bg-white lg:hover:text-navy-deep"
-            >
-              Choose Your Finish →
-            </Link>
-            <Link
-              href="/#how-it-works"
-              className="inline-flex min-h-[40px] items-center justify-center text-[12.5px] font-medium whitespace-nowrap text-white/80 underline decoration-white/35 underline-offset-4 transition-colors hover:text-white hover:decoration-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white lg:min-h-[44px] lg:justify-start lg:text-[13.5px] lg:text-white/90 lg:decoration-white/45"
-            >
-              See 3-step guide
-            </Link>
-          </div>
-        </div>
+      <div className="relative z-[5] mx-auto grid w-full max-w-[1260px] grid-cols-1 items-end px-5.5 pt-32 pb-6 sm:px-8 sm:pb-8 lg:h-full lg:grid-cols-[1.08fr_0.92fr] lg:pt-10 lg:pb-10">
+        <HeroCopyBlock
+          activePhrase={active.phrase}
+          prevPhrase={prev.phrase}
+          activeColor={accent.phraseColor}
+          activeShimmerHi={accent.shimmerHi}
+          prevColor={prevAccent.phraseColor}
+          tick={tick}
+        />
 
         <HeroSwatchPill
           active={active}

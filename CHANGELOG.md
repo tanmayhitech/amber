@@ -2,6 +2,17 @@
 
 All notable changes to the **Gatimaan Industries** e-commerce platform are documented here.
 
+## [0.4.2] — 2026-12-22 (Hero Typography Harmony, Monochrome White CTA & 3-Column Metrics)
+
+### Changed
+
+- Extracted `src/components/store/HeroCopyBlock.tsx` so both hero files remain well under the `300`-line cap.
+- Unified the Hero copy block (`src/components/store/HeroCopyBlock.tsx`) across desktop and mobile:
+  - Removed the competing gold `60+ Shades` tint and olive-brass desktop CTA so the animated metal phrase (`Into Mirror Gold` / `Rose Gold` / `Mirror Copper` / `Matte Black`) owns the single color accent in the Hero.
+  - Promoted the primary CTA to crisp solid white (`#FFFFFF` / `#0E0E10` ink) with subtle hover arrow glide (`→`) on **both** desktop and mobile.
+  - Replaced the `text-decoration: underline` slicing the `"g"` descender in `"See 3-step guide"` with a clean `border-b border-white/35 pb-0.5` rule.
+  - Reordered hierarchy to **Headline → Action → Proof**: scaled desktop `<h1>` to `58px` (`leading-[1.03]`, `-0.035em`), moved specs below the CTA, and replaced the middot string with a crisp 3-column architectural hairline `<dl>` (`60+` / `PVD Shades`, `15 min` / `Touch-Dry`, `3` / `Pack Sizes`).
+
 ## [0.4.1] — 2026-12-22 (Mobile Layout 1 Poster + Full-Width CTA + Softer Header)
 
 ### Changed
