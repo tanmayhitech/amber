@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { StoreImage } from '@/components/media/StoreImage';
+import { AntiqueBelowFoldDetails } from '@/components/store/AntiqueBelowFoldDetails';
 import { AntiqueRangeConfigurator } from '@/components/store/AntiqueRangeConfigurator';
 import { FlagshipProductCardView } from '@/components/store/FlagshipProductsSection';
 import { fetchPublicProductsByCategory } from '@/features/catalog/queries';
@@ -131,7 +132,10 @@ export default async function CollectionPage({
           })}
         </div>
       ) : slug === 'antique-finishes' ? (
-        <AntiqueRangeConfigurator />
+        <>
+          <AntiqueRangeConfigurator />
+          <AntiqueBelowFoldDetails />
+        </>
       ) : fallbackCards.length > 0 ? (
         <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {fallbackCards.map((product) => (

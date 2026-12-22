@@ -2,6 +2,17 @@
 
 All notable changes to the **Gatimaan Industries** e-commerce platform are documented here.
 
+## [0.6.3] — 2026-12-22 (Priority CTA Color Contrast, Below-Fold Proof/Specs/Cross-Sell & Cart Promo Box)
+
+### Added
+
+- Created `src/components/store/AntiqueBelowFoldDetails.tsx` below the fold on `/collections/antique-finishes`: 4-column verifiable Kanpur manufacturer proof strip, 3-step application guide & metal compatibility specs, expandable native `<details>` FAQ, companion Clear Lock / Glossic™ quick-add cards, and cross-links to other finish families (keeping first screen minimal while rewarding scroll).
+- Created `src/components/store/CartCouponBox.tsx` wired to `/api/coupons/validate` inside `CartView.tsx` (`/cart`) so promo/trade codes apply cleanly in bag without cluttering the PDP.
+
+### Changed
+
+- Differentiated button priority in `AntiqueRangeConfigurator.tsx`: selected Size pill now uses a subtle `#F6F5F2` outlined state (`border-[1.5px] border-ink bg-surface`) while **`Add to Bag`** owns solid Brushed Copper (`bg-copper hover:bg-navy-deep`) and `Order on WhatsApp →` uses muted heritage green text (`text-[#1F5136]`).
+
 ## [0.6.2] — 2026-12-22 (Apple/Aesop-Minimal Antique Buy Box — Pure Swatch Orbs & Calm Copy)
 
 ### Changed

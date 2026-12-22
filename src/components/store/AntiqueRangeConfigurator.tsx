@@ -9,39 +9,11 @@ import { COMMERCE_CONFIG } from '@/config/commerce';
 import { useCartStore } from '@/features/cart/store';
 import {
   ANTIQUE_PACK_OPTIONS,
+  ANTIQUE_SAMPLE_GALLERY,
   ANTIQUE_SHADES,
+  buildAntiqueOrbBackground,
   makeAntiqueCartVariantId,
-  type AntiqueShade,
 } from '@/features/catalog/showcase';
-
-const SAMPLE_GALLERY = [
-  {
-    id: 'hardware',
-    label: 'Hardware & Pulls',
-    src: '/preview/poster-antique-hq.webp',
-    alt: 'Brushed antique architectural cabinet hardware finished with Steel Coat',
-  },
-  {
-    id: 'bars',
-    label: 'Handles & Bars',
-    src: '/preview/space-hardware-hq.webp',
-    alt: 'Architectural door handles and square bars coated in brushed metallic tones',
-  },
-  {
-    id: 'lobby',
-    label: 'Railings & Screens',
-    src: '/preview/space-lobby-hq.webp',
-    alt: 'Architectural lobby metal railings and lift trims finished cleanly on site',
-  },
-] as const;
-
-function buildBrushedOrbStyle(shade: AntiqueShade): string {
-  return [
-    'radial-gradient(circle at 30% 24%, rgba(255,255,255,0.44) 0%, rgba(255,255,255,0) 42%)',
-    'repeating-linear-gradient(90deg, rgba(255,255,255,0.05) 0px, rgba(255,255,255,0.05) 1px, rgba(0,0,0,0.04) 1px, rgba(0,0,0,0.04) 2px)',
-    `radial-gradient(circle at 34% 30%, ${shade.highlightHex} 0%, ${shade.midHex} 56%, ${shade.shadowHex} 100%)`,
-  ].join(', ');
-}
 
 export function AntiqueRangeConfigurator() {
   const { formatPaise } = useDisplayCurrency();
@@ -50,7 +22,7 @@ export function AntiqueRangeConfigurator() {
 
   const [selectedCode, setSelectedCode] = useState<string>(ANTIQUE_SHADES[0]!.code);
   const [hoveredCode, setHoveredCode] = useState<string | null>(null);
-  const [selectedSampleId, setSelectedSampleId] = useState<string>(SAMPLE_GALLERY[0]!.id);
+  const [selectedSampleId, setSelectedSampleId] = useState<string>(ANTIQUE_SAMPLE_GALLERY[0]!.id);
   const [selectedPackId, setSelectedPackId] = useState<(typeof ANTIQUE_PACK_OPTIONS)[number]['id']>(
     ANTIQUE_PACK_OPTIONS[0]!.id,
   );
@@ -61,7 +33,7 @@ export function AntiqueRangeConfigurator() {
   const previewShade =
     (hoveredCode ? ANTIQUE_SHADES.find((s) => s.code === hoveredCode) : null) ?? activeShade;
   const activeSample =
-    SAMPLE_GALLERY.find((img) => img.id === selectedSampleId) ?? SAMPLE_GALLERY[0]!;
+    ANTIQUE_SAMPLE_GALLERY.find((img) => img.id === selectedSampleId) ?? ANTIQUE_SAMPLE_GALLERY[0]!;
   const activePack =
     ANTIQUE_PACK_OPTIONS.find((p) => p.id === selectedPackId) ?? ANTIQUE_PACK_OPTIONS[0]!;
   const currentVariantKey = makeAntiqueCartVariantId(activeShade.code, activePack.id);
@@ -108,7 +80,7 @@ export function AntiqueRangeConfigurator() {
           </div>
 
           <div className="grid grid-cols-3 gap-3">
-            {SAMPLE_GALLERY.map((sample) => {
+            {ANTIQUE_SAMPLE_GALLERY.map((sample) => {
               const active = sample.id === activeSample.id;
               return (
                 <button
@@ -192,7 +164,7 @@ export function AntiqueRangeConfigurator() {
                           ? 'scale-105 shadow-[0_6px_14px_rgba(14,14,16,0.22),inset_0_1px_2px_rgba(255,255,255,0.5)] ring-2 ring-ink ring-offset-3 ring-offset-white'
                           : 'shadow-[0_3px_8px_rgba(14,14,16,0.12),inset_0_1px_2px_rgba(255,255,255,0.4)] ring-1 ring-black/15'
                       }`}
-                      style={{ background: buildBrushedOrbStyle(shade) }}
+                      style={{ background: buildAntiqueOrbBackground(shade) }}
                     />
                   </button>
                 );
@@ -200,7 +172,7 @@ export function AntiqueRangeConfigurator() {
             </div>
           </div>
 
-          {/* Clean Pack Size Pills */}
+          {/* Outlined Selected Size Pills + Distinct Copper Primary CTA */}
           <div className="mt-6">
             <span className="block text-xs font-semibold tracking-[0.06em] text-muted uppercase">
               Size
@@ -221,8 +193,8 @@ export function AntiqueRangeConfigurator() {
                     onClick={() => setSelectedPackId(pack.id)}
                     className={`h-10 cursor-pointer rounded-[2px] border px-3 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
                       on
-                        ? 'border-ink bg-navy-deep text-white'
-                        : 'border-[#DDD9D0] bg-white text-ink hover:border-ink hover:bg-surface'
+                        ? 'border-[1.5px] border-ink bg-surface text-ink'
+                        : 'border-[#DDD9D0] bg-white text-muted hover:border-ink/60 hover:text-ink'
                     }`}
                   >
                     {pack.label}
@@ -232,7 +204,6 @@ export function AntiqueRangeConfigurator() {
             </div>
           </div>
 
-          {/* Clean Primary CTA + Quiet Secondary Links */}
           <div className="mt-6">
             <div className="flex items-stretch gap-2.5">
               <div
@@ -264,7 +235,7 @@ export function AntiqueRangeConfigurator() {
                 <button
                   type="button"
                   onClick={handleAddToBag}
-                  className="btn-lux flex h-12 flex-1 cursor-pointer items-center justify-center rounded-[2px] bg-navy-deep px-6 text-xs font-bold tracking-[0.08em] text-white uppercase hover:bg-copper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+                  className="btn-lux flex h-12 flex-1 cursor-pointer items-center justify-center rounded-[2px] bg-copper px-6 text-xs font-bold tracking-[0.08em] text-white uppercase hover:bg-navy-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-copper"
                 >
                   {isJustAdded ? 'Added to Bag ✓' : 'Add to Bag'}
                 </button>
@@ -280,20 +251,20 @@ export function AntiqueRangeConfigurator() {
               )}
             </div>
 
-            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs">
               {lineTotalPaise !== null ? (
                 <a
                   href={waHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-medium underline-offset-4 hover:text-ink hover:underline"
+                  className="font-medium text-[#1F5136] underline-offset-4 hover:underline"
                 >
                   Order on WhatsApp →
                 </a>
               ) : (
                 <Link
                   href="/contact#bulk"
-                  className="font-medium underline-offset-4 hover:text-ink hover:underline"
+                  className="font-medium text-muted underline-offset-4 hover:text-ink hover:underline"
                 >
                   Request GST Quote →
                 </Link>

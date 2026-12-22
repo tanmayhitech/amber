@@ -1,8 +1,9 @@
 'use client';
 
-import { useSyncExternalStore } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import { StoreImage } from '@/components/media/StoreImage';
+import { CartCouponBox } from '@/components/store/CartCouponBox';
 import { useDisplayCurrency } from '@/components/store/DisplayCurrencyContext';
 import { BRAND_CONFIG } from '@/config/brand';
 import { useCartStore } from '@/features/cart/store';
@@ -21,6 +22,8 @@ export function CartView() {
   const removeLine = useCartStore((s) => s.removeLine);
   const clear = useCartStore((s) => s.clear);
   const { formatPaise } = useDisplayCurrency();
+  const [couponDiscountPaise, setCouponDiscountPaise] = useState(0);
+  const [couponCode, setCouponCode] = useState<string | null>(null);
 
   if (!mounted) {
     return (
@@ -67,14 +70,16 @@ export function CartView() {
     (sum, item) => sum + item.detail.pricePaise * item.line.quantity,
     0,
   );
+  const finalTotalPaise = Math.max(0, subtotalPaise - couponDiscountPaise);
   const waSummary = resolved
     .map(
       (i) =>
         `${i.detail.title} (${i.detail.sku}, ${i.detail.sizeLabel}) x ${i.line.quantity} — ${formatPaise(i.detail.pricePaise * i.line.quantity)}`,
     )
     .join('\n');
+  const waPromoLine = couponCode ? `\nPromo Code: ${couponCode}` : '';
   const waHref = `https://wa.me/${BRAND_CONFIG.whatsappDigits}?text=${encodeURIComponent(
-    `Hi ${BRAND_CONFIG.name}, I would like to confirm this order with a GST invoice:\n${waSummary}\nSubtotal: ${formatPaise(subtotalPaise)}`,
+    `Hi ${BRAND_CONFIG.name}, I would like to confirm this order with a GST invoice:\n${waSummary}${waPromoLine}\nSubtotal: ${formatPaise(finalTotalPaise)}`,
   )}`;
 
   return (
@@ -152,15 +157,30 @@ export function CartView() {
               {formatPaise(subtotalPaise)}
             </span>
           </div>
+          {couponDiscountPaise > 0 && couponCode && (
+            <div className="flex justify-between text-xs text-[#1F5136]">
+              <span>Promo ({couponCode})</span>
+              <span className="font-semibold tabular-nums">
+                −{formatPaise(couponDiscountPaise)}
+              </span>
+            </div>
+          )}
           <div className="flex justify-between">
             <span className="text-muted">Shipping</span>
             <span className="text-xs text-muted">Calculated at confirmation</span>
           </div>
         </div>
+        <CartCouponBox
+          subtotalPaise={subtotalPaise}
+          onDiscountApplied={(codeVal, disc) => {
+            setCouponCode(codeVal);
+            setCouponDiscountPaise(disc);
+          }}
+        />
         <div className="mt-4 flex items-baseline justify-between">
           <span className="text-sm font-semibold text-ink">Estimated Total</span>
           <strong className="font-display text-2xl font-bold text-navy tabular-nums">
-            {formatPaise(subtotalPaise)}
+            {formatPaise(finalTotalPaise)}
           </strong>
         </div>
         <p className="mt-1 text-[11px] text-muted">
