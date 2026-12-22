@@ -2,6 +2,13 @@
 
 All notable changes to the **Gatimaan Industries** e-commerce platform are documented here.
 
+## [0.5.4] — 2026-12-22 (Desktop Swatch Pill Placement & Development Status Section)
+
+### Changed
+
+- Moved the desktop Hero swatch selector pill from the isolated bottom-right image corner cleanly below the left editorial headline/CTA/metrics stack in `HeroSwatchSelector.tsx` and `HeroSwatchPill.tsx`, keeping the right-side staircase showcase completely unobstructed and aligned with the scroll fade-out.
+- Replaced sections 5–8 on `/` (`FlagshipProductsSection`, `SpacesGallerySection`, `BulkQuoteDesk`, `Bonded in Three Steps`) with a single clean `InDevelopmentSections` grid (`src/components/store/InDevelopmentSections.tsx`) clearly indicating each section is still in development and will be completed soon, preserving anchor IDs (`#products`, `#spaces`, `#bulk-trade`, `#how-it-works`).
+
 ## [0.5.3] — 2026-12-22 (Vercel `.next/static` Immutable CSS Budget Detection)
 
 ### Fixed

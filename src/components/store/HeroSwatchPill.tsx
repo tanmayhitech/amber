@@ -14,10 +14,10 @@ interface HeroSwatchPillProps {
 }
 
 /**
- * Minimal S1 floating swatch selector — pure metallic finish beads without
+ * Minimal floating swatch selector — pure metallic finish beads without
  * redundant shade text (the headline announces the active finish), accented by
- * a circular progress arc. Smoked dark-glass on mobile Variant 1; frosted white
- * on desktop bottom-right.
+ * a circular progress arc. Smoked dark-glass on mobile top-right; frosted white
+ * anchored inside the desktop editorial stack.
  */
 export function HeroSwatchPill({
   active,
@@ -42,7 +42,7 @@ export function HeroSwatchPill({
       className={
         isMobile
           ? 'inline-flex items-center gap-1 rounded-full bg-[#0E0E10]/58 px-1.5 py-1 shadow-[0_6px_20px_rgba(0,0,0,0.34)] ring-1 ring-white/22 backdrop-blur-md'
-          : 'hidden items-center gap-2 justify-self-end self-end rounded-full bg-white/95 px-2.5 py-2 shadow-[0_12px_30px_rgba(0,0,0,0.34)] ring-1 ring-black/8 backdrop-blur-md lg:inline-flex'
+          : 'inline-flex items-center gap-2 rounded-full bg-white/95 px-2.5 py-1.5 shadow-[0_10px_26px_rgba(0,0,0,0.42)] ring-1 ring-white/25 backdrop-blur-md'
       }
     >
       {HERO_SWATCHES.map((swatch) => {

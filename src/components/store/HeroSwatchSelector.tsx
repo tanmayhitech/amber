@@ -246,26 +246,30 @@ export function HeroSwatchSelector() {
 
       <div
         ref={copyFadeRef}
-        className="relative z-[5] mx-auto grid w-full max-w-[1260px] grid-cols-1 items-end px-5.5 pt-16 pb-5 sm:px-8 sm:pb-6 lg:h-full lg:grid-cols-[1.08fr_0.92fr] lg:pt-10 lg:pb-10"
+        className="relative z-[5] mx-auto flex w-full max-w-[1260px] flex-col justify-end px-5.5 pt-16 pb-5 sm:px-8 sm:pb-6 lg:h-full lg:justify-center lg:py-8"
       >
-        <HeroCopyBlock
-          activePhrase={active.phrase}
-          prevPhrase={prev.phrase}
-          activeColor={accent.phraseColor}
-          activeShimmerHi={accent.shimmerHi}
-          prevColor={prevAccent.phraseColor}
-          tick={tick}
-        />
+        <div className="max-w-[600px]">
+          <HeroCopyBlock
+            activePhrase={active.phrase}
+            prevPhrase={prev.phrase}
+            activeColor={accent.phraseColor}
+            activeShimmerHi={accent.shimmerHi}
+            prevColor={prevAccent.phraseColor}
+            tick={tick}
+          />
 
-        <HeroSwatchPill
-          active={active}
-          tick={tick}
-          cycleMs={cycleMs}
-          isPaused={isPaused}
-          ringColors={RING_COLORS}
-          variant="desktop"
-          onSelect={selectShade}
-        />
+          <div className="mt-5 hidden lg:block">
+            <HeroSwatchPill
+              active={active}
+              tick={tick}
+              cycleMs={cycleMs}
+              isPaused={isPaused}
+              ringColors={RING_COLORS}
+              variant="desktop"
+              onSelect={selectShade}
+            />
+          </div>
+        </div>
       </div>
     </section>
   );

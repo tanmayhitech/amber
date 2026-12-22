@@ -1,14 +1,11 @@
 import Link from 'next/link';
 import { StoreImage } from '@/components/media/StoreImage';
 import { Reveal } from '@/components/motion/Reveal';
-import { BulkQuoteDesk } from '@/components/store/BulkQuoteDesk';
 import { DisplayPrice, DisplayPriceRange } from '@/components/store/DisplayCurrencyContext';
-import { FlagshipProductsSection } from '@/components/store/FlagshipProductsSection';
 import { HeroSwatchSelector } from '@/components/store/HeroSwatchSelector';
-import { SpacesGallerySection } from '@/components/store/SpacesGallerySection';
+import { InDevelopmentSections } from '@/components/store/InDevelopmentSections';
 import { BRAND_CONFIG } from '@/config/brand';
 import {
-  APPLICATION_STEPS,
   COMPANION_CATEGORIES,
   FINISH_FAMILY_CARDS,
   WHY_CHOOSE_ITEMS,
@@ -220,38 +217,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <FlagshipProductsSection />
-        <SpacesGallerySection />
-        <BulkQuoteDesk />
-
-        {/* 8. Bonded in Three Steps */}
-        <section
-          id="how-it-works"
-          className="scroll-mt-[104px] border-b border-line bg-white py-12 lg:scroll-mt-[126px] lg:py-16"
-        >
-          <div className="mx-auto max-w-[1260px] px-4 sm:px-8">
-            <Reveal className="mb-6 text-center sm:mb-8">
-              <h2 className="font-display text-[28px] font-light tracking-[-0.025em] text-ink text-balance sm:text-[34px]">
-                Bonded in <strong className="font-bold">Three Steps</strong>
-              </h2>
-            </Reveal>
-            <div className="grid grid-cols-1 gap-6 sm:gap-7.5 md:grid-cols-3">
-              {APPLICATION_STEPS.map((step, idx) => (
-                <Reveal key={step.num} delayMs={idx * 45}>
-                  <div className="border-t-2 border-navy pt-3.5 transition-colors hover:border-brass sm:pt-4">
-                    <p className="mb-1 text-[11px] font-medium text-copper tabular-nums sm:mb-1.5">
-                      {step.num}
-                    </p>
-                    <h3 className="mb-1 font-display text-[16.5px] font-semibold text-ink sm:mb-1.5 sm:text-[17px]">
-                      {step.title}
-                    </h3>
-                    <p className="text-[13px] leading-relaxed text-muted">{step.body}</p>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </section>
+        <InDevelopmentSections />
       </div>
     </>
   );

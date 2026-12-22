@@ -92,7 +92,7 @@ export function HeroCopyBlock({
         In One Afternoon.
       </h1>
 
-      <div className="mt-5 flex flex-col items-start gap-2 sm:mt-7 lg:mt-8 lg:flex-row lg:items-center lg:gap-x-7">
+      <div className="mt-5 flex flex-col items-start gap-2 sm:mt-7 lg:flex-row lg:items-center lg:gap-x-7">
         <Link
           href="/#finishes"
           className="btn-lux btn-lux-light group inline-flex h-[44px] w-auto items-center justify-center gap-2 rounded-[2px] bg-white/96 px-6 text-[12px] font-bold tracking-[0.065em] whitespace-nowrap text-navy-deep uppercase shadow-[0_12px_30px_rgba(0,0,0,0.48)] hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white lg:h-[46px] lg:px-7 lg:tracking-[0.07em] lg:shadow-none"
@@ -115,7 +115,7 @@ export function HeroCopyBlock({
         </Link>
       </div>
 
-      <dl className="mt-4 grid max-w-[330px] grid-cols-3 gap-3.5 border-t border-white/16 pt-3 sm:mt-5 lg:mt-9 lg:max-w-[440px] lg:gap-6 lg:border-white/14 lg:pt-5">
+      <dl className="mt-4 grid max-w-[330px] grid-cols-3 gap-3.5 border-t border-white/16 pt-3 sm:mt-5 lg:mt-7 lg:max-w-[440px] lg:gap-6 lg:border-white/14 lg:pt-4">
         <div className="flex flex-col gap-0.5 lg:gap-1">
           <dt className="text-[10px] font-medium tracking-[0.02em] text-[#B8B6B0] lg:text-[11px]">
             PVD Shades
