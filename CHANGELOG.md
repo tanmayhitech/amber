@@ -2,6 +2,14 @@
 
 All notable changes to the **Gatimaan Industries** e-commerce platform are documented here.
 
+## [0.6.5] — 2026-12-23 (Conversion Order Optimization, Connected 3-Step Track & Solid Review Cards)
+
+### Changed
+
+- Upgraded the **Apply in Three Clean Steps** section in `AntiqueBelowFoldDetails.tsx` with a horizontal connecting hairline track and circular Obsidian-and-Champagne step icon badges (`Sparkles`, `Paintbrush`, `Shield`).
+- Extracted `src/components/store/AntiqueReviewsPreview.tsx` and moved **Customer Reviews** directly above Cross-Sell & FAQs (right after Verification + Application Steps) following high-converting PDP trust placement.
+- Upgraded review card UI from dashed placeholder wireframes to crisp solid gallery cards with avatar initials, project tags, `5★` brass ratings, and brushed shade swatches (keeping explicit `Preview Layout · Live at Launch` transparency).
+
 ## [0.6.4] — 2026-12-23 (Iconic Credibility Row, Proper Product Cards & Preview Review Layout)
 
 ### Changed

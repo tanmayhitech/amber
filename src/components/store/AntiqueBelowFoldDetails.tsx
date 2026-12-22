@@ -2,8 +2,9 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { Factory, Headset, ShieldCheck, Star, Truck } from 'lucide-react';
+import { Factory, Headset, Paintbrush, Shield, ShieldCheck, Sparkles, Truck } from 'lucide-react';
 import { StoreImage } from '@/components/media/StoreImage';
+import { AntiqueReviewsPreview } from '@/components/store/AntiqueReviewsPreview';
 import { useDisplayCurrency } from '@/components/store/DisplayCurrencyContext';
 import { BRAND_CONFIG } from '@/config/brand';
 import { useCartStore } from '@/features/cart/store';
@@ -15,6 +16,8 @@ import {
 } from '@/features/catalog/showcase';
 
 const COMPANION_IDS = ['gi11', 'pc02', 'gi10'] as const;
+
+const STEP_ICONS = [Sparkles, Paintbrush, Shield] as const;
 
 const BUYER_FAQS = [
   {
@@ -32,30 +35,6 @@ const BUYER_FAQS = [
   {
     q: 'How do I order 500 ml sample trials or 5 Ltr commercial drums?',
     a: `Select 500 ml or 5 Ltr above to message our Kanpur desk on WhatsApp, or call ${BRAND_CONFIG.phoneDisplay}.`,
-  },
-] as const;
-
-const SAMPLE_REVIEW_SLOTS = [
-  {
-    id: 'rev-1',
-    role: 'Sample Fabricator Slot',
-    city: 'Delhi NCR',
-    shade: 'A02 · Antique Bronze',
-    note: 'Sample preview layout — real contractor project feedback & site photos will display here once verified orders complete.',
-  },
-  {
-    id: 'rev-2',
-    role: 'Sample Interior Studio Slot',
-    city: 'Jaipur',
-    shade: 'A01 · Antique Gold',
-    note: 'Sample preview layout — verified hardware and architectural railing reviews sync directly from post-delivery feedback.',
-  },
-  {
-    id: 'rev-3',
-    role: 'Sample B2B Dealer Slot',
-    city: 'Mumbai',
-    shade: 'A07 · Dark Antique',
-    note: 'Sample preview layout — bulk 5 Ltr drum dispatch speed & GST billing ratings from buyers appear here at launch.',
   },
 ] as const;
 
@@ -77,7 +56,7 @@ export function AntiqueBelowFoldDetails() {
 
   return (
     <div className="mt-14 space-y-16 border-t border-line pt-12 pb-6">
-      {/* 1. Open Borderless Credibility Row with Semantic Trust Icons */}
+      {/* 1. Immediate Manufacturer Verification Strip */}
       <section aria-label="Manufacturer verification">
         <div className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-4 sm:gap-8">
           <div className="flex flex-col items-start">
@@ -122,31 +101,54 @@ export function AntiqueBelowFoldDetails() {
         </div>
       </section>
 
-      {/* 2. Spacious 3-Step Horizontal Application Guide */}
+      {/* 2. Connected 3-Step Visual Application Process */}
       <section aria-label="Application overview" className="border-t border-line pt-12">
-        <div className="max-w-xl">
-          <p className="text-[11px] font-semibold tracking-[0.12em] text-copper uppercase">
-            Simple On-Site Application
+        <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+          <div>
+            <p className="text-[11px] font-semibold tracking-[0.12em] text-copper uppercase">
+              On-Site Process
+            </p>
+            <h2 className="mt-1 font-display text-2xl font-bold tracking-tight text-ink">
+              Apply in Three Clean Steps
+            </h2>
+          </div>
+          <p className="text-xs text-muted">
+            Touch-dry in 15 minutes · SS 202, 304, 316 &amp; brass
           </p>
-          <h2 className="mt-1 font-display text-2xl font-bold tracking-tight text-ink">
-            Apply in Three Clean Steps
-          </h2>
         </div>
 
-        <div className="mt-7 grid grid-cols-1 gap-8 md:grid-cols-3">
-          {APPLICATION_STEPS.map((step) => (
-            <div key={step.num} className="border-t border-ink/20 pt-4">
-              <p className="text-[11px] font-semibold tracking-[0.08em] text-copper tabular-nums">
-                {step.num}
-              </p>
-              <h3 className="mt-1.5 font-display text-base font-bold text-ink">{step.title}</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-muted">{step.body}</p>
-            </div>
-          ))}
+        <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-10">
+          {APPLICATION_STEPS.map((step, idx) => {
+            const StepIcon = STEP_ICONS[idx] ?? Shield;
+            const hasNext = idx < APPLICATION_STEPS.length - 1;
+            return (
+              <div key={step.num} className="flex flex-col items-start">
+                <div className="flex w-full items-center gap-3">
+                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-navy-deep text-copper-soft shadow-sm">
+                    <StepIcon className="h-4.5 w-4.5" aria-hidden="true" />
+                  </span>
+                  <span className="shrink-0 text-xs font-bold tracking-[0.08em] text-copper uppercase tabular-nums">
+                    0{idx + 1}
+                  </span>
+                  {hasNext ? (
+                    <span
+                      aria-hidden="true"
+                      className="hidden h-px flex-1 bg-line md:block md:-mr-5"
+                    />
+                  ) : null}
+                </div>
+                <h3 className="mt-4 font-display text-base font-bold text-ink">{step.title}</h3>
+                <p className="mt-1.5 text-[13.5px] leading-relaxed text-muted">{step.body}</p>
+              </div>
+            );
+          })}
         </div>
       </section>
 
-      {/* 3. Proper Product Cards: Recommended System Companions */}
+      {/* 3. Customer Reviews Elevated High Above Cross-Sell & FAQs */}
+      <AntiqueReviewsPreview />
+
+      {/* 4. Companion System Cards */}
       <section aria-label="Recommended companion products" className="border-t border-line pt-12">
         <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
           <div>
@@ -208,7 +210,32 @@ export function AntiqueBelowFoldDetails() {
         </div>
       </section>
 
-      {/* 4. Proper Cards: Explore Other Coating Ranges */}
+      {/* 5. Uncrowded FAQ Section */}
+      <section aria-label="Buyer questions" className="border-t border-line pt-12">
+        <div className="mx-auto max-w-[820px]">
+          <h2 className="font-display text-2xl font-bold tracking-tight text-ink">
+            Frequently Asked Questions
+          </h2>
+          <div className="mt-6 divide-y divide-line border-y border-line">
+            {BUYER_FAQS.map((item) => (
+              <details key={item.q} className="group py-4">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-semibold text-ink">
+                  <span>{item.q}</span>
+                  <span
+                    aria-hidden="true"
+                    className="shrink-0 text-base text-muted transition-transform duration-200 group-open:rotate-45"
+                  >
+                    +
+                  </span>
+                </summary>
+                <p className="mt-2.5 pr-6 text-sm leading-relaxed text-muted">{item.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 6. Explore Other Finishes */}
       <section aria-label="Explore other finish ranges" className="border-t border-line pt-12">
         <div className="mb-6">
           <p className="text-[11px] font-semibold tracking-[0.12em] text-copper uppercase">
@@ -246,89 +273,6 @@ export function AntiqueBelowFoldDetails() {
                 </span>
               </div>
             </Link>
-          ))}
-        </div>
-      </section>
-
-      {/* 5. Uncrowded FAQ Section */}
-      <section aria-label="Buyer questions" className="border-t border-line pt-12">
-        <div className="mx-auto max-w-[820px]">
-          <h2 className="font-display text-2xl font-bold tracking-tight text-ink">
-            Frequently Asked Questions
-          </h2>
-          <div className="mt-6 divide-y divide-line border-y border-line">
-            {BUYER_FAQS.map((item) => (
-              <details key={item.q} className="group py-4">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-semibold text-ink">
-                  <span>{item.q}</span>
-                  <span
-                    aria-hidden="true"
-                    className="shrink-0 text-base text-muted transition-transform duration-200 group-open:rotate-45"
-                  >
-                    +
-                  </span>
-                </summary>
-                <p className="mt-2.5 pr-6 text-sm leading-relaxed text-muted">{item.a}</p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 6. Transparent Customer Reviews Layout Preview */}
-      <section aria-label="Customer reviews preview" className="border-t border-line pt-12">
-        <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <div className="flex items-center gap-2.5">
-              <h2 className="font-display text-2xl font-bold tracking-tight text-ink">
-                Customer Reviews
-              </h2>
-              <span className="bg-surface px-2.5 py-1 text-[10px] font-semibold tracking-[0.08em] text-muted uppercase">
-                Sample UI Preview · Activates at Launch
-              </span>
-            </div>
-            <p className="mt-1.5 text-xs text-muted">
-              Preview layout showing how verified buyer ratings &amp; finished site notes appear
-              once live orders ship.
-            </p>
-          </div>
-          <Link
-            href="/contact"
-            className="text-xs font-semibold text-ink underline-offset-4 hover:text-copper hover:underline"
-          >
-            Share Project Feedback →
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-          {SAMPLE_REVIEW_SLOTS.map((slot) => (
-            <div
-              key={slot.id}
-              className="flex flex-col justify-between border border-dashed border-line bg-surface/55 p-5"
-            >
-              <div>
-                <div className="flex items-center justify-between gap-2">
-                  <div
-                    className="flex items-center gap-0.5 text-brass"
-                    aria-label="Sample 5-star preview"
-                  >
-                    {Array.from({ length: 5 }).map((_, i) => (
-                      <Star key={i} className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
-                    ))}
-                  </div>
-                  <span className="text-[10px] font-semibold tracking-[0.06em] text-muted uppercase">
-                    Sample Slot
-                  </span>
-                </div>
-                <p className="mt-3 text-xs leading-relaxed text-muted">{slot.note}</p>
-              </div>
-              <div className="mt-4 border-t border-line pt-3 text-xs">
-                <p className="font-semibold text-ink">
-                  {slot.role} · {slot.city}
-                </p>
-                <p className="mt-0.5 text-[11px] text-copper">{slot.shade}</p>
-              </div>
-            </div>
           ))}
         </div>
       </section>
