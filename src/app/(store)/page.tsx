@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { StoreImage } from '@/components/media/StoreImage';
 import { Reveal } from '@/components/motion/Reveal';
+import { SiteIntroCurtain } from '@/components/motion/SiteIntroCurtain';
 import { DisplayPrice, DisplayPriceRange } from '@/components/store/DisplayCurrencyContext';
 import { HeroSwatchSelector } from '@/components/store/HeroSwatchSelector';
 import { InDevelopmentSections } from '@/components/store/InDevelopmentSections';
@@ -16,6 +17,7 @@ export const revalidate = 300;
 export default function HomePage() {
   return (
     <>
+      <SiteIntroCurtain />
       <HeroSwatchSelector />
 
       {/* Sliding content curtain lifts smoothly over the pinned Hero image */}

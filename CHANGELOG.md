@@ -2,6 +2,12 @@
 
 All notable changes to the **Gatimaan Industries** e-commerce platform are documented here.
 
+## [0.5.5] — 2026-12-22 (White GI Architectural Intro Curtain Animation)
+
+### Added
+
+- Added `src/components/motion/SiteIntroCurtain.tsx` and GPU-only keyframes in `src/app/globals.css`: a crisp pure-white `#FFFFFF` architectural intro curtain showcasing the `GI | GATIMAAN INDUSTRIES` monogram lockup, champagne-gold hairline draw, and upward curtain lift (~1.46s total) on initial landing/refresh of `/`, skipping cleanly during in-app route transitions and honoring `prefers-reduced-motion: reduce`.
+
 ## [0.5.4] — 2026-12-22 (Desktop Swatch Pill Placement & Development Status Section)
 
 ### Changed

@@ -236,6 +236,87 @@ html {
   animation: heroRingProgress var(--cycle-ms, 4500ms) linear forwards;
 }
 
+/* --- White Gallery GI Intro Curtain (GPU-only, lifts cleanly off Hero) --- */
+@keyframes introMarkIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes introDividerGrow {
+  0% {
+    opacity: 0;
+    transform: scaleY(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+@keyframes introWordmarkSlide {
+  0% {
+    opacity: 0;
+    transform: translate3d(-14px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes introRuleDraw {
+  0% {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes introCurtainLift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, -102%, 0);
+  }
+}
+
+.intro-mark {
+  animation: introMarkIn 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.intro-divider {
+  transform-origin: center;
+  animation: introDividerGrow 420ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
+}
+
+.intro-wordmark {
+  animation: introWordmarkSlide 500ms cubic-bezier(0.22, 1, 0.36, 1) 140ms both;
+}
+
+.intro-rule {
+  transform-origin: center;
+  animation: introRuleDraw 460ms cubic-bezier(0.22, 1, 0.36, 1) 240ms both;
+}
+
+.intro-sub {
+  animation: introMarkIn 420ms cubic-bezier(0.22, 1, 0.36, 1) 300ms both;
+}
+
+.intro-curtain {
+  animation: introCurtainLift 560ms cubic-bezier(0.76, 0, 0.24, 1) 900ms forwards;
+  will-change: transform;
+}
+
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
@@ -258,5 +339,9 @@ html {
   .reveal-base {
     opacity: 1 !important;
     transform: none !important;
+  }
+
+  .intro-curtain {
+    display: none !important;
   }
 }
