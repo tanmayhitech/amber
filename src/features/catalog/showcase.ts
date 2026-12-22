@@ -46,7 +46,7 @@ export const HERO_SWATCHES: readonly HeroShadeSwatch[] = [
     id: 'gold',
     label: 'Sunlight Gold',
     phrase: 'Into Mirror Gold',
-    imageSrc: '/preview/hero-gold-hq.webp',
+    imageSrc: '/preview/hero-gold-u.webp',
     imageAlt: 'Bare brushed stainless steel staircase transitioning into mirror PVD sunlight gold',
     dotGradient: 'linear-gradient(135deg,#EED06B 0%,#B4841A 75%,#7B590E 100%)',
   },

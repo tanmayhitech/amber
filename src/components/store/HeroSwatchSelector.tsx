@@ -73,7 +73,7 @@ export function HeroSwatchSelector() {
             <div
               key={isActive && tick > 0 ? `${swatch.id}-${tick}` : swatch.id}
               aria-hidden={!isActive}
-              className={`absolute inset-0 will-change-[opacity,transform] ${layerClass}`}
+              className={`absolute inset-0 ${layerClass}`}
             >
               <Image
                 src={swatch.imageSrc}
@@ -89,15 +89,6 @@ export function HeroSwatchSelector() {
             </div>
           );
         })}
-
-        {/* Soft ambient metallic glow shifting color smoothly on the staircase */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-[3] transition-[background] duration-700 ease-out"
-          style={{
-            background: `radial-gradient(62% 85% at 74% 48%, ${accent.auraColor} 0%, transparent 72%)`,
-          }}
-        />
 
         {/* Mobile bottom blend into #0B1520 navy copy zone (top photo stays vivid!) */}
         <div

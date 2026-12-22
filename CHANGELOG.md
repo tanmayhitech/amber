@@ -2,6 +2,14 @@
 
 All notable changes to the **Gatimaan Industries** e-commerce platform are documented here.
 
+## [0.2.9] — 2026-12-22 (Hero Clarity Fix — Removed Aura Haze, GPU Blur & `q=92` Master)
+
+### Fixed
+
+- Removed hazy `radial-gradient` aura overlay and permanent `will-change-[opacity,transform]` on resting hero layers in `src/components/store/HeroSwatchSelector.tsx` (eliminating contrast washout and GPU bitmap softness).
+- Replaced `hero-gold-hq.webp` with cache-busted `hero-gold-u.webp` encoded directly from original `hero-s2g-gold.jpg` at `q=92` (`102.4 KB`; `public/` total `997.9 KB / 1024.0 KB`).
+- Noted master ceiling: current generated hero JPEGs are natively `1344×756` (1.0 MP) — true 4K zoom sharpness requires real camera photos or 2K/4K upscaled masters uploaded to Supabase Storage.
+
 ## [0.2.8] — 2026-12-22 (Direct Crisp Local Preview Delivery — Zero Triple-Transcoding)
 
 ### Fixed
