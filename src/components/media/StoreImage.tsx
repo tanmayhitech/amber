@@ -44,6 +44,9 @@ export function StoreImage({
   if (!resolved) {
     return null;
   }
+  // Skip Next.js re-compression on already-optimized local /preview/* WebP/PNG assets
+  // to avoid triple lossy transcoding (especially on smooth dark metallic gradients).
+  const isLocalPreview = resolved.startsWith('/preview/');
 
   if (fill) {
     return (
@@ -51,6 +54,7 @@ export function StoreImage({
         src={resolved}
         alt={alt}
         fill
+        unoptimized={isLocalPreview}
         quality={quality}
         sizes={sizes}
         priority={priority}
@@ -67,6 +71,7 @@ export function StoreImage({
       alt={alt}
       width={width ?? 800}
       height={height ?? 800}
+      unoptimized={isLocalPreview}
       quality={quality}
       sizes={sizes}
       priority={priority}

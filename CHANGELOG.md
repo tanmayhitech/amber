@@ -2,6 +2,12 @@
 
 All notable changes to the **Gatimaan Industries** e-commerce platform are documented here.
 
+## [0.2.8] — 2026-12-22 (Direct Crisp Local Preview Delivery — Zero Triple-Transcoding)
+
+### Fixed
+
+- Added `unoptimized={resolved.startsWith('/preview/')}` in `src/components/media/StoreImage.tsx` and `unoptimized` on `HeroSwatchSelector` local preview images so Next.js `/_next/image` stops triple-transcoding pre-optimized `-hq.webp` assets into softer JPEG fallbacks. Production Supabase Storage URLs remain fully optimized through `next/image`.
+
 ## [0.2.7] — 2026-12-22 (Mobile Hero Photo Stage & Simplified Spec Line)
 
 ### Changed
