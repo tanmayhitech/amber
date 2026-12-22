@@ -2,6 +2,13 @@
 
 All notable changes to the **Gatimaan Industries** e-commerce platform are documented here.
 
+## [0.5.3] — 2026-12-22 (Vercel `.next/static` Immutable CSS Budget Detection)
+
+### Fixed
+
+- Updated `scripts/check-bundle-budget.mjs` to scan all subdirectories under `.next/static/` recursively (covering Next.js 16's `.next/static/immutable/` layout on Vercel as well as `static/chunks/` and `static/css/`).
+- Excluded `.vercel` build metadata directory in `scripts/scan-secrets.mjs` (matching `.gitignore`).
+
 ## [0.5.2] — 2026-12-22 (Pre-Launch Vercel Showcase Build Gate — Zero Fake Keys)
 
 ### Changed

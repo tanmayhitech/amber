@@ -60,16 +60,16 @@ if (!fs.existsSync(buildManifestPath)) {
   process.exit(1);
 }
 
-// Next.js 16 Turbopack emits CSS under .next/static/chunks/*.css; older layouts use .next/static/css/*.css
-const cssFiles = [
-  ...new Set([
-    ...walkFiles(path.join(nextDir, 'static', 'css')),
-    ...walkFiles(path.join(nextDir, 'static', 'chunks')),
-  ]),
-].filter((f) => f.endsWith('.css'));
+// Next.js 16 emits CSS under .next/static/chunks/*.css, .next/static/css/*.css,
+// or .next/static/immutable/**/*.css on Vercel immutable-asset builds.
+const staticDir = path.join(nextDir, 'static');
+const cssFiles = [...new Set(walkFiles(staticDir))].filter((f) => f.endsWith('.css'));
 
 if (cssFiles.length === 0) {
-  console.error('[bundle-budget] FAIL: No CSS bundle files found under .next/static/.');
+  const staticEntries = fs.existsSync(staticDir) ? fs.readdirSync(staticDir).join(', ') : 'missing';
+  console.error(
+    `[bundle-budget] FAIL: No CSS bundle files found under .next/static/ (entries: ${staticEntries}).`,
+  );
   failed = true;
 } else {
   const cssSizes = cssFiles.reduce(

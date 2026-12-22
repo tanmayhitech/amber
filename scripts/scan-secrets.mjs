@@ -5,7 +5,15 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const IGNORE_DIRS = new Set(['.git', 'node_modules', '.next', 'out', 'dist', 'coverage']);
+const IGNORE_DIRS = new Set([
+  '.git',
+  '.vercel',
+  'node_modules',
+  '.next',
+  'out',
+  'dist',
+  'coverage',
+]);
 const IGNORE_FILES = new Set(['.env.example', 'package-lock.json']);
 const TEXT_EXT = new Set([
   '.ts',
