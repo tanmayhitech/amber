@@ -2,6 +2,12 @@
 
 All notable changes to the **Gatimaan Industries** e-commerce platform are documented here.
 
+## [0.6.0] — 2026-12-22 (Standard High-Conversion E-Commerce PDP Layout for Antique Series)
+
+### Changed
+
+- Redesigned `AntiqueRangeConfigurator.tsx` to follow a clean flagship e-commerce split (**Product Image Gallery on Left | Pure-White Buy Box on Right**) fitting above the fold: removed the beige background box behind color swatches, unified title (`A01 · Antique Gold`), live total price (`pricePaise * qty`), stock/dispatch status, 10 brushed circular finish swatches, pack size pills (`1 Ltr Kit`, `500 ml Trial`, `5 Ltr Bulk`), interactive quantity stepper (`− 1 +`), `Add to Bag` / `Request GST Quote →`, `Order on WhatsApp →`, and `View Bag (N) →` cleanly into one cohesive buyer flow.
+
 ## [0.5.9] — 2026-12-22 (Studio Craft Polish & Live Shade Photo Tinting on Antique PDP)
 
 ### Changed
