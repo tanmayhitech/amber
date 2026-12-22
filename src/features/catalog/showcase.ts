@@ -246,8 +246,7 @@ export const FLAGSHIP_PRODUCTS: readonly FlagshipProductCard[] = [
 export interface AntiqueShade {
   readonly code: string;
   readonly name: string;
-  readonly bestFor: string;
-  readonly popular?: boolean;
+  readonly summary: string;
   readonly highlightHex: string;
   readonly midHex: string;
   readonly shadowHex: string;
@@ -265,8 +264,7 @@ export const ANTIQUE_SHADES: readonly AntiqueShade[] = [
   {
     code: 'A01',
     name: 'Antique Gold',
-    bestFor: 'Main gates, hotel lobbies & warm gold railings',
-    popular: true,
+    summary: 'Warm brushed 24K antique gold coating for gates, lobbies, and steel railings.',
     highlightHex: '#F5DC86',
     midHex: '#BD8A2A',
     shadowHex: '#593B09',
@@ -275,8 +273,7 @@ export const ANTIQUE_SHADES: readonly AntiqueShade[] = [
   {
     code: 'A02',
     name: 'Antique Bronze',
-    bestFor: 'Door handles, lift jambs & fluted bronze panels',
-    popular: true,
+    summary: 'Rich burnished bronze tone crafted for door handles, lift jambs, and panels.',
     highlightHex: '#E5A672',
     midHex: '#9C5C34',
     shadowHex: '#47220D',
@@ -285,7 +282,7 @@ export const ANTIQUE_SHADES: readonly AntiqueShade[] = [
   {
     code: 'A03',
     name: 'Antique Copper',
-    bestFor: 'Designer hardware, bar fronts & warm accent screens',
+    summary: 'Aged architectural copper spray finish with warm satin metallic depth.',
     highlightHex: '#EE9966',
     midHex: '#B25225',
     shadowHex: '#541E08',
@@ -294,7 +291,7 @@ export const ANTIQUE_SHADES: readonly AntiqueShade[] = [
   {
     code: 'A04',
     name: 'Antique Brass',
-    bestFor: 'Cabinet pulls, wardrobe trims & soft champagne joinery',
+    summary: 'Muted champagne-olive brushed brass tailored for cabinetry and trim profiles.',
     highlightHex: '#E8DE92',
     midHex: '#AAA04A',
     shadowHex: '#4C461A',
@@ -303,7 +300,7 @@ export const ANTIQUE_SHADES: readonly AntiqueShade[] = [
   {
     code: 'A05',
     name: 'Antique Silver',
-    bestFor: 'Modern minimal doors, brushed louvers & cool SS frames',
+    summary: 'Cool brushed pewter silver finish for minimal doors, louvers, and SS rails.',
     highlightHex: '#F3F5F8',
     midHex: '#9CA2AA',
     shadowHex: '#454951',
@@ -312,7 +309,7 @@ export const ANTIQUE_SHADES: readonly AntiqueShade[] = [
   {
     code: 'A06',
     name: 'Antique Brown',
-    bestFor: 'Exterior facades, balcony rails & espresso metal frames',
+    summary: 'Deep espresso bronze spray finish built for exterior facades and balconies.',
     highlightHex: '#C28E70',
     midHex: '#704530',
     shadowHex: '#2E190F',
@@ -321,8 +318,7 @@ export const ANTIQUE_SHADES: readonly AntiqueShade[] = [
   {
     code: 'A07',
     name: 'Dark Antique',
-    bestFor: 'Monochrome charcoal hardware & dark bronze profiles',
-    popular: true,
+    summary: 'Smoky oiled charcoal-bronze coating for clean monochrome hardware.',
     highlightHex: '#B3A79D',
     midHex: '#5F554D',
     shadowHex: '#221D1A',
@@ -331,7 +327,7 @@ export const ANTIQUE_SHADES: readonly AntiqueShade[] = [
   {
     code: 'A08',
     name: 'Vintage Brass',
-    bestFor: 'Villa gates, carved grilles & classic golden hardware',
+    summary: 'Honeyed heritage brass finish suited to villa gates and carved grilles.',
     highlightHex: '#F0CC70',
     midHex: '#AE852A',
     shadowHex: '#523B09',
@@ -340,7 +336,7 @@ export const ANTIQUE_SHADES: readonly AntiqueShade[] = [
   {
     code: 'A09',
     name: 'Rustic Bronze',
-    bestFor: 'Heritage doors, architectural columns & aged metalwork',
+    summary: 'Weathered amber bronze coating for heritage doors and architectural columns.',
     highlightHex: '#D1975C',
     midHex: '#885425',
     shadowHex: '#3B2009',
@@ -349,7 +345,7 @@ export const ANTIQUE_SHADES: readonly AntiqueShade[] = [
   {
     code: 'A10',
     name: 'Old Brass',
-    bestFor: 'Patina olive fittings, sideboards & European handles',
+    summary: 'Classic aged olive-brass patina formulated for European hardware and fittings.',
     highlightHex: '#C4BB73',
     midHex: '#7C753A',
     shadowHex: '#363315',
@@ -366,15 +362,15 @@ export const ANTIQUE_PACK_OPTIONS: readonly AntiquePackOption[] = [
   },
   {
     id: '500ml',
-    label: '500 ml Trial',
+    label: '500 ml',
     pricePaise: null,
-    note: 'Trial batch · Trade desk rate',
+    note: 'Trial pack · Trade desk rate',
   },
   {
     id: '5ltr',
-    label: '5 Ltr Bulk',
+    label: '5 Ltr',
     pricePaise: null,
-    note: 'Commercial batch · B2B GST rate',
+    note: 'Commercial batch · B2B rate',
   },
 ] as const;
 

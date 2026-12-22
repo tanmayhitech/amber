@@ -2,6 +2,12 @@
 
 All notable changes to the **Gatimaan Industries** e-commerce platform are documented here.
 
+## [0.6.2] — 2026-12-22 (Apple/Aesop-Minimal Antique Buy Box — Pure Swatch Orbs & Calm Copy)
+
+### Changed
+
+- Removed visual clutter from `AntiqueRangeConfigurator.tsx` (`src/features/catalog/showcase.ts`): deleted `GST incl. · 48-hr Kanpur dispatch` helper line, deleted `Tap any shade to preview · ★ = Popular`, removed `★` stickers stamped on swatches, replaced 20 repetitive words beneath circles with 10 pure brushed metallic orbs + dynamic `Color — [Name] ([Code])` hover/active readout, removed sample caption pill overlay, tightened size pills to `1 Ltr Kit` / `500 ml` / `5 Ltr`, and simplified `Add to Bag` button text.
+
 ## [0.6.1] — 2026-12-22 (Customer-First Hierarchy, Popular Choice Cues & Single-Primary CTA)
 
 ### Changed

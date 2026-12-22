@@ -24,7 +24,7 @@ describe('Antique Series showcase & cart resolution', () => {
 
   it('resolves every A01–A10 1 Ltr Kit variant ID cleanly for cart rendering', () => {
     for (const shade of ANTIQUE_SHADES) {
-      expect(shade.bestFor.length).toBeGreaterThan(8);
+      expect(shade.summary.length).toBeGreaterThan(8);
       const variantId = makeAntiqueCartVariantId(shade.code, '1ltr-kit');
       const resolved = resolveCartLineDisplay(variantId);
       expect(resolved).not.toBeNull();
