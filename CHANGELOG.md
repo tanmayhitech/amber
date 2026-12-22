@@ -2,6 +2,13 @@
 
 All notable changes to the **Gatimaan Industries** e-commerce platform are documented here.
 
+## [0.5.9] — 2026-12-22 (Studio Craft Polish & Live Shade Photo Tinting on Antique PDP)
+
+### Changed
+
+- Elevated `AntiqueRangeConfigurator.tsx` UI craft & ergonomics: framed the 10 shade circles inside a balanced warm `#F6F5F2` studio pad (`bg-surface`) matching the right gallery height, upgraded brushed metallic orbs with multi-layer directional grain & specular shadows, switched thumbnail #3 to `/preview/space-lobby-hq.webp`, added live per-shade CSS finish modulation (`sampleFilter` on `ANTIQUE_SHADES`) so clicking shades like `Antique Silver` or `Antique Copper` visibly updates the sample metal hardware photo, and added dynamic `View Bag (N) →` + price note alignment.
+- Extended `StoreImage.tsx` cleanly to merge optional `style` props alongside `objectPosition`.
+
 ## [0.5.8] — 2026-12-22 (Above-the-Fold Zero-Duplication Antique Series PDP)
 
 ### Changed

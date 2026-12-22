@@ -250,6 +250,7 @@ export interface AntiqueShade {
   readonly highlightHex: string;
   readonly midHex: string;
   readonly shadowHex: string;
+  readonly sampleFilter: string;
 }
 
 export interface AntiquePackOption {
@@ -267,6 +268,7 @@ export const ANTIQUE_SHADES: readonly AntiqueShade[] = [
     highlightHex: '#F5DC86',
     midHex: '#BD8A2A',
     shadowHex: '#593B09',
+    sampleFilter: 'saturate(1.14) brightness(1.03) contrast(1.02)',
   },
   {
     code: 'A02',
@@ -275,6 +277,7 @@ export const ANTIQUE_SHADES: readonly AntiqueShade[] = [
     highlightHex: '#E5A672',
     midHex: '#9C5C34',
     shadowHex: '#47220D',
+    sampleFilter: 'hue-rotate(-10deg) saturate(1.08) brightness(0.94) contrast(1.05)',
   },
   {
     code: 'A03',
@@ -283,6 +286,7 @@ export const ANTIQUE_SHADES: readonly AntiqueShade[] = [
     highlightHex: '#EE9966',
     midHex: '#B25225',
     shadowHex: '#541E08',
+    sampleFilter: 'hue-rotate(-18deg) saturate(1.24) brightness(0.96) contrast(1.06)',
   },
   {
     code: 'A04',
@@ -291,6 +295,7 @@ export const ANTIQUE_SHADES: readonly AntiqueShade[] = [
     highlightHex: '#E8DE92',
     midHex: '#AAA04A',
     shadowHex: '#4C461A',
+    sampleFilter: 'hue-rotate(11deg) saturate(0.88) brightness(1.04) contrast(0.98)',
   },
   {
     code: 'A05',
@@ -299,6 +304,7 @@ export const ANTIQUE_SHADES: readonly AntiqueShade[] = [
     highlightHex: '#F3F5F8',
     midHex: '#9CA2AA',
     shadowHex: '#454951',
+    sampleFilter: 'grayscale(0.94) brightness(1.10) contrast(1.06)',
   },
   {
     code: 'A06',
@@ -307,6 +313,7 @@ export const ANTIQUE_SHADES: readonly AntiqueShade[] = [
     highlightHex: '#C28E70',
     midHex: '#704530',
     shadowHex: '#2E190F',
+    sampleFilter: 'hue-rotate(-14deg) saturate(0.76) brightness(0.78) contrast(1.10)',
   },
   {
     code: 'A07',
@@ -315,6 +322,7 @@ export const ANTIQUE_SHADES: readonly AntiqueShade[] = [
     highlightHex: '#B3A79D',
     midHex: '#5F554D',
     shadowHex: '#221D1A',
+    sampleFilter: 'grayscale(0.76) brightness(0.76) contrast(1.14)',
   },
   {
     code: 'A08',
@@ -323,6 +331,7 @@ export const ANTIQUE_SHADES: readonly AntiqueShade[] = [
     highlightHex: '#F0CC70',
     midHex: '#AE852A',
     shadowHex: '#523B09',
+    sampleFilter: 'hue-rotate(3deg) saturate(1.18) brightness(0.99) contrast(1.04)',
   },
   {
     code: 'A09',
@@ -331,6 +340,7 @@ export const ANTIQUE_SHADES: readonly AntiqueShade[] = [
     highlightHex: '#D1975C',
     midHex: '#885425',
     shadowHex: '#3B2009',
+    sampleFilter: 'hue-rotate(-11deg) saturate(0.96) brightness(0.86) contrast(1.08)',
   },
   {
     code: 'A10',
@@ -339,6 +349,7 @@ export const ANTIQUE_SHADES: readonly AntiqueShade[] = [
     highlightHex: '#C4BB73',
     midHex: '#7C753A',
     shadowHex: '#363315',
+    sampleFilter: 'hue-rotate(19deg) saturate(0.74) brightness(0.91) contrast(1.05)',
   },
 ] as const;
 

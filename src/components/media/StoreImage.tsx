@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import Image from 'next/image';
 
 /**
@@ -17,6 +18,7 @@ export interface StoreImageProps {
   readonly quality?: 75 | 90 | 95;
   readonly className?: string;
   readonly objectPosition?: string;
+  readonly style?: CSSProperties;
 }
 
 export function resolveStorageUrl(storagePath: string): string | null {
@@ -39,6 +41,7 @@ export function StoreImage({
   quality = 90,
   className = '',
   objectPosition = '50% 50%',
+  style,
 }: StoreImageProps) {
   const resolved = resolveStorageUrl(src);
   if (!resolved) {
@@ -60,7 +63,7 @@ export function StoreImage({
         priority={priority}
         fetchPriority={priority ? 'high' : 'auto'}
         className={className}
-        style={{ objectPosition }}
+        style={{ objectPosition, ...style }}
       />
     );
   }
@@ -77,7 +80,7 @@ export function StoreImage({
       priority={priority}
       fetchPriority={priority ? 'high' : 'auto'}
       className={className}
-      style={{ objectPosition }}
+      style={{ objectPosition, ...style }}
     />
   );
 }
