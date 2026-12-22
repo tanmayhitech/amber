@@ -89,10 +89,10 @@ export default function HomePage() {
                   <h3 className="font-display text-[17px] leading-[1.15] font-bold tracking-[-0.02em] sm:text-[23px] lg:text-[25px]">
                     {card.title}
                   </h3>
-                  <p className="mt-1 mb-2.5 text-[11px] leading-snug text-white/95 tabular-nums sm:mt-1.5 sm:mb-4 sm:text-[13.5px]">
+                  <p className="mt-1 mb-2.5 text-[11px] leading-snug text-white/95 tabular-nums sm:mt-1.5 sm:mb-4 sm:text-[13px] xl:text-[13.5px]">
                     <span>{card.shadeSummary}</span>
-                    <span className="hidden sm:inline"> · </span>
-                    <span className="block whitespace-nowrap sm:inline">
+                    <span className="hidden xl:inline"> · </span>
+                    <span className="block whitespace-nowrap xl:inline">
                       <DisplayPrice paise={card.startingPricePaise} prefix="From " />
                     </span>
                   </p>

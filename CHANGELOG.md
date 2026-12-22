@@ -2,6 +2,20 @@
 
 All notable changes to the **Gatimaan Industries** e-commerce platform are documented here.
 
+## [0.3.0] — 2026-12-22 (Upper-Framed PVD Glossy Card, Auto-Cycling Hero & Clearer Spec Line)
+
+### Changed
+
+- Replaced `public/preview/poster-glossy-hq.webp` (`48.0 KB`) with upper-framed `public/preview/poster-glossy-v3.webp` (`760×1013`, `33.5 KB`) featuring a mirror-polished 24K gold lever handle in the top ~45% above unobstructed dark fluted bronze paneling so card text and buttons never cover the hardware on mobile or desktop (`public/` total `983.4 KB / 1024.0 KB`).
+- Updated the Hero spec line in `src/components/store/HeroSwatchSelector.tsx` to **`60+ Shades · 15 Min Touch-Dry · 3 Pack Sizes`** (single clean line on both `390×844` mobile and `1440×900` desktop).
+- Added pure-React automatic cycling across `Sunlight Gold → Rose Gold → PVD Copper → Matte Black` (`4.5s` per shade via `780ms` optical cross-dissolve, `9s` pause after manual swatch click, pauses on hover/focus, and honors `prefers-reduced-motion: reduce`), removing unused `auraColor` metadata and switching `useRef`/`Date.now()` to a clean `setTimeout` state machine.
+- Aligned finish card subtitle wrapping (`hidden xl:inline` / `block xl:inline`) in `src/app/(store)/page.tsx` so all 4 card titles stay on one baseline across tablet, laptop, and desktop widths.
+
+### Verified
+
+- `lint` (`--max-warnings=0`), `typecheck`, `test:unit` (`5` files / `26` tests), `build`, `bundle-budget` (`public/` `983.4 KB / 1024.0 KB`, CSS `9.8 KB gzip`, Root JS `110.9 KB br / 130.1 KB gzip`), and `scan-secrets` (`132` files) exited `0`.
+- Live browser check (`http://localhost:3000/`, `0` console/hydration errors, `0` failed requests) confirmed auto-cycling (`Sunlight Gold` → `Rose Gold`), manual `PVD Copper` pause (`5.5s`), single-line mobile spec copy, and clean `PVD Glossy` hardware clearance on mobile `390×844` (`final_step_110.png`).
+
 ## [0.2.9] — 2026-12-22 (Hero Clarity Fix — Removed Aura Haze, GPU Blur & `q=92` Master)
 
 ### Fixed

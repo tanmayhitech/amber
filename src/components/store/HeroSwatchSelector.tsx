@@ -1,37 +1,45 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { HERO_SWATCHES } from '@/features/catalog/showcase';
 
+const AUTO_CYCLE_MS = 4500;
+const MANUAL_PAUSE_MS = 9000;
+
 const SHADE_ACCENTS: Readonly<
   Record<
     'gold' | 'rose' | 'copper' | 'black',
-    { readonly phraseColor: string; readonly ringColor: string; readonly auraColor: string }
+    { readonly phraseColor: string; readonly ringColor: string }
   >
 > = {
   gold: {
     phraseColor: '#F3DFAA',
     ringColor: '#C59B38',
-    auraColor: 'rgba(218, 178, 86, 0.14)',
   },
   rose: {
     phraseColor: '#F0CBC2',
     ringColor: '#B97268',
-    auraColor: 'rgba(214, 146, 136, 0.14)',
   },
   copper: {
     phraseColor: '#EFC09B',
     ringColor: '#B55127',
-    auraColor: 'rgba(196, 108, 62, 0.16)',
   },
   black: {
     phraseColor: '#DCE3EC',
     ringColor: '#2B323C',
-    auraColor: 'rgba(155, 175, 198, 0.10)',
   },
 };
+
+type ShadeId = 'gold' | 'rose' | 'copper' | 'black';
+
+interface HeroSlideState {
+  readonly activeId: ShadeId;
+  readonly prevId: ShadeId;
+  readonly tick: number;
+  readonly isManual: boolean;
+}
 
 /**
  * Locked Hero C1 — Luxury optical cross-dissolve across identical staircase geometry.
@@ -40,22 +48,60 @@ const SHADE_ACCENTS: Readonly<
  * - Desktop (lg+): Full-bleed side-by-side editorial composition.
  */
 export function HeroSwatchSelector() {
-  const [activeId, setActiveId] = useState<'gold' | 'rose' | 'copper' | 'black'>('gold');
-  const [prevId, setPrevId] = useState<'gold' | 'rose' | 'copper' | 'black'>('gold');
-  const [tick, setTick] = useState(0);
+  const [slide, setSlide] = useState<HeroSlideState>({
+    activeId: 'gold',
+    prevId: 'gold',
+    tick: 0,
+    isManual: false,
+  });
+  const [isPaused, setIsPaused] = useState(false);
 
+  const { activeId, prevId, tick, isManual } = slide;
   const active = HERO_SWATCHES.find((s) => s.id === activeId) ?? HERO_SWATCHES[0]!;
   const accent = SHADE_ACCENTS[active.id];
 
-  function selectShade(nextId: 'gold' | 'rose' | 'copper' | 'black') {
-    if (nextId === activeId) return;
-    setPrevId(activeId);
-    setActiveId(nextId);
-    setTick((t) => t + 1);
+  function selectShade(nextId: ShadeId) {
+    setSlide((curr) =>
+      curr.activeId === nextId
+        ? curr
+        : { activeId: nextId, prevId: curr.activeId, tick: curr.tick + 1, isManual: true },
+    );
   }
 
+  useEffect(() => {
+    if (isPaused) return;
+    if (
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return;
+    }
+
+    const delay = isManual ? MANUAL_PAUSE_MS : AUTO_CYCLE_MS;
+    const timer = window.setTimeout(() => {
+      setSlide((curr) => {
+        const idx = HERO_SWATCHES.findIndex((s) => s.id === curr.activeId);
+        const next = HERO_SWATCHES[(idx + 1) % HERO_SWATCHES.length] ?? HERO_SWATCHES[0]!;
+        return {
+          activeId: next.id,
+          prevId: curr.activeId,
+          tick: curr.tick + 1,
+          isManual: false,
+        };
+      });
+    }, delay);
+
+    return () => window.clearTimeout(timer);
+  }, [isPaused, tick, isManual]);
+
   return (
-    <section className="relative overflow-hidden bg-[#0B1520] text-white lg:h-[620px]">
+    <section
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      onFocusCapture={() => setIsPaused(true)}
+      onBlurCapture={() => setIsPaused(false)}
+      className="relative overflow-hidden bg-[#0B1520] text-white lg:h-[620px]"
+    >
       {/* Mobile-first photo stage (bright & vivid on mobile; absolute full-bleed on lg+) */}
       <div className="relative h-[285px] w-full overflow-hidden sm:h-[360px] lg:absolute lg:inset-0 lg:h-full">
         {HERO_SWATCHES.map((swatch) => {
@@ -182,15 +228,13 @@ export function HeroSwatchSelector() {
             </Link>
           </div>
 
-          {/* Simplified single clean spec line */}
+          {/* Simplified scannable key facts */}
           <p className="mt-5 text-[12px] tracking-[0.01em] text-[#C9D4DF] lg:mt-7 lg:border-t lg:border-white/20 lg:pt-3.5">
-            <strong className="font-semibold text-copper-soft">SS 202 / 304 / 316</strong>
+            <strong className="font-semibold text-copper-soft">60+ Shades</strong>
             <span className="mx-2 text-white/35">·</span>
             <span>15 Min Touch-Dry</span>
-            <span className="hidden sm:inline">
-              <span className="mx-2 text-white/35">·</span>
-              <span>500 ml – 5 Ltr</span>
-            </span>
+            <span className="mx-2 text-white/35">·</span>
+            <span>3 Pack Sizes</span>
           </p>
         </div>
 

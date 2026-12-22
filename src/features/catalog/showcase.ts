@@ -82,8 +82,8 @@ export const FINISH_FAMILY_CARDS: readonly FinishFamilyCard[] = [
     title: 'PVD Glossy',
     shadeSummary: '25 Mirror Shades',
     startingPricePaise: 174900,
-    imageSrc: '/preview/poster-glossy-hq.webp',
-    imageAlt: 'Mirror-gloss 24K gold pull handle mounted on dark fluted metal panel',
+    imageSrc: '/preview/poster-glossy-v3.webp',
+    imageAlt: 'Mirror-gloss 24K gold lever handle mounted on dark fluted bronze metal panel',
   },
   {
     slug: 'pvd-matte',
