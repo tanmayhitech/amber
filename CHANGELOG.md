@@ -2,6 +2,21 @@
 
 All notable changes to the **Gatimaan Industries** e-commerce platform are documented here.
 
+## [0.2.6] — 2026-12-22 (Mobile 390×844 UX Overhaul)
+
+### Changed
+
+- Reduced mobile sticky header from `114.8px` → `92.8px`, bumped `BagCountLink` and `MobileNavToggle` to `44×44px` tap targets, and aligned mobile drawer offset cleanly.
+- Refined Hero mobile layout: balanced subtitle (`text-balance`), `28px` thumb-friendly S1 swatch dots, `44px` `"See 3-step guide"` hit area, and non-wrapping spec line items.
+- Converted mobile Trust Ribbon (`123.8px` → `86.6px`) and `#finishes` 4 posters (`1,873px` → `791px`) to compact `2×2` grids with clean two-line mobile card metadata (`25 Mirror Shades` / `From ₹1,749`).
+- Improved `#products` mobile ergonomics: single-row horizontally swipeable filter tabs (hidden scrollbars via `.no-scrollbar`), compact `4:3` photo box using `object-contain` so bottle caps never clip, `42px` pack-size & `Add to Bag` buttons, and clean static pack-note text on single-size cards.
+- Strengthened Spaces Gallery gradient scrims for crisp copper/amber eyebrow contrast over bright photos, raised Bulk Quote Desk `<select>` controls to `44px`, styled read-only quote rows distinctly from inputs, kept phone/WhatsApp CTA single-line, made Popular Shades clickable swipeable chips, and switched Footer to a compact `2-column` mobile grid with clickable `tel:` / `mailto:` / website links.
+
+### Verified
+
+- Mobile `390×844` total scroll height reduced from `12,001.9px` → `9,070.5px` (`-24.4%`) with `0px` horizontal overflow.
+- `npm run verify` exited `0` (`lint` 0 warnings, `typecheck`, `test:unit` 5 files / 26 tests, `build`, `bundle-budget` PASS, `scan-secrets` PASS).
+
 ## [0.2.5] — 2026-12-22 (High-Resolution `-hq.webp` Homepage Photo Upgrade)
 
 ### Changed

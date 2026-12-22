@@ -14,7 +14,7 @@ export function SiteHeader() {
     <header className="sticky top-0 z-40 w-full bg-white">
       {/* B4 Top Credibility Bar */}
       <div className="bg-navy-deep text-[#E2EAF1]">
-        <div className="mx-auto flex h-9 max-w-[1260px] items-center justify-between gap-3 px-4 text-[10.5px] font-medium tracking-[0.08em] uppercase sm:px-8">
+        <div className="mx-auto flex h-8 max-w-[1260px] items-center justify-between gap-3 px-4 text-[10px] font-medium tracking-[0.07em] uppercase sm:h-9 sm:px-8 sm:text-[10.5px] sm:tracking-[0.08em]">
           <div className="flex min-w-0 items-center gap-2.5 truncate">
             <span className="truncate">Kanpur Plant Direct</span>
             <span className="hidden text-white/30 sm:inline">·</span>
@@ -38,7 +38,7 @@ export function SiteHeader() {
 
       {/* Main Sticky Header */}
       <div className="border-b border-line bg-white">
-        <div className="mx-auto flex h-[78px] max-w-[1260px] items-center justify-between gap-3 px-4 sm:gap-6 sm:px-8">
+        <div className="mx-auto flex h-[60px] max-w-[1260px] items-center justify-between gap-3 px-4 sm:gap-6 sm:px-8 lg:h-[78px]">
           <Link
             href="/"
             aria-label={BRAND_CONFIG.name}

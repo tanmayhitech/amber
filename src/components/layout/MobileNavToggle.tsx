@@ -33,9 +33,9 @@ export function MobileNavToggle() {
         aria-controls="mobile-nav-drawer"
         aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
         onClick={() => setOpen((v) => !v)}
-        className="inline-flex h-9 w-9 cursor-pointer items-center justify-center border border-[#C6D0DC] text-ink transition-colors hover:border-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+        className="inline-flex h-11 w-11 cursor-pointer items-center justify-center border border-[#C6D0DC] text-ink transition-colors hover:border-navy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
       >
-        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 18 18" fill="none" aria-hidden="true">
           {open ? (
             <path d="M4 4l10 10M14 4L4 14" stroke="currentColor" strokeWidth="1.75" />
           ) : (
@@ -47,7 +47,7 @@ export function MobileNavToggle() {
       {open && (
         <div
           id="mobile-nav-drawer"
-          className="fixed inset-x-0 top-[114px] z-50 border-b border-line bg-white shadow-[0_18px_36px_rgba(16,35,54,0.16)]"
+          className="fixed inset-x-0 top-[92px] z-50 border-b border-line bg-white shadow-[0_18px_36px_rgba(16,35,54,0.16)] sm:top-[96px]"
         >
           <nav aria-label="Mobile navigation" className="mx-auto max-w-[1260px] px-5 py-4">
             <ul className="divide-y divide-line">

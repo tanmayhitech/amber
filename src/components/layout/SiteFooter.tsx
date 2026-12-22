@@ -2,123 +2,168 @@ import Link from 'next/link';
 import { StoreImage } from '@/components/media/StoreImage';
 import { BRAND_CONFIG } from '@/config/brand';
 
+const POPULAR_SHADES = [
+  { label: 'PVD Rose Gold (GI02)', href: '/collections/pvd-glossy' },
+  { label: 'PVD Sunlight Gold (GI01)', href: '/collections/pvd-glossy' },
+  { label: 'PVD Copper (GI04)', href: '/collections/pvd-glossy' },
+  { label: 'SS Matte Black (GI17)', href: '/collections/pvd-matte' },
+  { label: 'Clear Lock (GI05)', href: '/collections/clear-coat-and-kits' },
+  { label: 'Glossic (PC-02)', href: '/collections/glossic-care' },
+] as const;
+
 export function SiteFooter() {
   return (
     <>
-      {/* Popular Shades Ribbon */}
-      <div className="border-t-2 border-[#C86438] bg-navy-mid py-3.5 text-[12px] text-[#EEF2F5]">
-        <div className="mx-auto flex max-w-[1260px] flex-wrap items-center justify-between gap-3 px-5 sm:px-8">
-          <strong className="font-display text-[11.5px] font-bold tracking-[0.06em] uppercase">
+      {/* Popular Shades Ribbon — clickable chips, horizontal swipe on mobile */}
+      <div className="border-t-2 border-[#C86438] bg-navy-mid py-3 text-[12px] text-[#EEF2F5]">
+        <div className="mx-auto flex max-w-[1260px] flex-col gap-2 px-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-8">
+          <strong className="shrink-0 font-display text-[11px] font-bold tracking-[0.06em] uppercase sm:text-[11.5px]">
             Popular Shades
           </strong>
-          <span className="text-white/90">
-            PVD Rose Gold (GI02) &nbsp;|&nbsp; PVD Sunlight Gold (GI01) &nbsp;|&nbsp; PVD Copper
-            (GI04) &nbsp;|&nbsp; SS Matte Black (GI17) &nbsp;|&nbsp; Clear Lock (GI05) &nbsp;|&nbsp;
-            Glossic (PC-02)
-          </span>
+          <div className="no-scrollbar flex flex-nowrap gap-2 overflow-x-auto pb-0.5 sm:flex-wrap sm:justify-end sm:overflow-visible sm:pb-0">
+            {POPULAR_SHADES.map((shade) => (
+              <Link
+                key={shade.label}
+                href={shade.href}
+                className="inline-flex min-h-[32px] shrink-0 items-center border border-white/15 bg-white/5 px-2.5 text-[11px] whitespace-nowrap text-white/90 hover:border-copper-soft hover:text-white"
+              >
+                {shade.label}
+              </Link>
+            ))}
+          </div>
         </div>
       </div>
 
-      {/* Main Prussian Navy Footer */}
-      <footer className="bg-navy py-13 text-[#E9EEF2]">
-        <div className="mx-auto grid max-w-[1260px] grid-cols-1 gap-9 px-5 sm:grid-cols-2 sm:px-8 lg:grid-cols-[1fr_1fr_1.2fr_1.1fr]">
+      {/* Main Prussian Navy Footer (2-column compact layout on mobile) */}
+      <footer className="bg-navy py-10 text-[#E9EEF2] sm:py-13">
+        <div className="mx-auto grid max-w-[1260px] grid-cols-2 gap-x-6 gap-y-8 px-4 sm:px-8 lg:grid-cols-[1fr_1fr_1.2fr_1.1fr] lg:gap-9">
           <div>
-            <h2 className="mb-3.5 font-display text-[12.5px] font-semibold tracking-[0.05em] text-copper-soft uppercase">
+            <h2 className="mb-2.5 font-display text-[12px] font-semibold tracking-[0.05em] text-copper-soft uppercase sm:mb-3.5 sm:text-[12.5px]">
               Products
             </h2>
-            <ul className="space-y-2 text-[12.5px] text-[#CFD9E2]">
+            <ul className="space-y-0.5 text-[12.5px] text-[#CFD9E2] sm:space-y-1">
               <li>
-                <Link href="/collections/pvd-glossy" className="hover:text-white">
-                  PVD Mirror &amp; Matte (7 Shades)
+                <Link
+                  href="/collections/pvd-glossy"
+                  className="inline-block py-1.5 hover:text-white"
+                >
+                  PVD Mirror &amp; Matte
                 </Link>
               </li>
               <li>
-                <Link href="/collections/metallic-twin" className="hover:text-white">
-                  Metallic 1 Ltr Twin Packs
+                <Link
+                  href="/collections/metallic-twin"
+                  className="inline-block py-1.5 hover:text-white"
+                >
+                  Metallic Twin Packs
                 </Link>
               </li>
               <li>
-                <Link href="/collections/antique-finishes" className="hover:text-white">
-                  Brushed Antique Gold Kit
+                <Link
+                  href="/collections/antique-finishes"
+                  className="inline-block py-1.5 hover:text-white"
+                >
+                  Antique Gold Kit
                 </Link>
               </li>
               <li>
-                <Link href="/collections/clear-coat-and-kits" className="hover:text-white">
+                <Link
+                  href="/collections/clear-coat-and-kits"
+                  className="inline-block py-1.5 hover:text-white"
+                >
                   Anti-Scratch Clear Lock
                 </Link>
               </li>
               <li>
-                <Link href="/collections/glossic-care" className="hover:text-white">
-                  Glossic™ Surface Polish
+                <Link
+                  href="/collections/glossic-care"
+                  className="inline-block py-1.5 hover:text-white"
+                >
+                  Glossic™ Polish
                 </Link>
               </li>
             </ul>
           </div>
 
           <div>
-            <h2 className="mb-3.5 font-display text-[12.5px] font-semibold tracking-[0.05em] text-copper-soft uppercase">
+            <h2 className="mb-2.5 font-display text-[12px] font-semibold tracking-[0.05em] text-copper-soft uppercase sm:mb-3.5 sm:text-[12.5px]">
               Policies &amp; Trade
             </h2>
-            <ul className="space-y-2 text-[12.5px] text-[#CFD9E2]">
+            <ul className="space-y-0.5 text-[12.5px] text-[#CFD9E2] sm:space-y-1">
               <li>
-                <Link href="/help#shipping" className="hover:text-white">
-                  48-Hr Kanpur Dispatch
+                <Link href="/help#shipping" className="inline-block py-1.5 hover:text-white">
+                  48-Hr Dispatch
                 </Link>
               </li>
               <li>
-                <Link href="/help#returns" className="hover:text-white">
+                <Link href="/help#returns" className="inline-block py-1.5 hover:text-white">
                   Replacement Terms
                 </Link>
               </li>
               <li>
-                <Link href="/contact#bulk" className="hover:text-white">
-                  GST Tax Invoices (B2B)
+                <Link href="/contact#bulk" className="inline-block py-1.5 hover:text-white">
+                  GST Tax Invoices
                 </Link>
               </li>
               <li>
-                <Link href="/contact#bulk" className="hover:text-white">
-                  Dealer &amp; Bulk Enquiries
+                <Link href="/contact#bulk" className="inline-block py-1.5 hover:text-white">
+                  Dealer Enquiries
                 </Link>
               </li>
               <li>
-                <Link href="/help#how-it-works" className="hover:text-white">
-                  Spray Application Guide
+                <Link href="/help#how-it-works" className="inline-block py-1.5 hover:text-white">
+                  Application Guide
                 </Link>
               </li>
             </ul>
           </div>
 
-          <div>
-            <h2 className="mb-3.5 font-display text-[12.5px] font-semibold tracking-[0.05em] text-copper-soft uppercase">
+          <div className="col-span-2 lg:col-span-1">
+            <h2 className="mb-2.5 font-display text-[12px] font-semibold tracking-[0.05em] text-copper-soft uppercase sm:mb-3.5 sm:text-[12.5px]">
               Kanpur Plant
             </h2>
-            <ul className="space-y-2 text-[12.5px] text-[#CFD9E2]">
+            <ul className="space-y-1.5 text-[12.5px] text-[#CFD9E2]">
               <li>Gatimaan Industries (Steel Coat™)</li>
-              <li>{BRAND_CONFIG.address.line1}</li>
               <li>
-                {BRAND_CONFIG.address.line2}, {BRAND_CONFIG.address.city}
+                {BRAND_CONFIG.address.line1}, {BRAND_CONFIG.address.line2}
               </li>
               <li>
-                {BRAND_CONFIG.address.state} — {BRAND_CONFIG.address.pincode}
+                {BRAND_CONFIG.address.city}, {BRAND_CONFIG.address.state} —{' '}
+                {BRAND_CONFIG.address.pincode}
               </li>
-              <li className="tabular-nums">Trade Desk: {BRAND_CONFIG.phoneDisplay}</li>
+              <li className="tabular-nums">
+                Trade Desk:{' '}
+                <a
+                  href={`tel:${BRAND_CONFIG.phoneE164}`}
+                  className="text-copper-soft hover:text-white"
+                >
+                  {BRAND_CONFIG.phoneDisplay}
+                </a>
+              </li>
             </ul>
           </div>
 
-          <div className="sm:text-right">
+          <div className="col-span-2 border-t border-white/10 pt-6 lg:col-span-1 lg:border-t-0 lg:pt-0 lg:text-right">
             <StoreImage
               src="/preview/gi-logo-white.png"
               alt={BRAND_CONFIG.name}
               width={110}
               height={46}
               sizes="110px"
-              className="mb-3.5 h-[46px] w-auto object-contain sm:ml-auto"
+              className="mb-3 h-[42px] w-auto object-contain lg:ml-auto lg:h-[46px]"
             />
-            <div className="text-[11.5px] leading-relaxed text-[#B5C3CF]">
-              {BRAND_CONFIG.supportEmail}
-              <br />
-              www.{BRAND_CONFIG.domain}
-              <br />© {BRAND_CONFIG.name} · Kanpur, India
+            <div className="space-y-1 text-[11.5px] leading-relaxed text-[#B5C3CF]">
+              <div>
+                <a href={`mailto:${BRAND_CONFIG.supportEmail}`} className="hover:text-white">
+                  {BRAND_CONFIG.supportEmail}
+                </a>
+              </div>
+              <div>
+                <a href={BRAND_CONFIG.siteUrl} className="hover:text-white">
+                  www.{BRAND_CONFIG.domain}
+                </a>
+              </div>
+              <div>© {BRAND_CONFIG.name} · Kanpur, India</div>
             </div>
           </div>
         </div>
