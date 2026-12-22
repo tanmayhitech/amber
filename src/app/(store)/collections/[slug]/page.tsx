@@ -30,69 +30,73 @@ export default async function CollectionPage({
 
   const isAntiquePage = slug === 'antique-finishes' && products.length === 0;
 
-  return (
-    <div
-      className={`mx-auto max-w-[1260px] px-4 sm:px-8 ${
-        isAntiquePage ? 'py-5 sm:py-6 lg:py-7' : 'py-12 lg:py-16'
-      }`}
-    >
-      {isAntiquePage ? (
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3 text-xs">
-          <nav aria-label="Breadcrumb" className="text-muted">
-            <Link href="/" className="hover:text-ink">
-              Home
-            </Link>{' '}
-            / <span className="font-semibold text-ink">Steel Coat® Antique Series</span>
-          </nav>
-          <Link
-            href="/#finishes"
-            className="font-semibold tracking-[0.05em] text-muted uppercase underline-offset-4 hover:text-ink hover:underline"
-          >
-            ← All Finishes
-          </Link>
-        </div>
-      ) : (
-        <>
-          <nav aria-label="Breadcrumb" className="text-xs text-muted">
-            <Link href="/" className="hover:text-navy">
-              Home
-            </Link>{' '}
-            / <span className="text-ink">{heading}</span>
-          </nav>
-
-          <div className="mt-4 flex flex-col justify-between gap-4 border-b border-line pb-5 md:flex-row md:items-end">
-            <div>
-              <h1 className="font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-                {heading}
-              </h1>
-              <p className="mt-1.5 text-sm text-muted">
-                Factory-direct Steel Coat™ finishes and Glossic™ care manufactured in Kanpur.
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              <Link
-                href="/collections/all"
-                className={`border px-3 py-1.5 text-xs font-semibold uppercase ${
-                  slug === 'all' ? 'border-navy bg-navy text-white' : 'border-line text-ink'
-                }`}
-              >
-                All
-              </Link>
-              {allFamilies.map((f) => (
-                <Link
-                  key={f.slug}
-                  href={`/collections/${f.slug}`}
-                  className={`border px-3 py-1.5 text-xs font-semibold uppercase ${
-                    slug === f.slug ? 'border-navy bg-navy text-white' : 'border-line text-ink'
-                  }`}
-                >
-                  {f.title}
-                </Link>
-              ))}
-            </div>
+  if (isAntiquePage) {
+    return (
+      <>
+        <div className="mx-auto max-w-[1260px] px-4 pt-5 pb-8 sm:px-8 sm:pt-6 sm:pb-10">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3 text-xs">
+            <nav aria-label="Breadcrumb" className="text-muted">
+              <Link href="/" className="hover:text-ink">
+                Home
+              </Link>{' '}
+              / <span className="font-semibold text-ink">Steel Coat® Antique Series</span>
+            </nav>
+            <Link
+              href="/#finishes"
+              className="font-semibold tracking-[0.05em] text-muted uppercase underline-offset-4 hover:text-ink hover:underline"
+            >
+              ← All Finishes
+            </Link>
           </div>
-        </>
-      )}
+
+          <AntiqueRangeConfigurator />
+        </div>
+
+        <AntiqueBelowFoldDetails />
+      </>
+    );
+  }
+
+  return (
+    <div className="mx-auto max-w-[1260px] px-4 py-12 sm:px-8 lg:py-16">
+      <nav aria-label="Breadcrumb" className="text-xs text-muted">
+        <Link href="/" className="hover:text-navy">
+          Home
+        </Link>{' '}
+        / <span className="text-ink">{heading}</span>
+      </nav>
+
+      <div className="mt-4 flex flex-col justify-between gap-4 border-b border-line pb-5 md:flex-row md:items-end">
+        <div>
+          <h1 className="font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+            {heading}
+          </h1>
+          <p className="mt-1.5 text-sm text-muted">
+            Factory-direct Steel Coat™ finishes and Glossic™ care manufactured in Kanpur.
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <Link
+            href="/collections/all"
+            className={`border px-3 py-1.5 text-xs font-semibold uppercase ${
+              slug === 'all' ? 'border-navy bg-navy text-white' : 'border-line text-ink'
+            }`}
+          >
+            All
+          </Link>
+          {allFamilies.map((f) => (
+            <Link
+              key={f.slug}
+              href={`/collections/${f.slug}`}
+              className={`border px-3 py-1.5 text-xs font-semibold uppercase ${
+                slug === f.slug ? 'border-navy bg-navy text-white' : 'border-line text-ink'
+              }`}
+            >
+              {f.title}
+            </Link>
+          ))}
+        </div>
+      </div>
 
       {products.length > 0 ? (
         <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -131,11 +135,6 @@ export default async function CollectionPage({
             );
           })}
         </div>
-      ) : slug === 'antique-finishes' ? (
-        <>
-          <AntiqueRangeConfigurator />
-          <AntiqueBelowFoldDetails />
-        </>
       ) : fallbackCards.length > 0 ? (
         <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {fallbackCards.map((product) => (

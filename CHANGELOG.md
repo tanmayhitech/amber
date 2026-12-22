@@ -2,6 +2,32 @@
 
 All notable changes to the **Gatimaan Industries** e-commerce platform are documented here.
 
+## [0.7.1] — 2026-12-23 (Compact Light-Surface Below-Fold Refinement)
+
+### Changed
+
+- Refined `src/components/store/AntiqueBelowFoldDetails.tsx` and `src/app/(store)/collections/[slug]/page.tsx` to preserve the serene gallery-white and warm Alabaster aesthetic from the top of `/collections/antique-finishes` all the way down:
+  - Reduced the gap between Buy Box and Alabaster verification strip (`pb-8 sm:pb-10`).
+  - Combined the 3-step spray process, substrate specification list, and interactive FAQ accordion into a single balanced 12-column light-surface documentation band (~`420px` instead of `1,184px` of dark/light walls).
+  - Updated **Recommended Protection & Prep** cards to native `aspect-square` (`1:1`) `object-cover` frames matching the `720x720` studio product photos so bottle caps and sprayers never clip.
+  - Replaced the duplicate 3-poster range grid with a sleek single-row Steel Coat® family switcher.
+
+## [0.7.0] — 2026-12-23 (Architectural Below-Fold Redesign & Dummy Reviews Removal)
+
+### Removed
+
+- Deleted `src/components/store/AntiqueReviewsPreview.tsx` completely per user review feedback (`"remoev that dumy thing to"`), eliminating placeholder review cards from `/collections/antique-finishes`.
+
+### Changed
+
+- Restructured `/collections/antique-finishes` in `src/app/(store)/collections/[slug]/page.tsx` so full-bleed editorial sections alternate architectural surfaces seamlessly below the Buy Box without stacked grey borders.
+- Rebuilt `src/components/store/AntiqueBelowFoldDetails.tsx` with 5 cohesive bands matching the brand's Obsidian/Champagne/Alabaster design grammar:
+  - **Alabaster Spec Ribbon**: Hairline-divided verification strip (`Kanpur Plant Direct`, `15-Min Touch-Dry`, `48-Hr Dispatch`, `100% GST Billing`) replacing colored circular icons.
+  - **Obsidian Application Showcase**: Two-column darkroom gallery (`/preview/why-plant-hq.webp`) paired with Champagne-numbered `01 / 02 / 03` site-spray steps (`Applied in Three Clean Passes`) and substrate technical metadata.
+  - **Unboxed Topcoat & Prep Shelf**: Gallery studio product frames with unboxed price/SKU rows and full-width `Add to Bag` CTAs.
+  - **Asymmetric Split FAQ**: Sticky left editorial headline + engineer WhatsApp link opposite an interactive Alabaster accordion.
+  - **Full-Bleed Dark Overlay Finish Posters**: `PVD Glossy`, `PVD Matte`, and `Metallic Twin` architectural hardware posters leading cleanly into the Obsidian footer.
+
 ## [0.6.5] — 2026-12-23 (Conversion Order Optimization, Connected 3-Step Track & Solid Review Cards)
 
 ### Changed
