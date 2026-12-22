@@ -2,6 +2,16 @@
 
 All notable changes to the **Gatimaan Industries** e-commerce platform are documented here.
 
+## [0.6.4] — 2026-12-23 (Iconic Credibility Row, Proper Product Cards & Preview Review Layout)
+
+### Changed
+
+- Replaced the boxed manufacturer strip in `AntiqueBelowFoldDetails.tsx` with a borderless 4-column credibility row featuring `lucide-react` icons in semantic trust tints (`Factory`, `Truck`, `ShieldCheck`, `Headset`).
+- Separated the crowded spec/FAQ pair into a spacious horizontal 3-step guide and an open single-column FAQ accordion (`max-w-[820px]`).
+- Upgraded **Recommended Protection & Finishes** and **Explore Other Finishes** to proper full-bleed `aspect-[4/3]` vertical e-commerce cards (reusing `FLAGSHIP_PRODUCTS` and `FINISH_FAMILY_CARDS`).
+- Added a transparently badged **Customer Reviews (`Sample UI Preview`)** 3-card row below the FAQ (zero fabricated buyer claims).
+- Removed the `Popular Shades` pill ribbon from `SiteFooter.tsx` (`<footer>` now opens cleanly with the 2px brass border).
+
 ## [0.6.3] — 2026-12-22 (Priority CTA Color Contrast, Below-Fold Proof/Specs/Cross-Sell & Cart Promo Box)
 
 ### Added

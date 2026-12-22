@@ -2,40 +2,11 @@ import Link from 'next/link';
 import { StoreImage } from '@/components/media/StoreImage';
 import { BRAND_CONFIG } from '@/config/brand';
 
-const POPULAR_SHADES = [
-  { label: 'PVD Rose Gold (GI02)', href: '/collections/pvd-glossy' },
-  { label: 'PVD Sunlight Gold (GI01)', href: '/collections/pvd-glossy' },
-  { label: 'PVD Copper (GI04)', href: '/collections/pvd-glossy' },
-  { label: 'SS Matte Black (GI17)', href: '/collections/pvd-matte' },
-  { label: 'Clear Lock (GI05)', href: '/collections/clear-coat-and-kits' },
-  { label: 'Glossic (PC-02)', href: '/collections/glossic-care' },
-] as const;
-
 export function SiteFooter() {
   return (
     <div className="relative z-10">
-      {/* Popular Shades Ribbon — clickable chips, horizontal swipe on mobile */}
-      <div className="border-t-2 border-brass bg-navy-mid py-3 text-[12px] text-[#EFEEEA]">
-        <div className="mx-auto flex max-w-[1260px] flex-col gap-2 px-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-8">
-          <strong className="shrink-0 font-display text-[11px] font-bold tracking-[0.06em] uppercase sm:text-[11.5px]">
-            Popular Shades
-          </strong>
-          <div className="no-scrollbar flex flex-nowrap gap-2 overflow-x-auto pb-0.5 sm:flex-wrap sm:justify-end sm:overflow-visible sm:pb-0">
-            {POPULAR_SHADES.map((shade) => (
-              <Link
-                key={shade.label}
-                href={shade.href}
-                className="inline-flex min-h-[32px] shrink-0 items-center border border-white/15 bg-white/5 px-2.5 text-[11px] whitespace-nowrap text-white/90 transition-all duration-200 hover:-translate-y-0.5 hover:border-copper-soft hover:bg-white/10 hover:text-white"
-              >
-                {shade.label}
-              </Link>
-            ))}
-          </div>
-        </div>
-      </div>
-
       {/* Main Obsidian Footer (2-column compact layout on mobile) */}
-      <footer className="bg-navy py-10 text-[#ECEAE5] sm:py-13">
+      <footer className="border-t-2 border-brass bg-navy py-10 text-[#ECEAE5] sm:py-13">
         <div className="mx-auto grid max-w-[1260px] grid-cols-2 gap-x-6 gap-y-8 px-4 sm:px-8 lg:grid-cols-[1fr_1fr_1.2fr_1.1fr] lg:gap-9">
           <div>
             <h2 className="mb-2.5 font-display text-[12px] font-semibold tracking-[0.05em] text-copper-soft uppercase sm:mb-3.5 sm:text-[12.5px]">
