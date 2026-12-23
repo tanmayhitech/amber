@@ -33,7 +33,7 @@ export function HeroSwatchPill({
   const ringBox = isMobile ? 28 : 30;
   const ringRadius = isMobile ? 12.6 : 13.4;
   const ringCirc = 2 * Math.PI * ringRadius;
-  const trackStroke = isMobile ? 'rgba(255, 255, 255, 0.22)' : 'rgba(20, 20, 22, 0.12)';
+  const trackStroke = isMobile ? 'rgba(255, 255, 255, 0.22)' : 'rgba(20, 20, 22, 0.24)';
 
   return (
     <div
@@ -42,7 +42,7 @@ export function HeroSwatchPill({
       className={
         isMobile
           ? 'inline-flex items-center gap-1 rounded-full bg-[#0E0E10]/58 px-1.5 py-1 shadow-[0_6px_20px_rgba(0,0,0,0.34)] ring-1 ring-white/22 backdrop-blur-md'
-          : 'inline-flex items-center gap-2 rounded-full bg-white/95 px-2.5 py-1.5 shadow-[0_10px_26px_rgba(0,0,0,0.42)] ring-1 ring-white/25 backdrop-blur-md'
+          : 'inline-flex items-center gap-2 rounded-full bg-white/95 px-2.5 py-1.5 shadow-[0_10px_26px_rgba(0,0,0,0.42)] ring-1 ring-ink/15 backdrop-blur-md'
       }
     >
       {HERO_SWATCHES.map((swatch) => {

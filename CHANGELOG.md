@@ -2,6 +2,26 @@
 
 All notable changes to the **Gatimaan Industries** e-commerce platform are documented here.
 
+## [0.9.6] — 2026-12-23 (Mobile Carousel Overflow, Sticky Footer Clearance, Spacing & Touch Ergonomics)
+
+### Fixed
+
+- Fixed mobile horizontal carousel flex-child width expansion on `ApplicationProcessIllustrations.tsx` (`w-[78vw] max-w-[310px]`), `FinishReviewsSection.tsx` (`w-[80vw] max-w-[330px]` with compact `aspect-[16/10]` review photo), and `FinishBelowFoldDetails.tsx` (`w-[76vw] max-w-[300px]` with `aspect-[4/3]` companion bottles) so cards wrap cleanly without clipping SVG art or inflating mobile review images.
+- Automatically hid `FinishStickyMobileBar.tsx` when `<footer>` enters view (`FinishRangeConfigurator.tsx`) so mobile buyers can read footer links and plant contact details unobstructed.
+
+### Changed
+
+- Removed duplicate `SUBSTRATE_SPECS` 4-cell strip in `ApplicationProcessIllustrations.tsx`, aligned desktop `4.9` review summary height cleanly (`lg:self-start`), removed internal staging pill copy & reviewer city truncation (`FinishReviewsSection.tsx`), and aligned mobile `More Steel Coat® Finish Families` pills cleanly (`FinishFaqDeskSection.tsx`).
+- Improved unselected `Pack Size` button contrast (`border-[#D5D1C8] bg-white text-ink/80`), expanded mobile touch hit areas (`min-h-[36px..44px]`), tightened section scroll rhythm (`py-10 sm:py-12`), and strengthened active ring contrast on the Hero desktop swatch bar (`HeroSwatchPill.tsx`).
+
+## [0.9.5] — 2026-12-23 (Satin Obsidian CTA Sheen, Typographic Price Hierarchy & Clean Architectural Strip)
+
+### Changed
+
+- Upgraded primary CTA styling across `globals.css` (`.btn-primary-lux` metallic champagne hover sheen sweep + lift animation), `FinishRangeConfigurator.tsx`, `FinishBuyActions.tsx` (extracted modular pack/quantity/CTA panel <= 165 lines with crisp inline text links `Order on WhatsApp →` and `View Bag (N) →`), `FinishStickyMobileBar.tsx`, `FlagshipProductsSection.tsx`, and `CartView.tsx`.
+- Separated typographic identity of product headings vs pricing (`Manrope` bold H1 vs clean lighter-weight `Inter` `font-medium tabular-nums` price numerals + inline GST note), refined gallery active thumbnail framing (`ring-offset-2`), and hid `activeShade.code` cleanly on mobile viewports (`hidden sm:inline-flex`).
+- Replaced Lucide icon badge rows in `FinishBelowFoldDetails.tsx` and `ApplicationProcessIllustrations.tsx` with clean icon-free hairline architectural cells (`Kanpur Plant Direct`, `15-Min Touch-Dry`, `48-Hr Dispatch`, `100% GST Billing`).
+
 ## [0.9.4] — 2026-12-23 (Mobile-First Zero-Scroll Configurator, Horizontal Snap Carousels, Sticky Mobile Dock & Touch Nav/Cart Upgrades)
 
 ### Added

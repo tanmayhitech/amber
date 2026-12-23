@@ -190,7 +190,7 @@ export function CartView() {
         <div className="mt-6 space-y-2.5">
           <Link
             href="/checkout"
-            className="flex h-11 w-full items-center justify-center bg-navy-deep text-xs font-semibold tracking-[0.08em] text-white uppercase hover:bg-copper"
+            className="btn-primary-lux flex h-11 w-full items-center justify-center rounded-[3px] text-xs font-semibold tracking-[0.08em] uppercase"
           >
             Proceed to Checkout →
           </Link>
@@ -198,7 +198,7 @@ export function CartView() {
             href={waHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex h-11 w-full items-center justify-center border border-navy bg-white text-xs font-semibold tracking-[0.06em] text-navy uppercase hover:bg-navy hover:text-white"
+            className="btn-lux flex h-11 w-full items-center justify-center rounded-[3px] border border-[#C6DFD0] bg-[#F4FAF6] text-xs font-semibold tracking-[0.05em] text-[#154A2E] uppercase hover:border-[#185637] hover:bg-[#185637] hover:text-white"
           >
             Order via WhatsApp Trade Desk
           </a>

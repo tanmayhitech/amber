@@ -57,6 +57,52 @@ html {
   transform: translate3d(0, 0, 0) scale(0.985);
 }
 
+.btn-primary-lux {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, #1d1e22 0%, #0e0e10 100%);
+  color: #ffffff;
+  box-shadow:
+    0 4px 14px rgba(14, 14, 16, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  transition:
+    background 240ms ease,
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 240ms ease;
+}
+
+.btn-primary-lux::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(223, 196, 135, 0.26) 48%,
+    transparent 76%
+  );
+  transform: translateX(-125%);
+  transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.btn-primary-lux:hover {
+  transform: translate3d(0, -1px, 0);
+  background: linear-gradient(180deg, #24252a 0%, #111114 100%);
+  box-shadow:
+    0 10px 24px rgba(14, 14, 16, 0.24),
+    0 0 0 1px rgba(158, 123, 58, 0.55),
+    inset 0 1px 0 rgba(223, 196, 135, 0.28);
+}
+
+.btn-primary-lux:hover::before {
+  transform: translateX(125%);
+}
+
+.btn-primary-lux:active {
+  transform: translate3d(0, 0, 0) scale(0.985);
+}
+
 .card-lux {
   transition:
     border-color 240ms ease,

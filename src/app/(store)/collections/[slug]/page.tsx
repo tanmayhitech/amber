@@ -36,8 +36,8 @@ export default async function CollectionPage({
     const rangeConfig = FINISH_RANGE_CONFIGS[interactiveFamily];
     return (
       <>
-        <div className="mx-auto max-w-[1260px] px-4 pt-5 pb-10 sm:px-8 sm:pt-6 sm:pb-12">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3 text-xs">
+        <div className="mx-auto max-w-[1260px] px-4 pt-3 pb-8 sm:px-8 sm:pt-6 sm:pb-11">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-2.5 text-xs">
             <nav aria-label="Breadcrumb" className="text-muted">
               <Link href="/" className="hover:text-ink">
                 Home
@@ -46,7 +46,7 @@ export default async function CollectionPage({
             </nav>
             <Link
               href="/#finishes"
-              className="font-semibold tracking-[0.05em] text-muted uppercase underline-offset-4 hover:text-ink hover:underline"
+              className="-my-1.5 inline-flex min-h-[36px] items-center font-semibold tracking-[0.05em] text-muted uppercase underline-offset-4 hover:text-ink hover:underline"
             >
               ← All Finishes
             </Link>

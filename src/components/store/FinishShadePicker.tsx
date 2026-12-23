@@ -43,7 +43,7 @@ export function FinishShadePicker({
             <button
               type="button"
               onClick={() => setShowAllMobile((v) => !v)}
-              className="cursor-pointer text-[11px] font-semibold text-copper underline-offset-4 hover:underline sm:hidden"
+              className="-my-2 inline-flex min-h-[36px] cursor-pointer items-center px-1 text-[11px] font-semibold text-copper underline-offset-4 hover:underline sm:hidden"
             >
               {showAllMobile ? 'Swipe Row ▴' : 'View All 25 ▾'}
             </button>

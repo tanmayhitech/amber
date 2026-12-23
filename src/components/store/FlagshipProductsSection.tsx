@@ -100,7 +100,9 @@ export function FlagshipProductCardView({ product }: { readonly product: Flagshi
         <button
           type="button"
           onClick={handleAdd}
-          className="btn-lux min-h-[42px] shrink-0 cursor-pointer bg-ink px-4 py-2 text-[11px] font-semibold tracking-[0.05em] whitespace-nowrap text-white uppercase hover:bg-copper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink lg:min-h-[36px] lg:px-3.5"
+          className={`btn-primary-lux min-h-[42px] shrink-0 cursor-pointer rounded-[2px] px-4 py-2 text-[11px] font-semibold tracking-[0.05em] whitespace-nowrap uppercase focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink lg:min-h-[36px] lg:px-3.5 ${
+            added ? '!bg-[#185637] !bg-none' : ''
+          }`}
         >
           {added ? 'Added ✓' : 'Add to Bag'}
         </button>

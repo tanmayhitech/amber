@@ -32,10 +32,8 @@ export function FinishStickyMobileBar({
             style={{ background: buildShadeOrbBackground(activeShade, family) }}
           />
           <div className="min-w-0 leading-tight">
-            <p className="truncate font-display text-xs font-bold text-ink">
-              {activeShade.name} · {activeShade.code}
-            </p>
-            <p className="text-[11px] font-medium text-muted tabular-nums">
+            <p className="truncate font-display text-xs font-bold text-ink">{activeShade.name}</p>
+            <p className="font-sans text-[11px] font-semibold text-muted tabular-nums">
               {formattedTotal} · {activePack.label}
             </p>
           </div>
@@ -43,7 +41,9 @@ export function FinishStickyMobileBar({
         <button
           type="button"
           onClick={onAddToBag}
-          className="btn-lux h-10 shrink-0 cursor-pointer rounded-[2px] bg-copper px-4 text-[11px] font-bold tracking-[0.06em] whitespace-nowrap text-white uppercase hover:bg-navy-deep"
+          className={`h-11 shrink-0 cursor-pointer rounded-[3px] px-4.5 text-[11px] font-bold tracking-[0.06em] whitespace-nowrap text-white uppercase ${
+            isJustAdded ? 'bg-[#185637]' : 'btn-primary-lux'
+          }`}
         >
           {isJustAdded ? 'Added ✓' : 'Add to Bag'}
         </button>

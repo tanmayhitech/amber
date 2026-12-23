@@ -108,10 +108,10 @@ export function FinishFaqDeskSection({ family }: { readonly family: FinishFamily
   )}`;
 
   return (
-    <section aria-label="Buyer questions" className="bg-surface py-12 sm:py-14">
+    <section aria-label="Buyer questions" className="bg-surface py-10 sm:py-12">
       <div className="mx-auto max-w-[1260px] px-4 sm:px-8">
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
-          <aside className="order-2 rounded-[4px] border border-line bg-white p-6 lg:order-1 lg:col-span-5">
+        <div className="grid grid-cols-1 gap-7 lg:grid-cols-12 lg:gap-12">
+          <aside className="order-2 rounded-[4px] border border-line bg-white p-6 lg:order-1 lg:col-span-5 lg:self-start">
             <SupportDeskIllustrationSvg />
             <p className="mt-4 text-[11px] font-semibold tracking-[0.12em] text-copper uppercase">
               Kanpur Plant Desk
@@ -128,14 +128,14 @@ export function FinishFaqDeskSection({ family }: { readonly family: FinishFamily
                 href={engineerWaHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-lux inline-flex h-10 items-center gap-2 rounded-[2px] bg-[#1F5E3B] px-4 text-xs font-semibold text-white hover:bg-[#184B2E]"
+                className="btn-lux inline-flex h-11 items-center gap-2 rounded-[2px] bg-[#1F5E3B] px-4 text-xs font-semibold text-white hover:bg-[#184B2E]"
               >
                 <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
                 WhatsApp Plant Desk
               </a>
               <a
                 href={`tel:${BRAND_CONFIG.phoneE164}`}
-                className="btn-lux inline-flex h-10 items-center gap-2 rounded-[2px] border border-line px-4 text-xs font-semibold text-ink hover:border-ink tabular-nums"
+                className="btn-lux inline-flex h-11 items-center gap-2 rounded-[2px] border border-line px-4 text-xs font-semibold text-ink hover:border-ink tabular-nums"
               >
                 <PhoneCall className="h-3.5 w-3.5 text-copper" aria-hidden="true" />
                 {BRAND_CONFIG.phoneDisplay}
@@ -189,28 +189,30 @@ export function FinishFaqDeskSection({ family }: { readonly family: FinishFamily
 
         <div
           aria-label="Explore other finish ranges"
-          className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-[#DCD8D0] pt-6 text-xs"
+          className="mt-8 flex flex-col justify-between gap-3 border-t border-[#DCD8D0] pt-6 text-xs lg:flex-row lg:items-center"
         >
           <span className="font-semibold tracking-[0.08em] text-muted uppercase">
             More Steel Coat® Finish Families
           </span>
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className="grid grid-cols-1 gap-2 sm:flex sm:flex-wrap sm:items-center sm:gap-2.5">
             {otherRanges.map((range) => (
               <Link
                 key={range.slug}
                 href={`/collections/${range.slug}`}
-                className="btn-lux group inline-flex items-center gap-2.5 rounded-[3px] border border-[#D4D0C7] bg-white px-3.5 py-2 text-xs font-semibold text-ink hover:border-ink hover:bg-navy-deep hover:text-white"
+                className="btn-lux group inline-flex min-h-[44px] w-full items-center justify-between gap-2.5 rounded-[3px] border border-[#D4D0C7] bg-white px-3.5 py-2 text-xs font-semibold text-ink hover:border-ink hover:bg-navy-deep hover:text-white sm:min-h-0 sm:w-auto sm:justify-start"
               >
-                <span className="relative h-5 w-5 shrink-0 overflow-hidden rounded-full ring-1 ring-black/15">
-                  <StoreImage
-                    src={range.imageSrc}
-                    alt=""
-                    fill
-                    sizes="24px"
-                    className="object-cover"
-                  />
+                <span className="inline-flex items-center gap-2.5">
+                  <span className="relative h-5 w-5 shrink-0 overflow-hidden rounded-full ring-1 ring-black/15">
+                    <StoreImage
+                      src={range.imageSrc}
+                      alt=""
+                      fill
+                      sizes="24px"
+                      className="object-cover"
+                    />
+                  </span>
+                  <span>{range.title}</span>
                 </span>
-                <span>{range.title}</span>
                 <span className="text-[11px] font-normal opacity-75">({range.shadeSummary}) →</span>
               </Link>
             ))}
