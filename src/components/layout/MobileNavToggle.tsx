@@ -3,10 +3,16 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 
+const MOBILE_QUICK_RANGES = [
+  { label: 'Mirror Gloss (25)', href: '/collections/pvd-glossy' },
+  { label: 'PVD Matte (25)', href: '/collections/pvd-matte' },
+  { label: 'Antique (10)', href: '/collections/antique-finishes' },
+] as const;
+
 const MOBILE_LINKS = [
-  { label: 'Finishes', href: '/#finishes' },
-  { label: 'Shop Featured', href: '/#products' },
   { label: 'All Products', href: '/collections/all' },
+  { label: 'Explore Finishes', href: '/#finishes' },
+  { label: 'Featured Packs', href: '/#products' },
   { label: 'Why Choose Us', href: '/#why-us' },
   { label: 'How It Works', href: '/#how-it-works' },
   { label: 'Track Order', href: '/track-order' },
@@ -45,26 +51,48 @@ export function MobileNavToggle() {
       </button>
 
       {open && (
-        <div
-          id="mobile-nav-drawer"
-          className="fixed inset-x-0 top-[92px] z-50 border-b border-line bg-white shadow-[0_18px_36px_rgba(14,14,16,0.18)] sm:top-[96px]"
-        >
-          <nav aria-label="Mobile navigation" className="mx-auto max-w-[1260px] px-5 py-4">
-            <ul className="divide-y divide-line">
-              {MOBILE_LINKS.map((item) => (
-                <li key={item.href}>
+        <>
+          <div
+            aria-hidden="true"
+            onClick={() => setOpen(false)}
+            className="fixed inset-0 top-[92px] z-40 bg-black/25 sm:top-[96px]"
+          />
+          <div
+            id="mobile-nav-drawer"
+            className="fixed inset-x-0 top-[92px] z-50 border-b border-line bg-white shadow-[0_18px_36px_rgba(14,14,16,0.18)] sm:top-[96px]"
+          >
+            <nav aria-label="Mobile navigation" className="mx-auto max-w-[1260px] px-4 py-4">
+              <p className="mb-2 text-[10px] font-semibold tracking-[0.12em] text-copper uppercase">
+                Shade Configurators
+              </p>
+              <div className="mb-3 grid grid-cols-3 gap-2">
+                {MOBILE_QUICK_RANGES.map((range) => (
                   <Link
-                    href={item.href}
+                    key={range.href}
+                    href={range.href}
                     onClick={() => setOpen(false)}
-                    className="block py-3 text-[13px] font-semibold tracking-[0.05em] text-ink uppercase hover:text-copper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+                    className="flex min-h-[40px] items-center justify-center rounded-[2px] border border-line bg-surface px-2 py-1.5 text-center text-[11px] font-semibold text-ink hover:border-ink"
                   >
-                    {item.label}
+                    {range.label}
                   </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        </div>
+                ))}
+              </div>
+              <ul className="divide-y divide-line border-t border-line">
+                {MOBILE_LINKS.map((item) => (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      onClick={() => setOpen(false)}
+                      className="flex min-h-[44px] items-center text-[13px] font-semibold tracking-[0.05em] text-ink uppercase hover:text-copper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </div>
+        </>
       )}
     </div>
   );

@@ -243,164 +243,14 @@ export const FLAGSHIP_PRODUCTS: readonly FlagshipProductCard[] = [
   },
 ] as const;
 
-export interface AntiqueShade {
-  readonly code: string;
-  readonly name: string;
-  readonly summary: string;
-  readonly highlightHex: string;
-  readonly midHex: string;
-  readonly shadowHex: string;
-  readonly sampleFilter: string;
-}
+import { FINISH_RANGE_CONFIGS, makeFinishCartVariantId } from './finish-range-meta';
+import type { FinishFamilyKind } from './shades';
 
-export interface AntiquePackOption {
-  readonly id: '1ltr-kit' | '500ml' | '5ltr';
-  readonly label: string;
-  readonly pricePaise: number | null;
-  readonly note: string;
-}
-
-export const ANTIQUE_SHADES: readonly AntiqueShade[] = [
-  {
-    code: 'A01',
-    name: 'Antique Gold',
-    summary: 'Warm brushed 24K antique gold coating for gates, lobbies, and steel railings.',
-    highlightHex: '#F5DC86',
-    midHex: '#BD8A2A',
-    shadowHex: '#593B09',
-    sampleFilter: 'saturate(1.14) brightness(1.03) contrast(1.02)',
-  },
-  {
-    code: 'A02',
-    name: 'Antique Bronze',
-    summary: 'Rich burnished bronze tone crafted for door handles, lift jambs, and panels.',
-    highlightHex: '#E5A672',
-    midHex: '#9C5C34',
-    shadowHex: '#47220D',
-    sampleFilter: 'hue-rotate(-10deg) saturate(1.08) brightness(0.94) contrast(1.05)',
-  },
-  {
-    code: 'A03',
-    name: 'Antique Copper',
-    summary: 'Aged architectural copper spray finish with warm satin metallic depth.',
-    highlightHex: '#EE9966',
-    midHex: '#B25225',
-    shadowHex: '#541E08',
-    sampleFilter: 'hue-rotate(-18deg) saturate(1.24) brightness(0.96) contrast(1.06)',
-  },
-  {
-    code: 'A04',
-    name: 'Antique Brass',
-    summary: 'Muted champagne-olive brushed brass tailored for cabinetry and trim profiles.',
-    highlightHex: '#E8DE92',
-    midHex: '#AAA04A',
-    shadowHex: '#4C461A',
-    sampleFilter: 'hue-rotate(11deg) saturate(0.88) brightness(1.04) contrast(0.98)',
-  },
-  {
-    code: 'A05',
-    name: 'Antique Silver',
-    summary: 'Cool brushed pewter silver finish for minimal doors, louvers, and SS rails.',
-    highlightHex: '#F3F5F8',
-    midHex: '#9CA2AA',
-    shadowHex: '#454951',
-    sampleFilter: 'grayscale(0.94) brightness(1.10) contrast(1.06)',
-  },
-  {
-    code: 'A06',
-    name: 'Antique Brown',
-    summary: 'Deep espresso bronze spray finish built for exterior facades and balconies.',
-    highlightHex: '#C28E70',
-    midHex: '#704530',
-    shadowHex: '#2E190F',
-    sampleFilter: 'hue-rotate(-14deg) saturate(0.76) brightness(0.78) contrast(1.10)',
-  },
-  {
-    code: 'A07',
-    name: 'Dark Antique',
-    summary: 'Smoky oiled charcoal-bronze coating for clean monochrome hardware.',
-    highlightHex: '#B3A79D',
-    midHex: '#5F554D',
-    shadowHex: '#221D1A',
-    sampleFilter: 'grayscale(0.76) brightness(0.76) contrast(1.14)',
-  },
-  {
-    code: 'A08',
-    name: 'Vintage Brass',
-    summary: 'Honeyed heritage brass finish suited to villa gates and carved grilles.',
-    highlightHex: '#F0CC70',
-    midHex: '#AE852A',
-    shadowHex: '#523B09',
-    sampleFilter: 'hue-rotate(3deg) saturate(1.18) brightness(0.99) contrast(1.04)',
-  },
-  {
-    code: 'A09',
-    name: 'Rustic Bronze',
-    summary: 'Weathered amber bronze coating for heritage doors and architectural columns.',
-    highlightHex: '#D1975C',
-    midHex: '#885425',
-    shadowHex: '#3B2009',
-    sampleFilter: 'hue-rotate(-11deg) saturate(0.96) brightness(0.86) contrast(1.08)',
-  },
-  {
-    code: 'A10',
-    name: 'Old Brass',
-    summary: 'Classic aged olive-brass patina formulated for European hardware and fittings.',
-    highlightHex: '#C4BB73',
-    midHex: '#7C753A',
-    shadowHex: '#363315',
-    sampleFilter: 'hue-rotate(19deg) saturate(0.74) brightness(0.91) contrast(1.05)',
-  },
-] as const;
-
-export const ANTIQUE_PACK_OPTIONS: readonly AntiquePackOption[] = [
-  {
-    id: '1ltr-kit',
-    label: '1 Ltr Kit',
-    pricePaise: 379900,
-    note: 'Factory-direct kit · GST incl.',
-  },
-  {
-    id: '500ml',
-    label: '500 ml',
-    pricePaise: null,
-    note: 'Trial pack · Trade desk rate',
-  },
-  {
-    id: '5ltr',
-    label: '5 Ltr',
-    pricePaise: null,
-    note: 'Commercial batch · B2B rate',
-  },
-] as const;
-
-export const APPLICATION_STEPS = [
-  {
-    num: 'STEP 01',
-    title: 'Clean & Prep Surface',
-    body: 'Wipe grease, dust, and polishing residue completely off stainless steel, aluminum, or brass profiles before coating.',
-  },
-  {
-    num: 'STEP 02',
-    title: 'Apply Steel Coat PVD',
-    body: 'Spray smooth overlapping passes of Mirror Gloss or Satin Matte PVD. Bonds touch-dry in 15 minutes with zero dismantling.',
-  },
-  {
-    num: 'STEP 03',
-    title: 'Seal With Clear Lock',
-    body: 'Finish high-touch handles and railings with Anti-Scratch Clear Spray (GI11 / GI05) for lasting corrosion protection.',
-  },
-] as const;
+export * from './finish-range-meta';
+export * from './shades';
 
 export function makeCartVariantId(productId: string, sizeLabel: string): string {
   return `${productId}-${sizeLabel.toLowerCase().replace(/\s+/g, '')}`;
-}
-
-export function makeAntiqueCartVariantId(
-  shadeCode: string,
-  packId: AntiquePackOption['id'],
-): string {
-  return `antique-${shadeCode.toLowerCase()}-${packId}`;
 }
 
 export function resolveCartLineDisplay(variantId: string) {
@@ -419,17 +269,27 @@ export function resolveCartLineDisplay(variantId: string) {
     }
   }
 
-  for (const shade of ANTIQUE_SHADES) {
-    for (const pack of ANTIQUE_PACK_OPTIONS) {
-      if (pack.pricePaise !== null && makeAntiqueCartVariantId(shade.code, pack.id) === variantId) {
-        return {
-          title: `Steel Coat ${shade.name}`,
-          sku: `${shade.code} · Antique`,
-          sizeLabel: pack.label,
-          pricePaise: pack.pricePaise,
-          note: pack.note,
-          imageSrc: '/preview/poster-antique-hq.webp',
-        };
+  for (const family of [
+    'antique',
+    'glossy',
+    'matte',
+  ] as const satisfies readonly FinishFamilyKind[]) {
+    const cfg = FINISH_RANGE_CONFIGS[family];
+    for (const shade of cfg.shades) {
+      for (const pack of cfg.packOptions) {
+        if (
+          pack.pricePaise !== null &&
+          makeFinishCartVariantId(family, shade.code, pack.id) === variantId
+        ) {
+          return {
+            title: `Steel Coat ${shade.name}`,
+            sku: `${shade.code} · ${cfg.cartSkuSuffix}`,
+            sizeLabel: pack.label,
+            pricePaise: pack.pricePaise,
+            note: pack.note,
+            imageSrc: cfg.cartImageSrc,
+          };
+        }
       }
     }
   }

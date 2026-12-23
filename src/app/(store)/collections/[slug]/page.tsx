@@ -1,13 +1,15 @@
 import Link from 'next/link';
 import { StoreImage } from '@/components/media/StoreImage';
-import { AntiqueBelowFoldDetails } from '@/components/store/AntiqueBelowFoldDetails';
-import { AntiqueRangeConfigurator } from '@/components/store/AntiqueRangeConfigurator';
+import { FinishBelowFoldDetails } from '@/components/store/FinishBelowFoldDetails';
+import { FinishRangeConfigurator } from '@/components/store/FinishRangeConfigurator';
 import { FlagshipProductCardView } from '@/components/store/FlagshipProductsSection';
 import { fetchPublicProductsByCategory } from '@/features/catalog/queries';
 import {
   COMPANION_CATEGORIES,
   FINISH_FAMILY_CARDS,
+  FINISH_RANGE_CONFIGS,
   FLAGSHIP_PRODUCTS,
+  resolveFinishFamilyBySlug,
 } from '@/features/catalog/showcase';
 import { formatInrFromPaise } from '@/lib/format/money';
 
@@ -28,18 +30,19 @@ export default async function CollectionPage({
       ? FLAGSHIP_PRODUCTS
       : FLAGSHIP_PRODUCTS.filter((p) => p.collectionSlugs.includes(slug));
 
-  const isAntiquePage = slug === 'antique-finishes' && products.length === 0;
+  const interactiveFamily = products.length === 0 ? resolveFinishFamilyBySlug(slug) : null;
 
-  if (isAntiquePage) {
+  if (interactiveFamily) {
+    const rangeConfig = FINISH_RANGE_CONFIGS[interactiveFamily];
     return (
       <>
-        <div className="mx-auto max-w-[1260px] px-4 pt-5 pb-8 sm:px-8 sm:pt-6 sm:pb-10">
+        <div className="mx-auto max-w-[1260px] px-4 pt-5 pb-10 sm:px-8 sm:pt-6 sm:pb-12">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-3 text-xs">
             <nav aria-label="Breadcrumb" className="text-muted">
               <Link href="/" className="hover:text-ink">
                 Home
               </Link>{' '}
-              / <span className="font-semibold text-ink">Steel Coat® Antique Series</span>
+              / <span className="font-semibold text-ink">{rangeConfig.breadcrumbTitle}</span>
             </nav>
             <Link
               href="/#finishes"
@@ -49,10 +52,10 @@ export default async function CollectionPage({
             </Link>
           </div>
 
-          <AntiqueRangeConfigurator />
+          <FinishRangeConfigurator family={interactiveFamily} />
         </div>
 
-        <AntiqueBelowFoldDetails />
+        <FinishBelowFoldDetails family={interactiveFamily} />
       </>
     );
   }

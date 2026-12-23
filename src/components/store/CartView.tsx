@@ -108,13 +108,13 @@ export function CartView() {
               <p className="mt-0.5 text-xs text-muted">{detail.note}</p>
             </div>
 
-            <div className="flex items-center gap-4">
+            <div className="flex items-center justify-between gap-4 border-t border-line/70 pt-3 sm:border-t-0 sm:pt-0">
               <div className="inline-flex items-center border border-line">
                 <button
                   type="button"
                   aria-label={`Decrease quantity for ${detail.title}`}
                   onClick={() => setQuantity(line.variantId, line.quantity - 1)}
-                  className="h-8 w-8 cursor-pointer text-sm font-semibold text-ink hover:bg-surface"
+                  className="h-10 w-10 cursor-pointer text-sm font-semibold text-ink hover:bg-surface sm:h-9 sm:w-9"
                 >
                   −
                 </button>
@@ -125,7 +125,7 @@ export function CartView() {
                   type="button"
                   aria-label={`Increase quantity for ${detail.title}`}
                   onClick={() => setQuantity(line.variantId, line.quantity + 1)}
-                  className="h-8 w-8 cursor-pointer text-sm font-semibold text-ink hover:bg-surface"
+                  className="h-10 w-10 cursor-pointer text-sm font-semibold text-ink hover:bg-surface sm:h-9 sm:w-9"
                 >
                   +
                 </button>

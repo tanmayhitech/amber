@@ -2,6 +2,73 @@
 
 All notable changes to the **Gatimaan Industries** e-commerce platform are documented here.
 
+## [0.9.4] — 2026-12-23 (Mobile-First Zero-Scroll Configurator, Horizontal Snap Carousels, Sticky Mobile Dock & Touch Nav/Cart Upgrades)
+
+### Added
+
+- Created `src/components/store/FinishShadePicker.tsx` with a **1-row horizontal touch-swipe bead rail** on mobile (`< sm`) plus a `"View All 25 ▾"` quick toggle, keeping the architectural metal preview photo completely on screen while browsing all 25 shades (desktop keeps the flush `7 · 7 · 7 · 4` grid).
+- Created `src/components/store/FinishStickyMobileBar.tsx` wired to an `IntersectionObserver` in `FinishRangeConfigurator.tsx` so mobile buyers scrolling through reviews/FAQs can add their selected shade directly to bag without scrolling back up.
+
+### Changed
+
+- Compacted mobile above-the-fold layout (`FinishSampleGallery.tsx` `224px` + `44px` thumbs, single-row `Title + Price` alignment on `< sm` phones) so Image, Title, Price, Shade Rail, Size, and `Add to Bag` fit cleanly on first load.
+- Converted **Visual Coating Guide** steps (`ApplicationProcessIllustrations.tsx`), **Customer Reviews** (`FinishReviewsSection.tsx`), and **Recommended Protection & Prep** (`FinishBelowFoldDetails.tsx`) into horizontal snap-scroll mobile strips, and ordered FAQs ahead of the support desk on phones (`FinishFaqDeskSection.tsx`).
+- Upgraded site-wide mobile touch ergonomics: direct 1-tap `Mirror Gloss`, `PVD Matte`, and `Antique` configurator chips + backdrop tap-close in `MobileNavToggle.tsx`, and `40px` touch steppers cleanly aligned on mobile `CartView.tsx`.
+
+## [0.9.3] — 2026-12-23 (Header Hierarchy Polish, Unit Price Clarity & Button Hover Micro-Lift)
+
+### Changed
+
+- Reworked the attached Buy Box top block in `FinishRangeConfigurator.tsx`:
+  - Moved the shade code (`G02`) cleanly to an architectural right-aligned pill on the series eyebrow bar so `H1` stands alone cleanly (`Antique Gold`).
+  - Displayed unit pack price (`₹2,899`) alongside `{activePack.note}` cleanly right under `H1`, reserving multiplied order totals (`Add to Bag — ₹14,495`) inside the primary CTA when quantity `> 1`.
+  - Removed the artificial `min-h-[38px]` ghost gap above the divider so description flows tightly into the shade selector.
+- Upgraded button & control hover precision across `globals.css` (`.btn-lux:hover` smooth micro-lift + shadow), `FinishRangeConfigurator.tsx` (60fps box-shadow swatch halos, `Pack Size` inset active states + crisp hover lift, disabled-aware `−`/`+` qty steppers, pill-wash WhatsApp & Bag links with translating `→`), `FinishFaqDeskSection.tsx`, and `FinishReviewsSection.tsx`.
+
+## [0.9.2] — 2026-12-23 (Restraint-Focused Buy Box Refinement, Flush 7-Col Edge Alignment & Swatch Hover Tooltips)
+
+### Changed
+
+- Refined `src/components/store/FinishRangeConfigurator.tsx` to strip all duplicate shade labels and noisy subtext:
+  - Stacked Series eyebrow, active shade title (`24 K Gold G01`), and clean live price (`₹1,749`) along a single left reading axis (`x = 0`) matching `FinishSampleGallery.tsx` (`lg:h-[446px]`).
+  - Replaced redundant `Color — 24 K Gold` / wordy shade sentences with crisp `Engineered for ...` single-line application copy (`shades.ts`) and live hover feedback (`Previewing`).
+  - Changed the `7 · 7 · 7 · 4` swatch grid to `grid-cols-[repeat(5,auto)] justify-between sm:grid-cols-[repeat(7,auto)]` so outermost beads sit mathematically flush with the left and right edges of `Pack Size` and `Add to Bag`.
+  - Added floating Obsidian micro-tooltips (`Shade Name · Code`), smooth vertical hover lift, and outer halo rings on every color bead.
+  - Balanced `FinishSampleGallery.tsx` height (`lg:h-[420px]`) and page spacing (`page.tsx`), and polished `finish-reviews-data.ts` segment labels.
+
+## [0.9.1] — 2026-12-23 (Full-Width 7·7·7·4 Desktop Palette & Above-the-Fold Symmetry)
+
+### Changed
+
+- Updated `src/components/store/FinishRangeConfigurator.tsx` to a spacious full-width **7-column grid (`7 · 7 · 7 · 4`)** with generous `42px` metallic orbs on `sm+` viewports (`grid-cols-5 sm:grid-cols-7`), while preserving a symmetrical `5×5` grid on `< sm` mobile.
+- Switched configurator grid alignment from `items-center` to `lg:items-start`, separated header/pricing from controls with a subtle hairline divider, locked description height (`min-h-[40px]`), and balanced gallery height in `FinishSampleGallery.tsx` (`lg:h-[456px]`) so left photography and right Buy Box align cleanly above the fold.
+
+## [0.9.0] — 2026-12-23 (Full 25-Shade PVD Glossy & PVD Matte Configurators + Unified Finish Architecture)
+
+### Added
+
+- Created `src/features/catalog/shades.ts` containing all **25 Mirror Gloss shades (`G01–G25`)**, **25 PVD Matte shades (`M01–M25`)**, and **10 Antique shades (`A01–A10`)** calibrated against the official Gatimaan catalog sheets (24 K Gold through Black Gold), distinct physical surface shaders in `buildShadeOrbBackground` (crisp specular mirror window glint for Glossy, diffused powder-satin glow for Matte, brushed metallic grain for Antique), and calibrated live preview filters (`grayscale` + `mix-blend-color` / `soft-light`) across greens, wines, reds, coppers, bronzes, and blacks.
+- Extended `resolveCartLineDisplay` in `src/features/catalog/showcase.ts` and unit tests in `tests/unit/showcase.test.ts` to resolve cart items for all 25 Glossy and 25 Matte shades across **500 ml (₹1,749)**, **1 Ltr (₹2,899)**, and **5 Ltr (₹11,999)** pack sizes.
+
+### Changed
+
+- Unified configurator, review showcase, and below-the-fold documentation components into parameterized `FinishRangeConfigurator.tsx`, `FinishReviewsSection.tsx`, and `FinishBelowFoldDetails.tsx` serving `/collections/pvd-glossy`, `/collections/pvd-matte`, and `/collections/antique-finishes` from `src/app/(store)/collections/[slug]/page.tsx` with zero duplicated logic.
+
+### Removed
+
+- Deleted superseded single-family components `AntiqueRangeConfigurator.tsx`, `AntiqueReviewsSection.tsx`, and `AntiqueBelowFoldDetails.tsx`.
+
+## [0.8.0] — 2026-12-23 (Bespoke Illustrated Application Storyboard, Visual FAQ Desk & Reviews Showcase)
+
+### Added
+
+- Created `src/components/store/ApplicationProcessIllustrations.tsx` featuring three bespoke inline architectural SVG illustrations (**Prep & Degrease**, **15-Min PVD Spray Transition**, and **Clear Lock Diamond Shield**) plus a 4-badge technical icon strip (`Layers`, `Clock`, `Sparkles`, `Shield`).
+- Created `src/components/store/AntiqueReviewsSection.tsx` featuring an interactive `4.9★` pilot rating distribution card alongside three photo-backed architectural site feedback cards with brushed shade orbs (`A02`, `A01`, `A07`), trade roles, and `Helpful` toggles (transparently labeled `Illustrative Layout · Live Verified Sync at Launch`).
+
+### Changed
+
+- Upgraded `src/components/store/AntiqueBelowFoldDetails.tsx` with Lucide icon badges across the trust ribbon, studio benefit chips (`Locks handle wear`, `Pre-clean & mirror polish`, `2-Bottle Metallic Twin`) on companion cards, a bespoke Kanpur Plant Desk vector card (`SupportDeskIllustrationSvg`) opposite elevated white FAQ cards, and thumbnail-swatched finish family switcher pills.
+
 ## [0.7.1] — 2026-12-23 (Compact Light-Surface Below-Fold Refinement)
 
 ### Changed
