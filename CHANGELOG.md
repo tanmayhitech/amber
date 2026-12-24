@@ -2,6 +2,29 @@
 
 All notable changes to the **Gatimaan Industries** e-commerce platform are documented here.
 
+## [0.9.22] — 2026-12-25 (Editorial Split Mobile Home Hero & Restored Footer)
+
+### Changed
+
+- Restored `SiteFooter.tsx` to the previous committed layout (`HEAD`).
+- Redesigned the mobile home hero (`HeroSwatchSelector.tsx`, `HeroCopyBlock.tsx`) into a clean two-stage layout: unobstructed silver-to-gold handrail photo stage on top (`h-[40svh]`, `object-[80%_48%]` removing the left pillar edge) blending into a calm solid Obsidian copy stage below with balanced `font-normal` metallic accent phrasing, an inline `Preview Finish` swatch bar (replacing the floating top-right wall pill), full-width `#F8F6F1` primary CTA, edge-to-edge 3-column metrics, and exact `top-[89px] sm:top-[101px]` sticky offset.
+
+## [0.9.21] — 2026-12-25 (India Flag, Full-Width Obsidian Trust Strip, Compact Mobile Cross-Sells, AED Bidi Fix & Redesigned Mobile Footer)
+
+### Changed
+
+- Added a crisp inline SVG Indian Tricolor flag beside `India` in the **Country of Origin** ledger row (`FinishBelowFoldDetails.tsx`).
+- Balanced the mobile **Obsidian Trust & Payment Strip** (`FinishBelowFoldDetails.tsx`) with centered concise items (`Made in India · Kanpur Direct · 256-bit SSL`) and full-width symmetric `3 × 2` payment plaques (eliminating the right-edge gap).
+- Tightened mobile **Recommended Protection & Prep** cards (`FinishBelowFoldDetails.tsx`) to `w-[64vw] max-w-[234px]` with 1-line truncated titles/benefits so both cards + prices + CTAs sit crisply with a clean peek of card 2; moved `View All Formulations →` below the mobile strip.
+- Fixed the scrambled RTL `AED د.إ` label inside `CurrencySwitcher.tsx` to clean `AED`.
+- Redesigned `SiteFooter.tsx` for mobile with a clean top brand header, separated `Kanpur Plant & Contact` block with direct phone + email together, full-width edge-to-edge dark payment plaques, and a tidy legal footer line.
+
+## [0.9.20] — 2026-12-25 (Distinct Architectural Section Backgrounds)
+
+### Changed
+
+- Established a distinct multi-surface band cadence across finish pages: gallery white Configurator (`#FFFFFF`) → warm ivory Description (`#F8F6F1`) → **Obsidian Trust & Payment Strip** (`#121215` with dark-variant payment plaques) → gallery white Application Process (`#FFFFFF`) → warm travertine Customer Reviews (`#EFEBE3`) → cool brushed-steel mist Recommended Protection & Prep (`#F4F6F8`) → warm stone linen FAQ & Plant Desk (`#F6F4EE`) → Obsidian Footer (`#141416`).
+
 ## [0.9.19] — 2026-12-25 (Mobile Above-the-Fold Fit, Font-Weight Hierarchy, Swatch Swipe Fade & Touch Targets)
 
 ### Changed

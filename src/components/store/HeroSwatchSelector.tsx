@@ -46,8 +46,8 @@ interface HeroSlideState {
 
 /**
  * Obsidian & Brushed Champagne Hero:
- * - Mobile (< lg): Layout 1 Full-Bleed Poster with top-right smoked 4-bead pill,
- *   deeper Obsidian bottom scrim, monochrome white thumb CTA, and hairline metrics.
+ * - Mobile (< lg): Unobstructed handrail photograph stage on top blending seamlessly
+ *   into a calm Obsidian editorial copy & full-width CTA stage below.
  * - Desktop (lg+): Side-by-side steel-to-finish showcase with feathered liquid-metal
  *   coating sweep and per-letter kinetic headline animation.
  */
@@ -105,8 +105,6 @@ export function HeroSwatchSelector() {
     return () => window.clearTimeout(timer);
   }, [isPaused, tick, cycleMs]);
 
-  // Smooth curtain depth: photo stays pinned & softly dims while copy fades cleanly
-  // before the rising white sheet can slice across the headline.
   useEffect(() => {
     if (
       typeof window !== 'undefined' &&
@@ -154,99 +152,92 @@ export function HeroSwatchSelector() {
       onMouseLeave={() => setIsPaused(false)}
       onFocusCapture={() => setIsPaused(true)}
       onBlurCapture={() => setIsPaused(false)}
-      className="sticky top-[92px] z-0 flex min-h-[calc(100svh-92px)] flex-col justify-end overflow-hidden bg-navy-deep text-white sm:top-[96px] lg:top-[114px] lg:block lg:h-[620px] lg:min-h-0"
+      className="sticky top-[89px] z-0 flex flex-col overflow-hidden bg-navy-deep text-white sm:top-[101px] lg:top-[114px] lg:block lg:h-[620px]"
     >
-      <div ref={photoParallaxRef} className="absolute inset-0 overflow-hidden">
-        {HERO_SWATCHES.map((swatch) => {
-          const isActive = swatch.id === activeId;
-          const isPrev = swatch.id === prevId && swatch.id !== activeId;
-          const layerClass = isActive
-            ? tick > 0
-              ? `z-[2] opacity-100 ${sweepParityClass}`
-              : 'z-[2] opacity-100'
-            : isPrev
-              ? 'z-[1] opacity-100'
-              : 'pointer-events-none z-0 opacity-0';
+      {/* Photographic Stage — stacked unobstructed above copy on mobile; full-bleed on lg+ */}
+      <div className="relative h-[40svh] min-h-[260px] max-h-[360px] w-full overflow-hidden lg:absolute lg:inset-0 lg:h-full lg:max-h-none">
+        <div ref={photoParallaxRef} className="absolute inset-0 overflow-hidden">
+          {HERO_SWATCHES.map((swatch) => {
+            const isActive = swatch.id === activeId;
+            const isPrev = swatch.id === prevId && swatch.id !== activeId;
+            const layerClass = isActive
+              ? tick > 0
+                ? `z-[2] opacity-100 ${sweepParityClass}`
+                : 'z-[2] opacity-100'
+              : isPrev
+                ? 'z-[1] opacity-100'
+                : 'pointer-events-none z-0 opacity-0';
 
-          return (
+            return (
+              <div
+                key={swatch.id}
+                aria-hidden={!isActive}
+                className={`absolute inset-0 ${layerClass}`}
+              >
+                <Image
+                  src={swatch.imageSrc}
+                  alt={swatch.imageAlt}
+                  fill
+                  unoptimized
+                  {...(swatch.id === 'gold'
+                    ? { priority: true, fetchPriority: 'high' as const }
+                    : { loading: 'eager' as const, fetchPriority: 'low' as const })}
+                  sizes="100vw"
+                  className="object-cover object-[80%_48%] sm:max-lg:object-[76%_48%] lg:object-[50%_50%]"
+                />
+              </div>
+            );
+          })}
+
+          {tick > 0 && (
             <div
-              key={swatch.id}
-              aria-hidden={!isActive}
-              className={`absolute inset-0 ${layerClass}`}
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 right-0 left-[44%] z-[3] overflow-hidden max-lg:left-0"
             >
-              <Image
-                src={swatch.imageSrc}
-                alt={swatch.imageAlt}
-                fill
-                unoptimized
-                {...(swatch.id === 'gold'
-                  ? { priority: true, fetchPriority: 'high' as const }
-                  : { loading: 'eager' as const, fetchPriority: 'low' as const })}
-                sizes="100vw"
-                className="object-cover object-[72%_46%] sm:max-lg:object-[74%_46%] lg:object-[50%_50%]"
+              <div
+                key={`sheen-${tick}`}
+                className={`absolute inset-y-0 left-0 w-[34%] mix-blend-soft-light ${sheenParityClass}`}
+                style={{
+                  background:
+                    'linear-gradient(90deg, rgba(255,248,236,0) 0%, rgba(255,248,236,0.34) 50%, rgba(255,248,236,0) 100%)',
+                }}
               />
             </div>
-          );
-        })}
+          )}
 
-        {tick > 0 && (
+          {/* Soft bottom seam into Obsidian editorial stage on mobile */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 right-0 left-[44%] z-[3] overflow-hidden max-lg:left-0"
-          >
-            <div
-              key={`sheen-${tick}`}
-              className={`absolute inset-y-0 left-0 w-[34%] mix-blend-soft-light ${sheenParityClass}`}
-              style={{
-                background:
-                  'linear-gradient(90deg, rgba(255,248,236,0) 0%, rgba(255,248,236,0.34) 50%, rgba(255,248,236,0) 100%)',
-              }}
-            />
-          </div>
-        )}
+            className="pointer-events-none absolute inset-0 z-[4] lg:hidden"
+            style={{
+              background:
+                'linear-gradient(180deg, rgba(14,14,16,0.12) 0%, rgba(14,14,16,0) 24%, rgba(14,14,16,0) 64%, rgba(14,14,16,0.82) 90%, #0E0E10 100%)',
+            }}
+          />
 
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-[4] lg:hidden"
-          style={{
-            background:
-              'linear-gradient(180deg, rgba(14,14,16,0) 0%, rgba(14,14,16,0) 48%, rgba(14,14,16,0.34) 60%, rgba(14,14,16,0.78) 74%, rgba(14,14,16,0.95) 86%, rgba(14,14,16,1) 100%)',
-          }}
-        />
-
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-[4] hidden lg:block"
-          style={{
-            background:
-              'linear-gradient(90deg, rgba(14,14,16,0.94) 0%, rgba(14,14,16,0.72) 28%, rgba(14,14,16,0.20) 43%, rgba(14,14,16,0) 53%), linear-gradient(180deg, rgba(14,14,16,0.08) 0%, transparent 22%, transparent 82%, rgba(14,14,16,0.30) 100%)',
-          }}
-        />
-        <div
-          ref={dimOverlayRef}
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 z-[5] bg-[#0E0E10]"
-          style={{ opacity: 0 }}
-        />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-[4] hidden lg:block"
+            style={{
+              background:
+                'linear-gradient(90deg, rgba(14,14,16,0.94) 0%, rgba(14,14,16,0.72) 28%, rgba(14,14,16,0.20) 43%, rgba(14,14,16,0) 53%), linear-gradient(180deg, rgba(14,14,16,0.08) 0%, transparent 22%, transparent 82%, rgba(14,14,16,0.30) 100%)',
+            }}
+          />
+          <div
+            ref={dimOverlayRef}
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-[5] bg-[#0E0E10]"
+            style={{ opacity: 0 }}
+          />
+        </div>
       </div>
 
-      <div className="absolute top-4 right-4 z-[6] lg:hidden">
-        <HeroSwatchPill
-          active={active}
-          tick={tick}
-          cycleMs={cycleMs}
-          isPaused={isPaused}
-          ringColors={MOBILE_RING_COLORS}
-          variant="mobile"
-          onSelect={selectShade}
-        />
-      </div>
-
+      {/* Calm Obsidian Editorial Copy Stage */}
       <div
         ref={copyFadeRef}
-        className="relative z-[5] mx-auto flex w-full max-w-[1260px] flex-col justify-end px-5.5 pt-16 pb-5 sm:px-8 sm:pb-6 lg:h-full lg:justify-center lg:py-8"
+        className="relative z-[5] mx-auto flex w-full max-w-[1260px] flex-col justify-end bg-navy-deep px-5 pt-4 pb-6 sm:px-8 sm:pb-7 lg:h-full lg:justify-center lg:bg-transparent lg:py-8"
       >
-        <div className="max-w-[600px]">
+        <div className="w-full max-w-[600px]">
           <HeroCopyBlock
             activePhrase={active.phrase}
             prevPhrase={prev.phrase}
@@ -254,6 +245,22 @@ export function HeroSwatchSelector() {
             activeShimmerHi={accent.shimmerHi}
             prevColor={prevAccent.phraseColor}
             tick={tick}
+            mobileSwatchSlot={
+              <div className="mt-4 flex items-center justify-between gap-3 border-y border-white/10 py-2.5 lg:hidden">
+                <span className="text-[10.5px] font-medium tracking-[0.1em] text-[#B8B6B0] uppercase">
+                  Preview Finish
+                </span>
+                <HeroSwatchPill
+                  active={active}
+                  tick={tick}
+                  cycleMs={cycleMs}
+                  isPaused={isPaused}
+                  ringColors={MOBILE_RING_COLORS}
+                  variant="mobile"
+                  onSelect={selectShade}
+                />
+              </div>
+            }
           />
 
           <div className="mt-5 hidden lg:block">

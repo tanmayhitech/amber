@@ -6,7 +6,7 @@ import type { DisplayCurrency } from '@/config/commerce';
 const OPTIONS: readonly { readonly code: DisplayCurrency; readonly label: string }[] = [
   { code: 'INR', label: 'INR ₹' },
   { code: 'USD', label: 'USD $' },
-  { code: 'AED', label: 'AED د.إ' },
+  { code: 'AED', label: 'AED' },
   { code: 'EUR', label: 'EUR €' },
   { code: 'GBP', label: 'GBP £' },
 ];

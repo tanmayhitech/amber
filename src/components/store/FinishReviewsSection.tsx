@@ -25,7 +25,7 @@ export function FinishReviewsSection({ family }: { readonly family: FinishFamily
   return (
     <section
       aria-label="Customer reviews preview"
-      className="border-b border-line bg-surface py-10 sm:py-16 lg:py-20"
+      className="border-b border-[#DFDBD2] bg-[#EFEBE3] py-10 sm:py-16 lg:py-20"
     >
       <div className="mx-auto max-w-[1260px] px-4 sm:px-8">
         <div className="mb-7 flex flex-wrap items-end justify-between gap-4">

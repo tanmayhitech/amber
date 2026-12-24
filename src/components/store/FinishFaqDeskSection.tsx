@@ -108,7 +108,7 @@ export function FinishFaqDeskSection({ family }: { readonly family: FinishFamily
   )}`;
 
   return (
-    <section aria-label="Buyer questions" className="bg-surface py-10 sm:py-16 lg:py-20">
+    <section aria-label="Buyer questions" className="bg-[#F6F4EE] py-10 sm:py-16 lg:py-20">
       <div className="mx-auto max-w-[1260px] px-4 sm:px-8">
         <div className="grid grid-cols-1 gap-7 lg:grid-cols-12 lg:gap-12">
           <aside className="order-2 rounded-[4px] border border-line bg-white p-6 lg:order-1 lg:col-span-5 lg:self-start">
