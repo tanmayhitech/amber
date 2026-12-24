@@ -17,12 +17,12 @@ export function FinishSampleGallery({
   onSelectSample,
 }: FinishSampleGalleryProps) {
   return (
-    <div className="flex flex-col gap-2.5 sm:gap-3.5">
+    <div className="flex flex-col gap-2.5 sm:gap-3">
       <div
-        className={`relative overflow-hidden rounded-[4px] bg-navy-deep ring-1 ring-black/8 ${
+        className={`relative overflow-hidden rounded-[3px] bg-navy-deep ring-1 ring-black/8 ${
           isLargePalette
-            ? 'h-[224px] sm:h-[360px] lg:h-[428px]'
-            : 'h-[220px] sm:h-[350px] lg:h-[388px]'
+            ? 'h-[224px] sm:h-[348px] lg:h-[456px]'
+            : 'h-[220px] sm:h-[336px] lg:h-[430px]'
         }`}
       >
         <StoreImage
@@ -62,7 +62,7 @@ export function FinishSampleGallery({
               key={sample.id}
               type="button"
               onClick={() => onSelectSample(sample.id)}
-              className={`group relative h-12 cursor-pointer overflow-hidden rounded-[3px] transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink sm:h-[76px] ${
+              className={`group relative h-12 cursor-pointer overflow-hidden rounded-[3px] transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink sm:h-[68px] ${
                 active
                   ? 'ring-2 ring-ink ring-offset-2 ring-offset-white'
                   : 'opacity-72 ring-1 ring-black/12 hover:opacity-100'

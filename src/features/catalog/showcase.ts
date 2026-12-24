@@ -46,36 +46,36 @@ export const HERO_SWATCHES: readonly HeroShadeSwatch[] = [
     id: 'gold',
     label: 'Sunlight Gold',
     phrase: 'Into Mirror Gold',
-    imageSrc: '/preview/hero-v2-gold.webp',
+    imageSrc: '/preview/hero-v3-gold.avif',
     imageAlt:
-      'Bare brushed stainless steel staircase handrail sweeping seamlessly into mirror 24K gold',
+      'Close-up brushed stainless steel handrail sweeping seamlessly into mirror 24K gold across clear glass balustrade',
     dotGradient: 'linear-gradient(135deg,#EED06B 0%,#B4841A 75%,#7B590E 100%)',
   },
   {
     id: 'rose',
     label: 'Rose Gold',
     phrase: 'Into Rose Gold',
-    imageSrc: '/preview/hero-v2-rose.webp',
+    imageSrc: '/preview/hero-v3-rose.avif',
     imageAlt:
-      'Bare brushed stainless steel staircase handrail sweeping seamlessly into mirror PVD rose gold',
+      'Close-up brushed stainless steel handrail sweeping seamlessly into mirror PVD rose gold across clear glass balustrade',
     dotGradient: 'linear-gradient(135deg,#E8B2A9 0%,#A65E57 75%,#743D38 100%)',
   },
   {
     id: 'copper',
     label: 'PVD Copper',
     phrase: 'Into Mirror Copper',
-    imageSrc: '/preview/hero-v2-copper.webp',
+    imageSrc: '/preview/hero-v3-copper.avif',
     imageAlt:
-      'Bare brushed stainless steel staircase handrail sweeping seamlessly into mirror PVD copper',
+      'Close-up brushed stainless steel handrail sweeping seamlessly into mirror PVD copper across clear glass balustrade',
     dotGradient: 'linear-gradient(135deg,#DA8D5C 0%,#90431B 75%,#5E290D 100%)',
   },
   {
     id: 'black',
     label: 'Matte Black',
     phrase: 'Into Matte Black',
-    imageSrc: '/preview/hero-v2-black.webp',
+    imageSrc: '/preview/hero-v3-black.avif',
     imageAlt:
-      'Bare brushed stainless steel staircase handrail sweeping seamlessly into satin matte black PVD',
+      'Close-up brushed stainless steel handrail sweeping seamlessly into satin matte black PVD across clear glass balustrade',
     dotGradient: 'linear-gradient(135deg,#595D66 0%,#22252B 75%,#0D0E11 100%)',
   },
 ] as const;

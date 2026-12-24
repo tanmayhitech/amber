@@ -124,7 +124,8 @@ export function HeroSwatchSelector() {
       const copyP = Math.min(1, y / (vh * 0.42));
 
       if (photoParallaxRef.current) {
-        photoParallaxRef.current.style.transform = `translate3d(0, ${(y * 0.12).toFixed(1)}px, 0) scale(${(1 + p * 0.035).toFixed(4)})`;
+        photoParallaxRef.current.style.transform =
+          y > 0 ? `translate3d(0, ${Math.round(y * 0.12)}px, 0)` : '';
       }
       if (copyFadeRef.current) {
         copyFadeRef.current.style.opacity = `${(1 - copyP).toFixed(3)}`;
@@ -155,10 +156,7 @@ export function HeroSwatchSelector() {
       onBlurCapture={() => setIsPaused(false)}
       className="sticky top-[92px] z-0 flex min-h-[calc(100svh-92px)] flex-col justify-end overflow-hidden bg-navy-deep text-white sm:top-[96px] lg:top-[114px] lg:block lg:h-[620px] lg:min-h-0"
     >
-      <div
-        ref={photoParallaxRef}
-        className="absolute inset-0 overflow-hidden will-change-transform"
-      >
+      <div ref={photoParallaxRef} className="absolute inset-0 overflow-hidden">
         {HERO_SWATCHES.map((swatch) => {
           const isActive = swatch.id === activeId;
           const isPrev = swatch.id === prevId && swatch.id !== activeId;
@@ -185,7 +183,7 @@ export function HeroSwatchSelector() {
                   ? { priority: true, fetchPriority: 'high' as const }
                   : { loading: 'eager' as const, fetchPriority: 'low' as const })}
                 sizes="100vw"
-                className="object-cover object-[96%_36%] sm:max-lg:origin-[100%_36%] sm:max-lg:scale-[1.30] sm:max-lg:object-[100%_36%] lg:object-[50%_50%]"
+                className="object-cover object-[72%_46%] sm:max-lg:object-[74%_46%] lg:object-[50%_50%]"
               />
             </div>
           );

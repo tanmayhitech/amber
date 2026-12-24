@@ -13,14 +13,27 @@ const OPTIONS: readonly { readonly code: DisplayCurrency; readonly label: string
 
 export function CurrencySwitcher() {
   const { currency, setCurrency } = useDisplayCurrency();
+  const active = OPTIONS.find((opt) => opt.code === currency) ?? OPTIONS[0]!;
 
   return (
-    <label className="inline-flex items-center">
+    <label className="relative inline-flex cursor-pointer items-center gap-1 text-[10px] leading-none font-medium tracking-[0.06em] text-white/85 transition-colors hover:text-copper-soft focus-within:ring-1 focus-within:ring-copper-soft tabular-nums sm:text-[10.5px]">
       <span className="sr-only">Display currency (checkout settles in INR)</span>
+      <span aria-hidden="true" className="inline-flex items-center gap-1">
+        <span>{active.label}</span>
+        <svg viewBox="0 0 10 6" className="h-[5px] w-[8px] opacity-75" fill="none">
+          <path
+            d="M1 1L5 5L9 1"
+            stroke="currentColor"
+            strokeWidth="1.4"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </span>
       <select
         value={currency}
         onChange={(e) => setCurrency(e.target.value as DisplayCurrency)}
-        className="min-h-[26px] cursor-pointer rounded-[2px] border border-white/18 bg-white/8 px-2.5 py-0.5 text-[10px] font-medium tracking-[0.06em] text-white outline-none hover:border-white/45 focus-visible:ring-2 focus-visible:ring-copper-soft tabular-nums"
+        className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
         aria-label="Select display currency"
       >
         {OPTIONS.map((opt) => (

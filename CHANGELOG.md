@@ -2,6 +2,97 @@
 
 All notable changes to the **Gatimaan Industries** e-commerce platform are documented here.
 
+## [0.9.17] — 2026-12-25 (Sleek Scrollbar, Obsidian GI Favicon, Mobile Accordions, Header/Footer Polish & Unified Add-to-Bag)
+
+### Changed
+
+- Replaced the chunky dark OS scrollbar with a whisper-thin `5px` transparent-track thumb (`globals.css`, arrow buttons hidden) so pages stay cleanly scrollable with zero visual edge bar.
+- Upgraded `public/icon.svg` from legacy blue `#18324B` to an Obsidian `#0E0E10` & brushed Champagne `#E8CF96` architectural `GI` monogram favicon (`?v=2` cache-bust in `src/app/layout.tsx`).
+- Added `MobileSectionAccordion.tsx` (`< md` collapsed by default, `md+` always open) wrapping **Product Description & Origin**, **How to Apply (3 Steps)**, **Customer Reviews (4.9 ★)**, and **FAQ & Plant Desk** on finish pages so mobile shoppers only expand the sections they want while keeping the configurator, payment/origin strip, and companion cross-sells immediately accessible.
+- Unified every **Add to Bag** → **Added** button (`FinishBelowFoldDetails.tsx`, `FinishStickyMobileBar.tsx`, `FlagshipProductsSection.tsx`, `AddToBagButton.tsx`, `globals.css`) with `.btn-primary-lux` / `.is-added`, `relative z-10` text stacking, fixed `min-w` (zero width jump), and zero tick glyphs.
+- Refined mobile header (`SiteHeader.tsx`, `BagCountLink.tsx`, `MobileNavToggle.tsx` with exact `top-[89px] sm:top-[101px]` drawer offset, borderless thin hamburger, compact `Bag` pill, and trade phone line inside drawer) and mobile footer (`SiteFooter.tsx` `pb-20 lg:pb-12` clearance and balanced payment badge max width).
+
+## [0.9.16] — 2026-12-25 (De-duplicated Series Titles, Applications Copy, Origin 'India' & Sleek Global Top Bar)
+
+### Changed
+
+- Removed 3× repetition of `Steel Coat® Mirror Gloss` / `PVD Matte` / `Antique Series` on finish pages: breadcrumb shortened to `Home / Finishes / Mirror Gloss` (`collections/[slug]/page.tsx`), description eyebrow simplified to `Product Description` (`FinishBelowFoldDetails.tsx`), keeping the full series name exclusively above the configurator shade title.
+- Simplified **Country of Origin** value to `India` and added family-specific **Applications** (`railings, lift jambs, hotel lobbies, entrance gates & signage`, etc.) inside both the Description copy and the `<dl>` specification ledger (`FinishBelowFoldDetails.tsx`).
+- Refined the top Obsidian utility bar (`SiteHeader.tsx`) into a calm global bar (`Factory-Direct · Made in India · Worldwide Export`, hairline vertical divider, borderless phone link & borderless `CurrencySwitcher.tsx`).
+
+## [0.9.15] — 2026-12-25 (De-cluttered Description, Country of Origin Ledger & Balanced Global Payment Strip)
+
+### Changed
+
+- Collapsed the redundant multi-row description highlights + 4-column trust box stack into two calm sections in `FinishBelowFoldDetails.tsx`: (1) an editorial **Product Description** paired with a non-stretching (`lg:self-start`) 5-row **Origin & Specifications Ledger** featuring explicit **Country of Origin (`Made in India · Kanpur, UP`)**, pack sizes, metal compatibility, domestic GST billing, and international export (`TDS / MSDS on request`); and (2) one slim single-line **Verification & Payment Strip** directly underneath (`Made in India · Factory-Direct from Kanpur · 256-bit SSL Checkout`).
+- Reordered `PaymentTrustBadges.tsx` to lead with globally recognized **Visa** & **Mastercard** first (followed by Razorpay, UPI, RuPay, NetBanking) and switched mobile layout to a balanced `grid-cols-3` (`3 + 3` symmetric rows, eliminating the `5 + 1` orphan plaque).
+
+## [0.9.14] — 2026-12-25 (Editorial Process Photography, Global Description, Payment Badges & 1:1 Companion Cards)
+
+### Changed
+
+- Replaced the vector SVG process graphic (`ApplicationStepSvgs.tsx` removed) with a crisp `1344×507` `AVIF 4:4:4` studio photograph (`public/preview/process-steps-v1.avif`, `19.8 KB`) showing a single continuous SS 304 handrail transforming from cloth-wiped steel through HVLP spray mist into mirror-gloss 24K gold (`ApplicationProcessIllustrations.tsx`).
+- Upgraded the **Product Description** in `FinishBelowFoldDetails.tsx` with family-specific global Steel Coat™ positioning inspired by `gatimaanindustries.com` (decorative polyurethane spray-PVD alternative, UV & weather shield, scratch & rust armor, multi-metal formula, and `INR / USD / AED / EUR / GBP` display preview with Kanpur export desk note).
+- Added clean vector **PaymentTrustBadges** (`Razorpay`, `UPI`, `Visa`, `Mastercard`, `RuPay`, `NetBanking`) directly under **Manufacturer verification** (below Product Description) and in `SiteFooter.tsx` (`checkout settles in INR · export enquiries welcome`).
+- Replaced the squashed horizontal companion cards with stately full-bleed `aspect-square` top-image cards matching `FlagshipProductsSection.tsx` (zero grey sidebars, clean SKU tag, bottom surface footer with price + compact `.btn-primary-lux` `Add to Bag`; horizontal snap strip on mobile, balanced 3-column grid on `sm+`).
+
+## [0.9.13] — 2026-12-25 (Verification Below Description, Compact Side-by-Side Bottle Cards, Full-Width Mobile Diagram & Global Scrollbar Fix)
+
+### Changed
+
+- Moved the `Manufacturer verification` bar (`Kanpur Plant Direct`, `15-Min Touch-Dry`, `48-Hr Dispatch`, `100% GST Billing`) directly below the **Product Description** section in `FinishBelowFoldDetails.tsx`.
+- Redesigned `Recommended Protection & Prep` into compact horizontal bordered cards (`1:1` edge-to-edge full-bleed bottle on left + clean SKU/price/title/CTA on right) — eliminating every grey side-seam while keeping caps and bases intact and cutting vertical scroll dramatically.
+- Removed `min-w-[680px]` on `UnifiedProcessIllustrationSvg` (`ApplicationStepSvgs.tsx`) so all 3 continuous stages (`Prep → Spray → Shield`) fit cleanly inside `390px` mobile screens with zero clipping.
+- Aligned all 3 review card attribution footers on one clean baseline (`FinishReviewsSection.tsx`) and added `overflow-x: clip` to `html, body` in `globals.css` to remove the desktop horizontal scrollbar globally.
+
+## [0.9.12] — 2026-12-24 (Unified Continuous Process Diagram, Improved Photo Reviews, Clean Pack Pills & Description Section)
+
+### Changed
+
+- Unified `ApplicationProcessIllustrations.tsx` and `ApplicationStepSvgs.tsx` into ONE continuous horizontal 3-stage handrail illustration (`01 Clean & Prep → 02 Spray Gold → 03 Seal Clear Lock`) across a single seamless bar with open hairline step copy underneath.
+- Restored the stronger `4.9` summary + 3 photo review card layout in `FinishReviewsSection.tsx` with cleaner restraint (`lg:self-start`, no floating photo pill stickers or initials avatars, inline shade dot metadata, full untruncated reviewer role lines, tick-free `Helpful` state).
+- Removed `500 ml (2 pcs) · GST incl.` beside the price in `FinishRangeConfigurator.tsx`, added breathing space in the header/price/summary block, stripped prices from inside `Pack Size` pills in `FinishBuyActions.tsx`, and added a clean open **Product Description & Pack Details** section in `FinishBelowFoldDetails.tsx`.
+
+## [0.9.11] — 2026-12-24 (Single-Photo Application Spread & Minimal Editorial Reviews)
+
+### Changed
+
+- Replaced the 3 robotic SVG wireframe cards in `ApplicationProcessIllustrations.tsx` with one full-bleed architectural lobby photograph (`/preview/space-lobby-hq.webp`, zero overlays) paired with an open, borderless numbered 3-step list (`01–03`).
+- Stripped excessive boxes, progress bars, duplicate photos, pill stickers, initials avatars, and `Helpful` buttons from `FinishReviewsSection.tsx` — replacing them with a calm inline `4.9` header row and 3 open hairline-divided testimonial columns.
+
+## [0.9.10] — 2026-12-24 (Tick-Free Added State, Flush Gallery Alignment, Seamless Bottle Cards & Zero Desktop Horizontal Scroll)
+
+### Fixed
+
+- Removed the `✓` checkmark glyph from `Added to Bag` / `Added` confirmation states across `FinishBuyActions.tsx`, `FinishStickyMobileBar.tsx`, `FinishBelowFoldDetails.tsx`, and `FlagshipProductsSection.tsx` (plus unused `.check-reveal` CSS in `globals.css`).
+- Added `overflow-x-clip` on `FinishBelowFoldDetails.tsx` to eliminate the `~1.6px` desktop horizontal scrollbar on finish range pages.
+- Blended companion bottle backdrops seamlessly (`#CFD4D9 → #DCE0E5 → #E3E6EA`, `object-contain` without inner padding seam) so full caps and bases render cleanly.
+- Aligned desktop gallery bottom flush with the right buy-box bottom (`lg:h-[456px]` / `lg:h-[430px]` in `FinishSampleGallery.tsx`) and widened `Quantity` stepper buttons to `44px` (`w-11`) plus `min-h-[40px]` bottom links for stronger mobile touch targets (`FinishBuyActions.tsx`).
+
+## [0.9.9] — 2026-12-24 (Machined Quantity Stepper, Brushed-Gold Hairline CTA Animation & Cleaner Gallery)
+
+### Changed
+
+- Removed the extra preview caption line below thumbnails in `FinishSampleGallery.tsx` and balanced main gallery height (`lg:h-[404px]` / `lg:h-[378px]`).
+- Upgraded `Quantity` in `FinishBuyActions.tsx` into a hairline-divided stone-and-white machined stepper with tactile press detent and kinetic `qty-pop` numeral roll animation.
+- Upgraded `.btn-primary-lux` in `globals.css` with a layered satin Obsidian silk gradient, diagonal champagne light sheen sweep (`::before`), center-expanding brushed-gold bottom hairline trace (`::after`), weighted press detent, and smooth emerald `.is-added` + `check-reveal` confirmation state across `FinishBuyActions.tsx` and `FinishStickyMobileBar.tsx`.
+
+## [0.9.8] — 2026-12-24 (Machined PVD Swatch Discs, Inline Pack Prices, Laptop Above-the-Fold Fit & Full Bottle Framing)
+
+### Changed
+
+- Replaced glossy radial-blob swatch spheres with machined linear metallic PVD finish discs (`buildShadeOrbBackground` in `finish-range-meta.ts`) and balanced hairline ring selection in `FinishShadePicker.tsx`.
+- Added visible inline prices directly inside every `Pack Size` selector (`500 ml / ₹1,749`, `1 Ltr / ₹2,899`, `5 Ltr / ₹11,999`, or `Trade rate`/`Bulk rate`), plus contextual `Request 5 Ltr Bulk Rate →` B2B copy when `5 Ltr` is selected (`FinishBuyActions.tsx`).
+- Compacted desktop configurator vertical rhythm (`FinishRangeConfigurator.tsx`, `FinishSampleGallery.tsx`, `FinishShadePicker.tsx`, `FinishBuyActions.tsx`) so the entire buy box — including `ADD TO BAG` and `Order on WhatsApp →` — fits comfortably above the fold on `1366×768` / `1440×800` laptops, with an honest digital-preview caption balancing the left column baseline.
+- Switched companion product cards in `FinishBelowFoldDetails.tsx` to `object-contain` so tall bottle caps and bases never get cropped.
+
+## [0.9.7] — 2026-12-24 (Ultra-Sharp 1920×1080 AVIF 4:4:4 Hero Assets & Subpixel CSS Blur Fixes)
+
+### Changed
+
+- Replaced the blurry, over-sharpened `1344×756` WebP hero images (`hero-v2-*.webp`) with deep-focus `f/11` `1920×1080` `AVIF 4:4:4` (`effort: 6`, `q=62`) pixel-locked color variants (`hero-v3-{gold,rose,copper,black}.avif`, `310.6 KB` total) featuring a bold brushed-steel-to-PVD handrail sweep against wide fluted stone ribs.
+- Removed permanent `will-change-transform` GPU compositing at rest, fractional `scale()` scroll blur, and tablet `scale-[1.30]` zooming in `HeroSwatchSelector.tsx`, using integer-pixel vertical parallax only during scroll and centered `object-[72%_46%]` mobile framing so the silver-to-PVD transformation stays tack-sharp across phones, tablets, and desktop monitors.
+
 ## [0.9.6] — 2026-12-23 (Mobile Carousel Overflow, Sticky Footer Clearance, Spacing & Touch Ergonomics)
 
 ### Fixed

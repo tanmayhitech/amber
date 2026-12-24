@@ -34,12 +34,13 @@ export function FinishBuyActions({
   onChangeQuantity,
   onAddToBag,
 }: FinishBuyActionsProps) {
+  const isBulkSelected = activePack.id === '5ltr';
+
   return (
     <>
-      <div className="mt-4">
-        <div className="flex items-baseline justify-between gap-2 text-xs">
+      <div className="mt-3.5">
+        <div className="text-xs">
           <span className="font-semibold tracking-[0.08em] text-muted uppercase">Pack Size</span>
-          <span className="text-[11px] text-muted sm:hidden">{activePack.note}</span>
         </div>
         <div role="radiogroup" aria-label="Pack size" className="mt-2 grid grid-cols-3 gap-2.5">
           {packOptions.map((pack) => {
@@ -51,10 +52,10 @@ export function FinishBuyActions({
                 role="radio"
                 aria-checked={on}
                 onClick={() => onSelectPack(pack.id)}
-                className={`h-11 cursor-pointer rounded-[3px] border px-3 text-xs font-semibold transition-all duration-150 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink sm:h-10 ${
+                className={`h-11 cursor-pointer rounded-[3px] border px-3 text-xs font-semibold transition-all duration-150 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink sm:h-10.5 ${
                   on
                     ? 'border-ink bg-white text-ink ring-1 ring-ink'
-                    : 'border-[#D5D1C8] bg-white text-ink/80 hover:border-ink hover:bg-surface/60 hover:text-ink'
+                    : 'border-[#D5D1C8] bg-white text-ink/85 hover:border-ink hover:bg-surface/60 hover:text-ink'
                 }`}
               >
                 {pack.label}
@@ -64,32 +65,35 @@ export function FinishBuyActions({
         </div>
       </div>
 
-      <div ref={ctaBlockRef} className="mt-4">
+      <div ref={ctaBlockRef} className="mt-3">
         <div className="flex items-stretch gap-2.5">
+          {/* Machined hairline-divided quantity dial */}
           <div
             aria-label="Quantity"
-            className="inline-flex h-12 shrink-0 items-center overflow-hidden rounded-[3px] border border-line bg-white"
+            className="inline-flex h-12 shrink-0 items-stretch overflow-hidden rounded-[3px] border border-[#D8D3C9] bg-surface/60 shadow-[inset_0_1px_0_rgba(255,255,255,0.7)] divide-x divide-[#E3DED5]"
           >
             <button
               type="button"
               aria-label="Decrease quantity"
               disabled={quantity <= COMMERCE_CONFIG.minCartQty}
               onClick={() => onChangeQuantity(Math.max(COMMERCE_CONFIG.minCartQty, quantity - 1))}
-              className="h-full w-10 cursor-pointer text-sm font-semibold text-ink transition-colors duration-150 hover:bg-surface hover:text-copper active:bg-line/50 disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-white disabled:hover:text-ink"
+              className="group flex h-full w-11 cursor-pointer items-center justify-center text-[15px] font-medium text-ink transition-colors duration-150 hover:bg-white hover:text-copper active:bg-[#EFECE5] disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-ink"
             >
-              −
+              <span className="transition-transform duration-150 group-active:scale-90">−</span>
             </button>
-            <span className="w-8 text-center text-xs font-bold text-ink tabular-nums">
-              {quantity}
+            <span className="flex w-9 items-center justify-center overflow-hidden bg-white text-[13px] font-semibold text-ink tabular-nums">
+              <span key={quantity} className="qty-pop">
+                {quantity}
+              </span>
             </span>
             <button
               type="button"
               aria-label="Increase quantity"
               disabled={quantity >= COMMERCE_CONFIG.maxCartQty}
               onClick={() => onChangeQuantity(Math.min(COMMERCE_CONFIG.maxCartQty, quantity + 1))}
-              className="h-full w-10 cursor-pointer text-sm font-semibold text-ink transition-colors duration-150 hover:bg-surface hover:text-copper active:bg-line/50 disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-white disabled:hover:text-ink"
+              className="group flex h-full w-11 cursor-pointer items-center justify-center text-[15px] font-medium text-ink transition-colors duration-150 hover:bg-white hover:text-copper active:bg-[#EFECE5] disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-ink"
             >
-              +
+              <span className="transition-transform duration-150 group-active:scale-90">+</span>
             </button>
           </div>
 
@@ -97,39 +101,45 @@ export function FinishBuyActions({
             <button
               type="button"
               onClick={onAddToBag}
-              className={`flex h-12 flex-1 cursor-pointer items-center justify-center rounded-[3px] px-6 text-xs font-bold tracking-[0.08em] text-white uppercase focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
-                isJustAdded
-                  ? 'bg-[#185637] shadow-[0_6px_16px_rgba(24,86,55,0.28)] transition-all duration-200'
-                  : 'btn-primary-lux'
+              className={`btn-primary-lux flex h-12 flex-1 cursor-pointer items-center justify-center rounded-[3px] px-6 text-[11.5px] font-bold tracking-[0.11em] uppercase focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
+                isJustAdded ? 'is-added' : ''
               }`}
             >
-              {isJustAdded
-                ? 'Added to Bag ✓'
-                : quantity > 1
-                  ? `Add to Bag · ${formattedLineTotal}`
-                  : 'Add to Bag'}
+              <span className="relative z-10 inline-flex items-center">
+                {isJustAdded ? (
+                  <span key="ok" className="qty-pop">
+                    Added to Bag
+                  </span>
+                ) : quantity > 1 ? (
+                  <span>Add to Bag · {formattedLineTotal}</span>
+                ) : (
+                  <span>Add to Bag</span>
+                )}
+              </span>
             </button>
           ) : (
             <a
               href={waHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-primary-lux flex h-12 flex-1 items-center justify-center rounded-[3px] px-6 text-xs font-bold tracking-[0.08em] uppercase focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+              className="btn-primary-lux flex h-12 flex-1 items-center justify-center rounded-[3px] px-6 text-[11.5px] font-bold tracking-[0.11em] uppercase focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
             >
-              Get Rate on WhatsApp →
+              <span className="relative z-10">
+                {isBulkSelected ? 'Request 5 Ltr Rate →' : 'Get Rate on WhatsApp →'}
+              </span>
             </a>
           )}
         </div>
 
-        <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs">
           {lineTotalPaise !== null ? (
             <a
               href={waHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="group -mx-2 inline-flex min-h-[38px] items-center gap-1 rounded-[2px] px-2 py-1.5 font-medium text-[#185637] transition-colors duration-150 hover:bg-[#F2FAF5]"
+              className="group -mx-2 inline-flex min-h-[40px] items-center gap-1 rounded-[2px] px-2 py-1 font-medium text-[#185637] transition-colors duration-150 hover:bg-[#F2FAF5]"
             >
-              <span>Order on WhatsApp</span>
+              <span>{isBulkSelected ? 'Request 5 Ltr Bulk Rate' : 'Order on WhatsApp'}</span>
               <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">
                 →
               </span>
@@ -137,7 +147,7 @@ export function FinishBuyActions({
           ) : (
             <Link
               href="/contact#bulk"
-              className="group -mx-2 inline-flex min-h-[38px] items-center gap-1 rounded-[2px] px-2 py-1.5 font-medium text-muted transition-colors duration-150 hover:bg-surface hover:text-ink"
+              className="group -mx-2 inline-flex min-h-[40px] items-center gap-1 rounded-[2px] px-2 py-1 font-medium text-muted transition-colors duration-150 hover:bg-surface hover:text-ink"
             >
               <span>Request GST Quote</span>
               <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">
@@ -149,7 +159,7 @@ export function FinishBuyActions({
           {bagCount > 0 && (
             <Link
               href="/cart"
-              className="group -mx-2 inline-flex min-h-[38px] items-center gap-1 rounded-[2px] px-2 py-1.5 font-semibold text-ink transition-colors duration-150 hover:bg-surface hover:text-copper tabular-nums"
+              className="group -mx-2 inline-flex min-h-[40px] items-center gap-1 rounded-[2px] px-2 py-1 font-semibold text-ink transition-colors duration-150 hover:bg-surface hover:text-copper tabular-nums"
             >
               <span>View Bag ({bagCount})</span>
               <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">

@@ -1,13 +1,14 @@
 import Link from 'next/link';
 import { StoreImage } from '@/components/media/StoreImage';
+import { PaymentTrustBadges } from '@/components/store/PaymentTrustBadges';
 import { BRAND_CONFIG } from '@/config/brand';
 
 export function SiteFooter() {
   return (
     <div className="relative z-10">
-      {/* Main Obsidian Footer (2-column compact layout on mobile) */}
-      <footer className="border-t-2 border-brass bg-navy py-10 text-[#ECEAE5] sm:py-13">
-        <div className="mx-auto grid max-w-[1260px] grid-cols-2 gap-x-6 gap-y-8 px-4 sm:px-8 lg:grid-cols-[1fr_1fr_1.2fr_1.1fr] lg:gap-9">
+      {/* Main Obsidian Footer (balanced, breathable mobile layout) */}
+      <footer className="border-t-2 border-brass bg-navy pt-10 pb-20 text-[#ECEAE5] sm:py-13 lg:pb-12">
+        <div className="mx-auto grid max-w-[1260px] grid-cols-2 gap-x-6 gap-y-7 px-5 sm:px-8 lg:grid-cols-[1fr_1fr_1.2fr_1.1fr] lg:gap-9">
           <div>
             <h2 className="mb-2.5 font-display text-[12px] font-semibold tracking-[0.05em] text-copper-soft uppercase sm:mb-3.5 sm:text-[12.5px]">
               Products
@@ -137,6 +138,13 @@ export function SiteFooter() {
               <div>© {BRAND_CONFIG.name} · Kanpur, India</div>
             </div>
           </div>
+        </div>
+
+        <div className="mx-auto mt-8 flex max-w-[1260px] flex-col gap-3.5 border-t border-white/10 px-5 pt-6 sm:mt-9 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+          <p className="text-[11px] leading-relaxed text-[#B9B6AE]">
+            Accepted payments via Razorpay · Checkout settles in INR · Export enquiries welcome
+          </p>
+          <PaymentTrustBadges variant="dark" className="max-w-[340px] sm:max-w-none" />
         </div>
       </footer>
     </div>

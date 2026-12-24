@@ -132,22 +132,19 @@ export function resolveFinishFamilyBySlug(slug: string): FinishFamilyKind | null
 export function buildShadeOrbBackground(shade: FinishShade, family: FinishFamilyKind): string {
   if (family === 'glossy') {
     return [
-      'radial-gradient(ellipse 36% 24% at 30% 21%, rgba(255,255,255,0.88) 0%, rgba(255,255,255,0.20) 56%, rgba(255,255,255,0) 100%)',
-      'radial-gradient(ellipse 52% 24% at 64% 82%, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0) 76%)',
-      `radial-gradient(circle at 36% 32%, ${shade.highlightHex} 0%, ${shade.midHex} 50%, ${shade.shadowHex} 92%)`,
+      'linear-gradient(125deg, rgba(255,255,255,0.42) 0%, rgba(255,255,255,0.06) 24%, rgba(255,255,255,0) 40%, rgba(255,255,255,0.34) 50%, rgba(255,255,255,0) 64%, rgba(0,0,0,0.20) 100%)',
+      `linear-gradient(145deg, ${shade.highlightHex} 0%, ${shade.midHex} 52%, ${shade.shadowHex} 100%)`,
     ].join(', ');
   }
   if (family === 'matte') {
     return [
-      'radial-gradient(circle at 36% 30%, rgba(255,255,255,0.24) 0%, rgba(255,255,255,0) 62%)',
-      'repeating-linear-gradient(135deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, rgba(0,0,0,0.025) 1px, rgba(0,0,0,0.025) 2px)',
-      `radial-gradient(circle at 35% 32%, ${shade.highlightHex} 0%, ${shade.midHex} 58%, ${shade.shadowHex} 100%)`,
+      'repeating-linear-gradient(135deg, rgba(255,255,255,0.035) 0px, rgba(255,255,255,0.035) 1px, rgba(0,0,0,0.03) 1px, rgba(0,0,0,0.03) 2px)',
+      `linear-gradient(135deg, ${shade.highlightHex} 0%, ${shade.midHex} 56%, ${shade.shadowHex} 100%)`,
     ].join(', ');
   }
   return [
-    'radial-gradient(circle at 30% 24%, rgba(255,255,255,0.44) 0%, rgba(255,255,255,0) 42%)',
-    'repeating-linear-gradient(90deg, rgba(255,255,255,0.05) 0px, rgba(255,255,255,0.05) 1px, rgba(0,0,0,0.04) 1px, rgba(0,0,0,0.04) 2px)',
-    `radial-gradient(circle at 34% 30%, ${shade.highlightHex} 0%, ${shade.midHex} 56%, ${shade.shadowHex} 100%)`,
+    'repeating-linear-gradient(90deg, rgba(255,255,255,0.055) 0px, rgba(255,255,255,0.055) 1px, rgba(0,0,0,0.045) 1px, rgba(0,0,0,0.045) 2px)',
+    `linear-gradient(135deg, ${shade.highlightHex} 0%, ${shade.midHex} 54%, ${shade.shadowHex} 100%)`,
   ].join(', ');
 }
 

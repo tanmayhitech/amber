@@ -100,11 +100,19 @@ export function FlagshipProductCardView({ product }: { readonly product: Flagshi
         <button
           type="button"
           onClick={handleAdd}
-          className={`btn-primary-lux min-h-[42px] shrink-0 cursor-pointer rounded-[2px] px-4 py-2 text-[11px] font-semibold tracking-[0.05em] whitespace-nowrap uppercase focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink lg:min-h-[36px] lg:px-3.5 ${
-            added ? '!bg-[#185637] !bg-none' : ''
+          className={`btn-primary-lux min-h-[40px] min-w-[108px] shrink-0 cursor-pointer rounded-[2px] px-4 py-2 text-[11px] font-semibold tracking-[0.05em] whitespace-nowrap uppercase focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink lg:min-h-[36px] lg:px-3.5 ${
+            added ? 'is-added' : ''
           }`}
         >
-          {added ? 'Added ✓' : 'Add to Bag'}
+          <span className="relative z-10 inline-flex items-center justify-center">
+            {added ? (
+              <span key="ok" className="qty-pop">
+                Added
+              </span>
+            ) : (
+              <span>Add to Bag</span>
+            )}
+          </span>
         </button>
       </div>
     </article>

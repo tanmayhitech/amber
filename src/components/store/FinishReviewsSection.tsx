@@ -25,10 +25,10 @@ export function FinishReviewsSection({ family }: { readonly family: FinishFamily
   return (
     <section
       aria-label="Customer reviews preview"
-      className="border-b border-line bg-surface py-10 sm:py-12"
+      className="border-b border-line bg-surface py-11 sm:py-14"
     >
       <div className="mx-auto max-w-[1260px] px-4 sm:px-8">
-        <div className="mb-6 flex flex-wrap items-end justify-between gap-4 sm:mb-7">
+        <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="text-[11px] font-semibold tracking-[0.14em] text-copper uppercase">
               Field Feedback &amp; Installations
@@ -46,7 +46,7 @@ export function FinishReviewsSection({ family }: { readonly family: FinishFamily
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[0.82fr_2.18fr] lg:gap-6">
+        <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[0.78fr_2.22fr] lg:gap-6">
           <aside className="flex flex-row items-center justify-between gap-4 rounded-[4px] border border-line bg-white px-5 py-4 lg:flex-col lg:items-stretch lg:gap-5 lg:p-5">
             <div>
               <div className="flex items-end gap-3">
@@ -84,17 +84,17 @@ export function FinishReviewsSection({ family }: { readonly family: FinishFamily
             <div className="hidden space-y-2 border-t border-line pt-3.5 text-xs text-muted lg:block">
               <p className="flex items-center gap-2 font-medium text-ink">
                 <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-copper" aria-hidden="true" />
-                Zero dismantling required on site
+                Zero dismantling on site
               </p>
               <p className="flex items-center gap-2 font-medium text-ink">
                 <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-copper" aria-hidden="true" />
-                HSN GST invoice per Kanpur shipment
+                HSN GST invoice per shipment
               </p>
             </div>
-            <span className="text-[11px] font-medium text-muted lg:hidden">Swipe reviews →</span>
+            <span className="text-[11px] font-medium text-muted lg:hidden">Swipe →</span>
           </aside>
 
-          <div className="-mx-4 flex snap-x snap-mandatory gap-3.5 overflow-x-auto px-4 pb-2 no-scrollbar md:mx-0 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:px-0 md:pb-0">
+          <div className="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 no-scrollbar md:mx-0 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:px-0 md:pb-0">
             {entries.map((item) => {
               const shade =
                 rangeConfig.shades.find((s) => s.code === item.shadeCode) ?? rangeConfig.shades[0]!;
@@ -102,7 +102,7 @@ export function FinishReviewsSection({ family }: { readonly family: FinishFamily
               return (
                 <article
                   key={item.id}
-                  className="flex w-[80vw] max-w-[330px] shrink-0 snap-start flex-col overflow-hidden rounded-[4px] border border-line bg-white shadow-[0_2px_10px_rgba(14,14,16,0.03)] md:w-auto md:max-w-none md:shrink"
+                  className="flex w-[80vw] max-w-[330px] shrink-0 snap-start flex-col overflow-hidden rounded-[4px] border border-line bg-white shadow-[0_2px_10px_rgba(14,14,16,0.03)] transition-shadow hover:shadow-[0_10px_24px_rgba(14,14,16,0.06)] md:w-auto md:max-w-none md:shrink"
                 >
                   <div className="relative aspect-[16/10] overflow-hidden bg-navy-deep">
                     <StoreImage
@@ -112,54 +112,49 @@ export function FinishReviewsSection({ family }: { readonly family: FinishFamily
                       sizes="(max-width: 768px) 82vw, 26vw"
                       className="object-cover"
                     />
-                    <span className="absolute bottom-2.5 left-2.5 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-2.5 py-1 text-[10.5px] font-semibold text-ink shadow-sm backdrop-blur-xs">
-                      <span
-                        aria-hidden="true"
-                        className="h-3 w-3 rounded-full ring-1 ring-black/15"
-                        style={{ background: buildShadeOrbBackground(shade, family) }}
-                      />
-                      {shade.code} · {shade.name}
-                    </span>
                   </div>
 
-                  <div className="flex flex-1 flex-col justify-between p-4 sm:p-5">
+                  <div className="flex flex-1 flex-col justify-between p-4.5 sm:p-5">
                     <div>
                       <div className="flex items-center justify-between gap-2">
                         <div className="flex items-center gap-0.5 text-brass" aria-hidden="true">
                           {Array.from({ length: 5 }).map((_, i) => (
-                            <Star key={i} className="h-3.5 w-3.5 fill-current" />
+                            <Star key={i} className="h-3 w-3 fill-current" />
                           ))}
                         </div>
-                        <span className="text-[10.5px] font-medium text-muted">{item.tag}</span>
+                        <span className="inline-flex items-center gap-1.5 text-[10.5px] font-medium text-muted">
+                          <span
+                            aria-hidden="true"
+                            className="h-2 w-2 rounded-full ring-1 ring-black/15"
+                            style={{ background: buildShadeOrbBackground(shade, family) }}
+                          />
+                          {shade.code} · {shade.name}
+                        </span>
                       </div>
-                      <h3 className="mt-2 font-display text-sm font-bold text-ink">{item.title}</h3>
-                      <p className="mt-1.5 text-xs leading-relaxed text-muted">{item.body}</p>
+
+                      <h3 className="mt-2.5 font-display text-[14.5px] leading-snug font-bold text-ink">
+                        {item.title}
+                      </h3>
+                      <p className="mt-1.5 text-[12.5px] leading-relaxed text-muted">{item.body}</p>
                     </div>
 
-                    <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3">
-                      <div className="flex min-w-0 items-center gap-2">
-                        <span
-                          aria-hidden="true"
-                          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-surface text-[10.5px] font-bold text-ink"
-                        >
-                          {item.initials}
-                        </span>
-                        <div className="min-w-0 text-[11px] leading-snug">
-                          <p className="font-semibold text-ink">{item.reviewer}</p>
-                          <p className="text-muted">{item.role}</p>
-                        </div>
+                    <div className="mt-4 flex items-center justify-between gap-3 border-t border-line pt-3">
+                      <div className="min-w-0 text-[11px] leading-snug">
+                        <p className="truncate font-semibold text-ink">{item.reviewer}</p>
+                        <p className="truncate text-muted">{item.role.split(' · ').slice(-1)[0]}</p>
                       </div>
 
                       <button
                         type="button"
+                        aria-pressed={isHelpful}
                         onClick={() => toggleHelpful(item.id)}
-                        className={`inline-flex min-h-[34px] shrink-0 cursor-pointer items-center rounded-[2px] border px-2.5 py-1 text-[10.5px] font-semibold transition-all duration-150 active:scale-[0.97] ${
+                        className={`inline-flex min-h-[34px] shrink-0 cursor-pointer items-center rounded-[2px] border px-2.5 text-[10.5px] font-semibold transition-all duration-150 active:scale-[0.97] ${
                           isHelpful
                             ? 'border-ink bg-navy-deep text-white'
                             : 'border-line text-muted hover:border-ink hover:bg-surface hover:text-ink'
                         }`}
                       >
-                        {isHelpful ? 'Helpful ✓' : 'Helpful'}
+                        Helpful
                       </button>
                     </div>
                   </div>

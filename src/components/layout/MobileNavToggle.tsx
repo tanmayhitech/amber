@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { BRAND_CONFIG } from '@/config/brand';
 
 const MOBILE_QUICK_RANGES = [
   { label: 'Mirror Gloss (25)', href: '/collections/pvd-glossy' },
@@ -39,13 +40,13 @@ export function MobileNavToggle() {
         aria-controls="mobile-nav-drawer"
         aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
         onClick={() => setOpen((v) => !v)}
-        className="inline-flex h-11 w-11 cursor-pointer items-center justify-center border border-black/14 text-ink transition-colors hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+        className="-mr-2 inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-[2px] text-ink transition-colors hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
       >
         <svg width="20" height="20" viewBox="0 0 18 18" fill="none" aria-hidden="true">
           {open ? (
-            <path d="M4 4l10 10M14 4L4 14" stroke="currentColor" strokeWidth="1.75" />
+            <path d="M4 4l10 10M14 4L4 14" stroke="currentColor" strokeWidth="1.5" />
           ) : (
-            <path d="M2.5 4.5h13M2.5 9h13M2.5 13.5h13" stroke="currentColor" strokeWidth="1.75" />
+            <path d="M2.5 5h13M2.5 9h13M2.5 13h13" stroke="currentColor" strokeWidth="1.5" />
           )}
         </svg>
       </button>
@@ -55,11 +56,11 @@ export function MobileNavToggle() {
           <div
             aria-hidden="true"
             onClick={() => setOpen(false)}
-            className="fixed inset-0 top-[92px] z-40 bg-black/25 sm:top-[96px]"
+            className="fixed inset-0 top-[89px] z-40 bg-black/25 sm:top-[101px]"
           />
           <div
             id="mobile-nav-drawer"
-            className="fixed inset-x-0 top-[92px] z-50 border-b border-line bg-white shadow-[0_18px_36px_rgba(14,14,16,0.18)] sm:top-[96px]"
+            className="fixed inset-x-0 top-[89px] z-50 border-b border-line bg-white shadow-[0_18px_36px_rgba(14,14,16,0.16)] sm:top-[101px]"
           >
             <nav aria-label="Mobile navigation" className="mx-auto max-w-[1260px] px-4 py-4">
               <p className="mb-2 text-[10px] font-semibold tracking-[0.12em] text-copper uppercase">
@@ -90,6 +91,15 @@ export function MobileNavToggle() {
                   </li>
                 ))}
               </ul>
+              <div className="mt-3 flex items-center justify-between border-t border-line pt-3 text-xs text-muted">
+                <span>Export &amp; Trade Desk</span>
+                <a
+                  href={`tel:${BRAND_CONFIG.phoneE164}`}
+                  className="font-semibold text-ink tabular-nums"
+                >
+                  {BRAND_CONFIG.phoneDisplay}
+                </a>
+              </div>
             </nav>
           </div>
         </>

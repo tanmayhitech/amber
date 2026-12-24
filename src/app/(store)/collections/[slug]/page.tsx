@@ -7,7 +7,6 @@ import { fetchPublicProductsByCategory } from '@/features/catalog/queries';
 import {
   COMPANION_CATEGORIES,
   FINISH_FAMILY_CARDS,
-  FINISH_RANGE_CONFIGS,
   FLAGSHIP_PRODUCTS,
   resolveFinishFamilyBySlug,
 } from '@/features/catalog/showcase';
@@ -33,7 +32,11 @@ export default async function CollectionPage({
   const interactiveFamily = products.length === 0 ? resolveFinishFamilyBySlug(slug) : null;
 
   if (interactiveFamily) {
-    const rangeConfig = FINISH_RANGE_CONFIGS[interactiveFamily];
+    const shortCrumbLabels = {
+      glossy: 'Mirror Gloss',
+      matte: 'PVD Matte',
+      antique: 'Antique Series',
+    } as const;
     return (
       <>
         <div className="mx-auto max-w-[1260px] px-4 pt-3 pb-8 sm:px-8 sm:pt-6 sm:pb-11">
@@ -42,7 +45,12 @@ export default async function CollectionPage({
               <Link href="/" className="hover:text-ink">
                 Home
               </Link>{' '}
-              / <span className="font-semibold text-ink">{rangeConfig.breadcrumbTitle}</span>
+              /{' '}
+              <Link href="/#finishes" className="hover:text-ink">
+                Finishes
+              </Link>{' '}
+              /{' '}
+              <span className="font-semibold text-ink">{shortCrumbLabels[interactiveFamily]}</span>
             </nav>
             <Link
               href="/#finishes"

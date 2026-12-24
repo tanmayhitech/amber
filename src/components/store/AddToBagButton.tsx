@@ -24,9 +24,21 @@ export function AddToBagButton({
       type="button"
       disabled={disabled}
       onClick={handleClick}
-      className="inline-flex h-11 w-full items-center justify-center bg-navy-deep px-5 text-xs font-semibold tracking-[0.08em] text-white uppercase transition-colors hover:bg-copper disabled:cursor-not-allowed disabled:bg-line disabled:text-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+      className={`btn-primary-lux inline-flex h-11 w-full cursor-pointer items-center justify-center rounded-[3px] px-5 text-xs font-semibold tracking-[0.08em] uppercase disabled:cursor-not-allowed disabled:bg-line disabled:bg-none disabled:text-muted disabled:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
+        added ? 'is-added' : ''
+      }`}
     >
-      {disabled ? 'Out of Stock' : added ? 'Added to Bag ✓' : 'Add to Bag'}
+      <span className="relative z-10 inline-flex items-center justify-center">
+        {disabled ? (
+          'Out of Stock'
+        ) : added ? (
+          <span key="ok" className="qty-pop">
+            Added to Bag
+          </span>
+        ) : (
+          'Add to Bag'
+        )}
+      </span>
     </button>
   );
 }

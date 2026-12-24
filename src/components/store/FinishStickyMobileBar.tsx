@@ -41,11 +41,19 @@ export function FinishStickyMobileBar({
         <button
           type="button"
           onClick={onAddToBag}
-          className={`h-11 shrink-0 cursor-pointer rounded-[3px] px-4.5 text-[11px] font-bold tracking-[0.06em] whitespace-nowrap text-white uppercase ${
-            isJustAdded ? 'bg-[#185637]' : 'btn-primary-lux'
+          className={`btn-primary-lux h-11 min-w-[116px] shrink-0 cursor-pointer rounded-[3px] px-4.5 text-[11px] font-bold tracking-[0.1em] whitespace-nowrap uppercase ${
+            isJustAdded ? 'is-added' : ''
           }`}
         >
-          {isJustAdded ? 'Added ✓' : 'Add to Bag'}
+          <span className="relative z-10 inline-flex items-center justify-center">
+            {isJustAdded ? (
+              <span key="ok" className="qty-pop">
+                Added
+              </span>
+            ) : (
+              <span>Add to Bag</span>
+            )}
+          </span>
         </button>
       </div>
     </div>

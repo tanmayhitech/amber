@@ -27,7 +27,8 @@ export const metadata: Metadata = {
   description:
     'Factory-direct Steel Coat™ PVD coatings and Glossic™ surface care engineered in Kanpur for SS 202, 304 & 316 railings, interiors, and trade.',
   icons: {
-    icon: '/icon.svg',
+    icon: [{ url: '/icon.svg?v=2', type: 'image/svg+xml' }],
+    apple: '/icon.svg?v=2',
   },
 };
 

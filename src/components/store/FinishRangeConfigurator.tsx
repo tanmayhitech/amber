@@ -105,8 +105,8 @@ export function FinishRangeConfigurator({ family }: { readonly family: FinishFam
   }
 
   return (
-    <section aria-label={`${rangeConfig.seriesBadge} product details`} className="mt-3 sm:mt-6">
-      <div className="grid grid-cols-1 items-start gap-5 sm:gap-8 lg:grid-cols-[1.06fr_0.94fr] lg:gap-14">
+    <section aria-label={`${rangeConfig.seriesBadge} product details`} className="mt-3 sm:mt-4.5">
+      <div className="grid grid-cols-1 items-start gap-5 sm:gap-7 lg:grid-cols-[1.06fr_0.94fr] lg:gap-12">
         <FinishSampleGallery
           samples={rangeConfig.gallerySamples}
           activeSample={activeSample}
@@ -125,7 +125,7 @@ export function FinishRangeConfigurator({ family }: { readonly family: FinishFam
             </span>
           </div>
 
-          <div className="mt-1 flex items-baseline justify-between gap-3 sm:mt-1.5 sm:block">
+          <div className="mt-2 flex items-baseline justify-between gap-3 sm:block">
             <h1 className="font-display text-[25px] leading-[1.12] font-bold tracking-[-0.025em] text-ink sm:text-[32px]">
               {activeShade.name}
             </h1>
@@ -147,28 +147,22 @@ export function FinishRangeConfigurator({ family }: { readonly family: FinishFam
             )}
           </div>
 
-          <div className="mt-2 hidden flex-wrap items-center gap-2.5 sm:flex">
+          <div className="mt-2.5 hidden items-baseline font-sans sm:flex">
             {unitAmount ? (
-              <div className={`flex items-baseline font-sans ${currencyGapClass}`}>
-                <span className="-translate-y-0.5 text-[13px] font-medium text-muted">
+              <div className={`flex items-baseline ${currencyGapClass}`}>
+                <span className="-translate-y-0.5 text-[14px] font-medium text-muted">
                   {unitCurrency}
                 </span>
-                <span className="text-[21px] leading-none font-medium tracking-tight text-ink tabular-nums">
+                <span className="text-[22px] leading-none font-medium tracking-tight text-ink tabular-nums">
                   {unitAmount}
                 </span>
               </div>
             ) : (
-              <span className="font-sans text-base font-medium text-ink">Quote on Request</span>
+              <span className="text-base font-medium text-ink">Quote on Request</span>
             )}
-            <span aria-hidden="true" className="h-3 w-px bg-line" />
-            <span className="text-xs text-muted">
-              {unitAmount && !activePack.note.toLowerCase().includes('gst')
-                ? `${activePack.note} · GST incl.`
-                : activePack.note}
-            </span>
           </div>
 
-          <p className="mt-1.5 text-[12.5px] leading-snug text-muted sm:mt-2 sm:text-[13.5px]">
+          <p className="mt-2.5 pb-1 text-[13px] leading-relaxed text-muted sm:mt-3 sm:pb-1.5 sm:text-[13.5px]">
             {activeShade.summary}
           </p>
 
