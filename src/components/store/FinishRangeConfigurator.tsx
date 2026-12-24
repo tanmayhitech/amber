@@ -105,8 +105,8 @@ export function FinishRangeConfigurator({ family }: { readonly family: FinishFam
   }
 
   return (
-    <section aria-label={`${rangeConfig.seriesBadge} product details`} className="mt-3 sm:mt-4.5">
-      <div className="grid grid-cols-1 items-start gap-5 sm:gap-7 lg:grid-cols-[1.06fr_0.94fr] lg:gap-12">
+    <section aria-label={`${rangeConfig.seriesBadge} product details`} className="mt-2.5 sm:mt-4.5">
+      <div className="grid grid-cols-1 items-start gap-4 sm:gap-7 lg:grid-cols-[1.06fr_0.94fr] lg:gap-12">
         <FinishSampleGallery
           samples={rangeConfig.gallerySamples}
           activeSample={activeSample}
@@ -117,26 +117,29 @@ export function FinishRangeConfigurator({ family }: { readonly family: FinishFam
 
         <div className="flex flex-col bg-white">
           <div className="flex items-center justify-between gap-3">
-            <p className="text-[10.5px] font-semibold tracking-[0.14em] text-copper uppercase sm:text-[11px]">
+            <p className="text-[11px] font-medium tracking-[0.12em] text-copper uppercase">
               {rangeConfig.seriesBadge}
             </p>
-            <span className="hidden rounded-[2px] border border-line bg-surface px-2 py-0.5 text-[10.5px] font-semibold tracking-[0.08em] text-ink tabular-nums sm:inline-flex">
+            <span className="hidden rounded-[2px] border border-line bg-surface px-2 py-0.5 text-[10.5px] font-medium tracking-[0.08em] text-ink tabular-nums sm:inline-flex">
               {activeShade.code}
             </span>
           </div>
 
-          <div className="mt-2 flex items-baseline justify-between gap-3 sm:block">
-            <h1 className="font-display text-[25px] leading-[1.12] font-bold tracking-[-0.025em] text-ink sm:text-[32px]">
+          <div className="mt-1.5 flex items-baseline justify-between gap-3 sm:mt-2 sm:block">
+            <h1
+              key={activeShade.code}
+              className="swatch-swap font-display text-[26px] leading-[1.12] font-bold tracking-[-0.025em] text-ink sm:text-[32px]"
+            >
               {activeShade.name}
             </h1>
             {unitAmount ? (
               <div
                 className={`flex shrink-0 items-baseline font-sans sm:hidden ${currencyGapClass}`}
               >
-                <span className="-translate-y-px text-xs font-medium text-muted">
+                <span className="-translate-y-px text-[13px] font-medium text-ink/70">
                   {unitCurrency}
                 </span>
-                <span className="text-[18px] font-medium tracking-tight text-ink tabular-nums">
+                <span className="text-[20px] leading-none font-semibold tracking-[-0.02em] text-ink tabular-nums">
                   {unitAmount}
                 </span>
               </div>
@@ -162,7 +165,10 @@ export function FinishRangeConfigurator({ family }: { readonly family: FinishFam
             )}
           </div>
 
-          <p className="mt-2.5 pb-1 text-[13px] leading-relaxed text-muted sm:mt-3 sm:pb-1.5 sm:text-[13.5px]">
+          <p
+            key={`${activeShade.code}-sum`}
+            className="swatch-swap mt-2.5 pb-1 text-[13px] leading-relaxed text-muted sm:mt-3 sm:pb-1.5 sm:text-[13.5px]"
+          >
             {activeShade.summary}
           </p>
 

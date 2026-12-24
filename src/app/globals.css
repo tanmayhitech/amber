@@ -24,12 +24,18 @@ html {
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(20, 20, 22, 0.2) transparent;
 }
 
 body {
   overflow-x: clip;
+}
+
+/* Firefox fallback only — lets Chromium render the pure arrow-less 5px thumb below */
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(20, 20, 22, 0.2) transparent;
+  }
 }
 
 /* Whisper-thin editorial scrollbar (hides chunky OS track & arrow buttons) */
@@ -60,15 +66,67 @@ html::-webkit-scrollbar-thumb:hover {
 /* --- Restrained Editorial Motion (GPU-only, zero flashy streaks) --- */
 .reveal-base {
   opacity: 0;
-  transform: translate3d(0, 12px, 0);
+  transform: translate3d(0, 18px, 0);
   transition:
-    opacity 440ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
-    transform 440ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+    opacity 620ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+    transform 620ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms);
 }
 
 .reveal-in {
   opacity: 1;
   transform: translate3d(0, 0, 0);
+}
+
+.accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 340ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 280ms ease;
+}
+
+.accordion-panel[data-open='true'] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.accordion-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+@media (min-width: 768px) {
+  .mobile-accordion-panel {
+    display: block;
+    opacity: 1;
+  }
+
+  .mobile-accordion-panel > .accordion-inner {
+    overflow: visible;
+  }
+}
+
+@media (max-width: 639px) {
+  .reveal-mobile-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes swatchSwap {
+  0% {
+    opacity: 0.45;
+    transform: translate3d(0, 4px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.swatch-swap {
+  animation: swatchSwap 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .btn-lux {

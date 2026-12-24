@@ -38,11 +38,17 @@ export function FinishBuyActions({
 
   return (
     <>
-      <div className="mt-3.5">
+      <div className="mt-2.5 sm:mt-3.5">
         <div className="text-xs">
-          <span className="font-semibold tracking-[0.08em] text-muted uppercase">Pack Size</span>
+          <span className="text-[11px] font-medium tracking-[0.09em] text-muted uppercase">
+            Pack Size
+          </span>
         </div>
-        <div role="radiogroup" aria-label="Pack size" className="mt-2 grid grid-cols-3 gap-2.5">
+        <div
+          role="radiogroup"
+          aria-label="Pack size"
+          className="mt-1.5 grid grid-cols-3 gap-2 sm:mt-2 sm:gap-2.5"
+        >
           {packOptions.map((pack) => {
             const on = pack.id === activePack.id;
             return (
@@ -52,10 +58,10 @@ export function FinishBuyActions({
                 role="radio"
                 aria-checked={on}
                 onClick={() => onSelectPack(pack.id)}
-                className={`h-11 cursor-pointer rounded-[3px] border px-3 text-xs font-semibold transition-all duration-150 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink sm:h-10.5 ${
+                className={`h-11 cursor-pointer rounded-[3px] border px-3 text-[12.5px] transition-all duration-150 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink sm:h-10.5 sm:text-xs ${
                   on
-                    ? 'border-ink bg-white text-ink ring-1 ring-ink'
-                    : 'border-[#D5D1C8] bg-white text-ink/85 hover:border-ink hover:bg-surface/60 hover:text-ink'
+                    ? 'border-ink bg-white font-semibold text-ink ring-1 ring-ink'
+                    : 'border-[#D5D1C8] bg-white font-medium text-ink/85 hover:border-ink hover:bg-surface/60 hover:text-ink'
                 }`}
               >
                 {pack.label}
@@ -159,7 +165,7 @@ export function FinishBuyActions({
           {bagCount > 0 && (
             <Link
               href="/cart"
-              className="group -mx-2 inline-flex min-h-[40px] items-center gap-1 rounded-[2px] px-2 py-1 font-semibold text-ink transition-colors duration-150 hover:bg-surface hover:text-copper tabular-nums"
+              className="group -mx-2 hidden min-h-[40px] items-center gap-1 rounded-[2px] px-2 py-1 font-medium text-ink transition-colors duration-150 hover:bg-surface hover:text-copper tabular-nums sm:inline-flex"
             >
               <span>View Bag ({bagCount})</span>
               <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">

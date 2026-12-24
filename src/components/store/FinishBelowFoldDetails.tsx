@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { StoreImage } from '@/components/media/StoreImage';
+import { Reveal } from '@/components/motion/Reveal';
 import { ApplicationProcessIllustrations } from '@/components/store/ApplicationProcessIllustrations';
 import { useDisplayCurrency } from '@/components/store/DisplayCurrencyContext';
 import { FinishFaqDeskSection } from '@/components/store/FinishFaqDeskSection';
@@ -67,79 +68,68 @@ export function FinishBelowFoldDetails({ family }: { readonly family: FinishFami
 
   return (
     <div className="w-full overflow-x-clip">
-      {/* Calm Editorial Product Description & Origin Ledger (accordion on mobile) */}
-      <MobileSectionAccordion
-        title="Product Description & Origin"
-        summary={`India · ${copy.applications}`}
-        className="border-t border-line md:border-t-0"
+      {/* Calm Editorial Product Description & Origin Ledger (always open on all viewports) */}
+      <section
+        aria-label="Product description and origin details"
+        className="border-t border-line bg-white py-10 sm:py-16 lg:py-20"
       >
-        <section
-          aria-label="Product description and origin details"
-          className="border-b border-line bg-white py-8 sm:py-14 md:border-t md:border-b-0"
-        >
-          <div className="mx-auto grid max-w-[1260px] grid-cols-1 gap-7 px-4 sm:px-8 lg:grid-cols-[1.08fr_0.92fr] lg:items-start lg:gap-16">
-            <div>
-              <p className="text-[11px] font-semibold tracking-[0.14em] text-copper uppercase">
-                Product Description
-              </p>
-              <h2 className="mt-2 font-display text-[22px] leading-tight font-bold tracking-[-0.02em] text-ink sm:text-[29px]">
-                {copy.headline}
-              </h2>
-              <p className="mt-3 max-w-[58ch] text-[13.5px] leading-[1.65] text-muted sm:text-[14px]">
-                {copy.body}
-              </p>
-              <p className="mt-3.5 text-[12px] leading-relaxed text-muted">
-                Display currencies:{' '}
-                <span className="font-medium text-ink">INR · USD · AED · EUR · GBP</span>. Online
-                orders settle in INR; international proforma &amp; wire invoices via export desk.
-              </p>
-            </div>
-
-            <dl className="divide-y divide-line border-t border-b border-line text-[12.5px] lg:self-start">
-              <div className="flex items-baseline justify-between gap-6 py-3">
-                <dt className="shrink-0 font-semibold text-ink">Country of Origin</dt>
-                <dd className="text-right text-muted">India</dd>
-              </div>
-              <div className="flex items-baseline justify-between gap-6 py-3">
-                <dt className="shrink-0 font-semibold text-ink">Applications</dt>
-                <dd className="text-right text-muted">{copy.applications}</dd>
-              </div>
-              <div className="flex items-baseline justify-between gap-6 py-3">
-                <dt className="shrink-0 font-semibold text-ink">Pack Sizes</dt>
-                <dd className="text-right text-muted tabular-nums">{packSummary}</dd>
-              </div>
-              <div className="flex items-baseline justify-between gap-6 py-3">
-                <dt className="shrink-0 font-semibold text-ink">Compatible Metals</dt>
-                <dd className="text-right text-muted">SS 202, 304, 316, brass &amp; alloy</dd>
-              </div>
-              <div className="flex items-baseline justify-between gap-6 py-3">
-                <dt className="shrink-0 font-semibold text-ink">Dispatch &amp; Billing</dt>
-                <dd className="text-right text-muted">48-hr India · HSN GST invoice</dd>
-              </div>
-              <div className="flex items-baseline justify-between gap-6 py-3">
-                <dt className="shrink-0 font-semibold text-ink">International Export</dt>
-                <dd className="text-right text-muted">Export quote · TDS / MSDS on request</dd>
-              </div>
-            </dl>
+        <div className="mx-auto grid max-w-[1260px] grid-cols-1 gap-7 px-4 sm:px-8 lg:grid-cols-[1.08fr_0.92fr] lg:items-start lg:gap-16">
+          <div>
+            <p className="text-[11px] font-semibold tracking-[0.14em] text-copper uppercase">
+              Product Description
+            </p>
+            <h2 className="mt-2 font-display text-[22px] leading-tight font-bold tracking-[-0.02em] text-ink sm:text-[29px]">
+              {copy.headline}
+            </h2>
+            <p className="mt-3 max-w-[58ch] text-[13.5px] leading-[1.65] text-muted sm:text-[14px]">
+              {copy.body}
+            </p>
+            <p className="mt-3.5 text-[12px] leading-relaxed text-muted">
+              Display currencies:{' '}
+              <span className="font-medium text-ink">INR · USD · AED · EUR · GBP</span>. Online
+              orders settle in INR; international proforma &amp; wire invoices via export desk.
+            </p>
           </div>
-        </section>
-      </MobileSectionAccordion>
+
+          <dl className="divide-y divide-line border-t border-b border-line text-[12.5px] lg:self-start">
+            <div className="flex items-baseline justify-between gap-6 py-3">
+              <dt className="shrink-0 font-semibold text-ink">Country of Origin</dt>
+              <dd className="text-right text-muted">India</dd>
+            </div>
+            <div className="flex items-baseline justify-between gap-6 py-3">
+              <dt className="shrink-0 font-semibold text-ink">Applications</dt>
+              <dd className="text-right text-muted">{copy.applications}</dd>
+            </div>
+            <div className="flex items-baseline justify-between gap-6 py-3">
+              <dt className="shrink-0 font-semibold text-ink">Pack Sizes</dt>
+              <dd className="text-right text-muted tabular-nums">{packSummary}</dd>
+            </div>
+            <div className="flex items-baseline justify-between gap-6 py-3">
+              <dt className="shrink-0 font-semibold text-ink">Compatible Metals</dt>
+              <dd className="text-right text-muted">SS 202, 304, 316, brass &amp; alloy</dd>
+            </div>
+            <div className="flex items-baseline justify-between gap-6 py-3">
+              <dt className="shrink-0 font-semibold text-ink">Dispatch &amp; Billing</dt>
+              <dd className="text-right text-muted">48-hr India · HSN GST invoice</dd>
+            </div>
+            <div className="flex items-baseline justify-between gap-6 py-3">
+              <dt className="shrink-0 font-semibold text-ink">International Export</dt>
+              <dd className="text-right text-muted">Export quote · TDS / MSDS on request</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
 
       {/* Single Calm Credibility & Accepted Payments Strip (always visible below Description) */}
-      <section
-        aria-label="Manufacturer verification"
-        className="border-b border-line bg-surface md:border-y"
-      >
-        <div className="mx-auto flex max-w-[1260px] flex-col gap-3.5 px-4 py-4 sm:px-8 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
-          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11.5px] text-muted">
-            <span className="font-semibold text-ink">Made in India</span>
-            <span aria-hidden="true">·</span>
-            <span>Factory-Direct from Kanpur</span>
-            <span aria-hidden="true">·</span>
-            <span>256-bit SSL Checkout</span>
-          </div>
+      <section aria-label="Manufacturer verification" className="border-y border-line bg-surface">
+        <Reveal className="mx-auto flex max-w-[1260px] flex-col gap-4 px-4 py-5 sm:px-8 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
+          <ul className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11.5px] text-muted">
+            <li className="whitespace-nowrap font-semibold text-ink">Made in India</li>
+            <li className="whitespace-nowrap">Factory-Direct from Kanpur</li>
+            <li className="whitespace-nowrap">256-bit SSL Checkout</li>
+          </ul>
           <PaymentTrustBadges variant="light" />
-        </div>
+        </Reveal>
       </section>
 
       <MobileSectionAccordion
@@ -159,15 +149,15 @@ export function FinishBelowFoldDetails({ family }: { readonly family: FinishFami
       {/* Editorial 1:1 Product Cards matching FlagshipProductsSection */}
       <section
         aria-label="Recommended companion products"
-        className="border-b border-line bg-white py-11 sm:py-14"
+        className="border-b border-line bg-white py-12 sm:py-16 lg:py-20"
       >
         <div className="mx-auto max-w-[1260px] px-4 sm:px-8">
-          <div className="mb-6 flex flex-wrap items-end justify-between gap-3 sm:mb-8">
+          <Reveal className="mb-7 flex flex-wrap items-end justify-between gap-3 sm:mb-10">
             <div>
               <p className="text-[11px] font-semibold tracking-[0.14em] text-copper uppercase">
                 Complete the System
               </p>
-              <h2 className="mt-1 font-display text-[24px] leading-tight font-bold tracking-[-0.02em] text-ink sm:text-[30px]">
+              <h2 className="mt-1.5 font-display text-[24px] leading-tight font-bold tracking-[-0.02em] text-ink sm:text-[32px]">
                 Recommended Protection &amp; Prep
               </h2>
             </div>
@@ -177,69 +167,72 @@ export function FinishBelowFoldDetails({ family }: { readonly family: FinishFami
             >
               View All Formulations →
             </Link>
-          </div>
+          </Reveal>
 
-          <div className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 lg:gap-7">
-            {companionProducts.map((prod) => {
+          <div className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0 lg:gap-8">
+            {companionProducts.map((prod, idx) => {
               const firstOpt = prod.sizes[0]!;
               const isAdded = addedId === prod.id;
               const benefitText = COMPANION_BENEFITS[prod.id];
               return (
-                <article
+                <Reveal
                   key={prod.id}
-                  className="card-lux group flex w-[74vw] max-w-[270px] shrink-0 snap-start flex-col overflow-hidden rounded-[4px] border border-line bg-white hover:border-ink/25 sm:w-auto sm:max-w-none sm:shrink"
+                  delayMs={idx * 70}
+                  className="reveal-mobile-visible w-[74vw] max-w-[270px] shrink-0 snap-start sm:w-auto sm:max-w-none sm:shrink"
                 >
-                  <div className="relative aspect-square overflow-hidden border-b border-line bg-[#EFECE6]">
-                    <span className="absolute right-3 bottom-2.5 z-[2] border border-[#D4D0C7] bg-white/95 px-1.5 py-0.5 text-[9.5px] font-medium text-ink tabular-nums">
-                      {prod.sku}
-                    </span>
-                    <StoreImage
-                      src={prod.imageSrc}
-                      alt={prod.imageAlt}
-                      fill
-                      sizes="(max-width: 640px) 74vw, 33vw"
-                      className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.035]"
-                    />
-                  </div>
-                  <div className="flex-1 px-4 pt-3.5 pb-3.5 sm:px-5 sm:pt-4 sm:pb-4">
-                    <p className="text-[10.5px] font-semibold tracking-[0.08em] text-copper uppercase">
-                      {prod.categoryLabel} · {firstOpt.label}
-                    </p>
-                    <h3 className="mt-1 font-display text-[16px] leading-snug font-bold text-ink">
-                      {prod.title}
-                    </h3>
-                    <p className="mt-1 text-[12px] leading-relaxed text-muted">
-                      {benefitText ?? prod.useLine}
-                    </p>
-                  </div>
-                  <div className="flex items-center justify-between gap-3 border-t border-line bg-surface px-4 py-3 sm:px-5">
-                    <div className="min-w-0">
-                      <strong className="block text-[16px] leading-tight font-semibold text-ink tabular-nums">
-                        {formatPaise(firstOpt.pricePaise)}
-                      </strong>
-                      <span className="block truncate text-[10px] text-muted">
-                        {firstOpt.label} · GST incl.
+                  <article className="card-lux group flex h-full flex-col overflow-hidden rounded-[4px] border border-line bg-white hover:-translate-y-0.5 hover:border-ink/25">
+                    <div className="relative aspect-square overflow-hidden border-b border-line bg-[#EFECE6]">
+                      <span className="absolute right-3 bottom-2.5 z-[2] border border-[#D4D0C7] bg-white/95 px-1.5 py-0.5 text-[10.5px] font-medium text-ink tabular-nums">
+                        {prod.sku}
                       </span>
+                      <StoreImage
+                        src={prod.imageSrc}
+                        alt={prod.imageAlt}
+                        fill
+                        sizes="(max-width: 640px) 74vw, 33vw"
+                        className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.035]"
+                      />
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => handleAdd(prod.id, firstOpt.label)}
-                      className={`btn-primary-lux min-h-[38px] min-w-[108px] shrink-0 cursor-pointer rounded-[2px] px-4 py-2 text-[11px] font-semibold tracking-[0.05em] whitespace-nowrap uppercase ${
-                        isAdded ? 'is-added' : ''
-                      }`}
-                    >
-                      <span className="relative z-10 inline-flex items-center justify-center">
-                        {isAdded ? (
-                          <span key="ok" className="qty-pop">
-                            Added
-                          </span>
-                        ) : (
-                          <span>Add to Bag</span>
-                        )}
-                      </span>
-                    </button>
-                  </div>
-                </article>
+                    <div className="flex-1 px-4 pt-3.5 pb-3.5 sm:px-5 sm:pt-4 sm:pb-4">
+                      <p className="truncate text-[11px] font-medium tracking-[0.07em] text-copper uppercase">
+                        {prod.categoryLabel}
+                      </p>
+                      <h3 className="mt-1 font-display text-[16px] leading-snug font-bold text-ink">
+                        {prod.title}
+                      </h3>
+                      <p className="mt-1 text-[12px] leading-relaxed text-muted">
+                        {benefitText ?? prod.useLine}
+                      </p>
+                    </div>
+                    <div className="flex items-center justify-between gap-3 border-t border-line bg-surface px-4 py-3 sm:px-5">
+                      <div className="min-w-0">
+                        <strong className="block text-[16.5px] leading-tight font-semibold text-ink tabular-nums">
+                          {formatPaise(firstOpt.pricePaise)}
+                        </strong>
+                        <span className="block truncate text-[11px] text-muted">
+                          {firstOpt.label} · GST incl.
+                        </span>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => handleAdd(prod.id, firstOpt.label)}
+                        className={`btn-primary-lux min-h-[42px] min-w-[108px] shrink-0 cursor-pointer rounded-[2px] px-4 py-2 text-[11px] font-semibold tracking-[0.06em] whitespace-nowrap uppercase sm:min-h-[38px] ${
+                          isAdded ? 'is-added' : ''
+                        }`}
+                      >
+                        <span className="relative z-10 inline-flex items-center justify-center">
+                          {isAdded ? (
+                            <span key="ok" className="qty-pop">
+                              Added
+                            </span>
+                          ) : (
+                            <span>Add to Bag</span>
+                          )}
+                        </span>
+                      </button>
+                    </div>
+                  </article>
+                </Reveal>
               );
             })}
           </div>

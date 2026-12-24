@@ -12,7 +12,7 @@ interface MobileSectionAccordionProps {
 
 /**
  * Progressive disclosure wrapper for product pages:
- * - Mobile (< md): clean 58px accordion drawer so buyers expand only the sections they want.
+ * - Mobile (< md): silky CSS grid-row accordion drawer so buyers expand only what they want.
  * - Desktop (md+): always open with zero extra chrome or borders.
  */
 export function MobileSectionAccordion({
@@ -30,7 +30,7 @@ export function MobileSectionAccordion({
         type="button"
         aria-expanded={openMobile}
         onClick={() => setOpenMobile((v) => !v)}
-        className="flex w-full cursor-pointer items-center justify-between gap-4 border-b border-line bg-white px-4 py-4 text-left transition-colors active:bg-surface/60 md:hidden"
+        className="flex w-full cursor-pointer items-center justify-between gap-4 border-b border-line bg-white px-4 py-4.5 text-left transition-colors active:bg-surface/60 md:hidden"
       >
         <div className="min-w-0">
           <span className="block font-display text-[14px] font-bold tracking-tight text-ink">
@@ -40,13 +40,20 @@ export function MobileSectionAccordion({
         </div>
         <span
           aria-hidden="true"
-          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-line text-[15px] leading-none font-light text-ink"
+          className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border text-[16px] leading-none font-light transition-all duration-300 ${
+            openMobile
+              ? 'rotate-45 border-ink bg-navy-deep text-white'
+              : 'border-line text-ink hover:border-ink'
+          }`}
         >
-          {openMobile ? '−' : '+'}
+          +
         </span>
       </button>
 
-      <div className={openMobile ? 'block' : 'hidden md:block'}>{children}</div>
+      {/* Smooth height/opacity glide on mobile; always open with full overflow on md+ */}
+      <div data-open={openMobile} className="accordion-panel mobile-accordion-panel">
+        <div className="accordion-inner">{children}</div>
+      </div>
     </div>
   );
 }

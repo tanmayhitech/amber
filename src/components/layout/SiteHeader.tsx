@@ -61,7 +61,7 @@ export function SiteHeader() {
               <strong className="font-display text-[14px] font-bold tracking-[0.06em] text-ink uppercase sm:text-[16.5px] sm:tracking-[0.07em]">
                 Gatimaan
               </strong>
-              <span className="mt-0.5 font-display text-[8px] font-semibold tracking-[0.26em] text-muted uppercase sm:mt-1 sm:text-[9px] sm:tracking-[0.3em] sm:text-ink">
+              <span className="mt-0.5 font-display text-[8.5px] font-medium tracking-[0.24em] text-[#4C4B47] uppercase sm:mt-1 sm:text-[9px] sm:font-semibold sm:tracking-[0.3em] sm:text-ink">
                 Industries
               </span>
             </span>

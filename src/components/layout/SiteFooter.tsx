@@ -13,11 +13,11 @@ export function SiteFooter() {
             <h2 className="mb-2.5 font-display text-[12px] font-semibold tracking-[0.05em] text-copper-soft uppercase sm:mb-3.5 sm:text-[12.5px]">
               Products
             </h2>
-            <ul className="space-y-0.5 text-[12.5px] text-[#D4D1CA] sm:space-y-1">
+            <ul className="space-y-0 text-[12.5px] text-[#D4D1CA] sm:space-y-1">
               <li>
                 <Link
                   href="/collections/pvd-glossy"
-                  className="inline-block py-1.5 hover:text-white"
+                  className="inline-block py-2 hover:text-white sm:py-1.5"
                 >
                   PVD Mirror &amp; Matte
                 </Link>
@@ -25,7 +25,7 @@ export function SiteFooter() {
               <li>
                 <Link
                   href="/collections/metallic-twin"
-                  className="inline-block py-1.5 hover:text-white"
+                  className="inline-block py-2 hover:text-white sm:py-1.5"
                 >
                   Metallic Twin Packs
                 </Link>
@@ -33,7 +33,7 @@ export function SiteFooter() {
               <li>
                 <Link
                   href="/collections/antique-finishes"
-                  className="inline-block py-1.5 hover:text-white"
+                  className="inline-block py-2 hover:text-white sm:py-1.5"
                 >
                   Antique Gold Kit
                 </Link>
@@ -41,7 +41,7 @@ export function SiteFooter() {
               <li>
                 <Link
                   href="/collections/clear-coat-and-kits"
-                  className="inline-block py-1.5 hover:text-white"
+                  className="inline-block py-2 hover:text-white sm:py-1.5"
                 >
                   Anti-Scratch Clear Lock
                 </Link>
@@ -49,7 +49,7 @@ export function SiteFooter() {
               <li>
                 <Link
                   href="/collections/glossic-care"
-                  className="inline-block py-1.5 hover:text-white"
+                  className="inline-block py-2 hover:text-white sm:py-1.5"
                 >
                   Glossic™ Polish
                 </Link>
@@ -61,29 +61,35 @@ export function SiteFooter() {
             <h2 className="mb-2.5 font-display text-[12px] font-semibold tracking-[0.05em] text-copper-soft uppercase sm:mb-3.5 sm:text-[12.5px]">
               Policies &amp; Trade
             </h2>
-            <ul className="space-y-0.5 text-[12.5px] text-[#D4D1CA] sm:space-y-1">
+            <ul className="space-y-0 text-[12.5px] text-[#D4D1CA] sm:space-y-1">
               <li>
-                <Link href="/help#shipping" className="inline-block py-1.5 hover:text-white">
+                <Link
+                  href="/help#shipping"
+                  className="inline-block py-2 hover:text-white sm:py-1.5"
+                >
                   48-Hr Dispatch
                 </Link>
               </li>
               <li>
-                <Link href="/help#returns" className="inline-block py-1.5 hover:text-white">
+                <Link href="/help#returns" className="inline-block py-2 hover:text-white sm:py-1.5">
                   Replacement Terms
                 </Link>
               </li>
               <li>
-                <Link href="/contact#bulk" className="inline-block py-1.5 hover:text-white">
+                <Link href="/contact#bulk" className="inline-block py-2 hover:text-white sm:py-1.5">
                   GST Tax Invoices
                 </Link>
               </li>
               <li>
-                <Link href="/contact#bulk" className="inline-block py-1.5 hover:text-white">
+                <Link href="/contact#bulk" className="inline-block py-2 hover:text-white sm:py-1.5">
                   Dealer Enquiries
                 </Link>
               </li>
               <li>
-                <Link href="/help#how-it-works" className="inline-block py-1.5 hover:text-white">
+                <Link
+                  href="/help#how-it-works"
+                  className="inline-block py-2 hover:text-white sm:py-1.5"
+                >
                   Application Guide
                 </Link>
               </li>

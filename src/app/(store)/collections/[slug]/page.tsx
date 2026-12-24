@@ -39,8 +39,8 @@ export default async function CollectionPage({
     } as const;
     return (
       <>
-        <div className="mx-auto max-w-[1260px] px-4 pt-3 pb-8 sm:px-8 sm:pt-6 sm:pb-11">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-2.5 text-xs">
+        <div className="mx-auto max-w-[1260px] px-4 pt-2.5 pb-6 sm:px-8 sm:pt-6 sm:pb-11">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line pb-2 text-[11.5px] sm:pb-2.5 sm:text-xs">
             <nav aria-label="Breadcrumb" className="text-muted">
               <Link href="/" className="hover:text-ink">
                 Home
@@ -49,12 +49,11 @@ export default async function CollectionPage({
               <Link href="/#finishes" className="hover:text-ink">
                 Finishes
               </Link>{' '}
-              /{' '}
-              <span className="font-semibold text-ink">{shortCrumbLabels[interactiveFamily]}</span>
+              / <span className="font-medium text-ink">{shortCrumbLabels[interactiveFamily]}</span>
             </nav>
             <Link
               href="/#finishes"
-              className="-my-1.5 inline-flex min-h-[36px] items-center font-semibold tracking-[0.05em] text-muted uppercase underline-offset-4 hover:text-ink hover:underline"
+              className="-my-1.5 hidden min-h-[36px] items-center font-medium tracking-[0.05em] text-muted uppercase underline-offset-4 hover:text-ink hover:underline sm:inline-flex"
             >
               ← All Finishes
             </Link>

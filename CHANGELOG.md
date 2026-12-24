@@ -2,6 +2,26 @@
 
 All notable changes to the **Gatimaan Industries** e-commerce platform are documented here.
 
+## [0.9.19] — 2026-12-25 (Mobile Above-the-Fold Fit, Font-Weight Hierarchy, Swatch Swipe Fade & Touch Targets)
+
+### Changed
+
+- Removed the mobile accordion toggle around **Product Description & Origin** (`FinishBelowFoldDetails.tsx`) so the description and origin ledger always render open by default across mobile and desktop (no `+` toggle button).
+- Removed duplicate mobile controls: hid `← All Finishes` on mobile (`collections/[slug]/page.tsx`) and hid `View Bag (N) →` under `Add to Bag` on mobile (`FinishBuyActions.tsx`) since both are already reachable from the breadcrumb and sticky header.
+- Tightened mobile hero height (`h-[208px]` / `h-[204px]` in `FinishSampleGallery.tsx`) and vertical padding so `Order on WhatsApp →` sits cleanly above the `844px` mobile fold with zero clipping.
+- Rebalanced mobile typographic hierarchy: elevated inline price to `20px / 600` (`₹` `13px / 500` in `ink/70`) in `FinishRangeConfigurator.tsx`, calmed uppercase form labels/breadcrumbs/eyebrows from `600` → `500` (`FinishShadePicker.tsx`, `FinishBuyActions.tsx`, `FinishBelowFoldDetails.tsx`), and distinguished unselected (`500`) vs selected (`600`) pack pills.
+- Added a soft right-edge white fade cue to the mobile 25-shade swatch rail (`FinishShadePicker.tsx`), raised sub-11px card metadata (`SKU` `10.5px`, unit note `11px`, single-line truncated card eyebrow `11px`), removed truncation from the `Product Description & Origin` accordion summary, and upgraded mobile touch targets (`View All 25 ▾` `40px`, companion `Add to Bag` `42px`, footer links `py-2`).
+
+## [0.9.18] — 2026-12-25 (Editorial Breathing Space, Scroll-Depth Parallax, Smooth Accordions, Shade Cross-Fade & Arrow-less Scrollbar)
+
+### Changed
+
+- Fixed the Chromium scrollbar override by scoping `scrollbar-width: thin` inside `@supports not selector(::-webkit-scrollbar)` (`globals.css`), restoring the pure arrow-less floating `5px` thumb.
+- Upgraded `.reveal-base` to an editorial ease-out-expo curve (`620ms cubic-bezier(0.16, 1, 0.3, 1)`), enriched `ScrollProgressBar.tsx` with a `1.5px` champagne-brass gradient hairline, and added `ParallaxImageFrame.tsx` for gentle GPU scroll-depth motion on the handrail studio photograph (`ApplicationProcessIllustrations.tsx`).
+- Added smooth CSS `grid-template-rows` expand/collapse transitions (`.accordion-panel`) with rotating `+` indicators to both `MobileSectionAccordion.tsx` and FAQ items (`FinishFaqDeskSection.tsx`).
+- Added tactile `swatch-swap` transitions when switching finish shades (`FinishRangeConfigurator.tsx`), staggered `<Reveal>` entrances on the verification strip and `Recommended Protection & Prep` cards (`FinishBelowFoldDetails.tsx`), `Helpful` → `Noted` micro-feedback (`FinishReviewsSection.tsx`), and increased vertical breathing room across desktop and mobile sections (`py-10/12 sm:py-16 lg:py-20`).
+- Replaced raw `·` middots in the mobile verification strip with clean `whitespace-nowrap` list items so no trailing dot wraps onto line 1 at `390px`.
+
 ## [0.9.17] — 2026-12-25 (Sleek Scrollbar, Obsidian GI Favicon, Mobile Accordions, Header/Footer Polish & Unified Add-to-Bag)
 
 ### Changed

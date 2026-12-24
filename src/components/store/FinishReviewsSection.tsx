@@ -25,7 +25,7 @@ export function FinishReviewsSection({ family }: { readonly family: FinishFamily
   return (
     <section
       aria-label="Customer reviews preview"
-      className="border-b border-line bg-surface py-11 sm:py-14"
+      className="border-b border-line bg-surface py-10 sm:py-16 lg:py-20"
     >
       <div className="mx-auto max-w-[1260px] px-4 sm:px-8">
         <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
@@ -148,13 +148,13 @@ export function FinishReviewsSection({ family }: { readonly family: FinishFamily
                         type="button"
                         aria-pressed={isHelpful}
                         onClick={() => toggleHelpful(item.id)}
-                        className={`inline-flex min-h-[34px] shrink-0 cursor-pointer items-center rounded-[2px] border px-2.5 text-[10.5px] font-semibold transition-all duration-150 active:scale-[0.97] ${
+                        className={`inline-flex min-h-[34px] min-w-[66px] shrink-0 cursor-pointer items-center justify-center rounded-[2px] border px-2.5 text-[10.5px] font-semibold transition-all duration-150 active:scale-[0.97] ${
                           isHelpful
                             ? 'border-ink bg-navy-deep text-white'
                             : 'border-line text-muted hover:border-ink hover:bg-surface hover:text-ink'
                         }`}
                       >
-                        Helpful
+                        {isHelpful ? 'Noted' : 'Helpful'}
                       </button>
                     </div>
                   </div>

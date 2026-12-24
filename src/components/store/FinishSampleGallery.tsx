@@ -21,8 +21,8 @@ export function FinishSampleGallery({
       <div
         className={`relative overflow-hidden rounded-[3px] bg-navy-deep ring-1 ring-black/8 ${
           isLargePalette
-            ? 'h-[224px] sm:h-[348px] lg:h-[456px]'
-            : 'h-[220px] sm:h-[336px] lg:h-[430px]'
+            ? 'h-[208px] sm:h-[348px] lg:h-[456px]'
+            : 'h-[204px] sm:h-[336px] lg:h-[430px]'
         }`}
       >
         <StoreImage

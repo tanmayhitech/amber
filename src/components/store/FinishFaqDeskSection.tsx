@@ -108,7 +108,7 @@ export function FinishFaqDeskSection({ family }: { readonly family: FinishFamily
   )}`;
 
   return (
-    <section aria-label="Buyer questions" className="bg-surface py-10 sm:py-12">
+    <section aria-label="Buyer questions" className="bg-surface py-10 sm:py-16 lg:py-20">
       <div className="mx-auto max-w-[1260px] px-4 sm:px-8">
         <div className="grid grid-cols-1 gap-7 lg:grid-cols-12 lg:gap-12">
           <aside className="order-2 rounded-[4px] border border-line bg-white p-6 lg:order-1 lg:col-span-5 lg:self-start">
@@ -175,11 +175,13 @@ export function FinishFaqDeskSection({ family }: { readonly family: FinishFamily
                         }`}
                       />
                     </button>
-                    {isOpen ? (
-                      <p className="border-t border-line/70 px-5 pt-3 pb-4 text-xs leading-relaxed text-muted sm:text-[13px]">
-                        {item.a}
-                      </p>
-                    ) : null}
+                    <div data-open={isOpen} className="accordion-panel">
+                      <div className="accordion-inner">
+                        <p className="border-t border-line/70 px-5 pt-3.5 pb-4.5 text-xs leading-relaxed text-muted sm:text-[13.5px]">
+                          {item.a}
+                        </p>
+                      </div>
+                    </div>
                   </div>
                 );
               })}

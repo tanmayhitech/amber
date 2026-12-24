@@ -45,12 +45,15 @@ export function ScrollProgressBar() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-x-0 bottom-0 h-[1px] overflow-hidden"
+      className="pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px] overflow-hidden"
     >
       <div
         ref={barRef}
-        className="h-full w-full origin-left bg-brass/65"
-        style={{ transform: 'scaleX(0)' }}
+        className="h-full w-full origin-left"
+        style={{
+          transform: 'scaleX(0)',
+          background: 'linear-gradient(90deg, #826128 0%, #DFC487 100%)',
+        }}
       />
     </div>
   );
